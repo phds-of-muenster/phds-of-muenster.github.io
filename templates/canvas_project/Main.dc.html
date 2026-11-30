@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S1 Bogen – Single Event Post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"LMR";src:url(/_blob/53ce1dca7a6ed2ecd1191293b5aca158);font-weight:400;font-style:normal}
+@font-face{font-family:"LMR";src:url(/_blob/657ecc6e373573c5be14edef6c419af3);font-weight:700;font-style:normal}
+@font-face{font-family:"LMR";src:url(/_blob/d62134f4ad1c8ff069f59bb784579264);font-weight:400;font-style:italic}
+@font-face{font-family:"LMRCaps";src:url(/_blob/fbd5420cea318e87f9ae632617efb169)}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #F3ECDD; color: #1E1B18; font-family: LMR, serif">
+  <div style="position: absolute; left: 80px; right: 80px; top: 80px; font-size: 128px; font-weight: 700; line-height: 0.9; letter-spacing: -2px; text-transform: uppercase; overflow-wrap: break-word; hyphens: auto">Mental<br>Health</div>
+  <div style="position: absolute; left: 150px; right: 150px; top: 450px; bottom: 0; background: {{accent}}; color: #1E1B18; border-radius: 390px 390px 0 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 210px">
+    <div style="font-family: LMRCaps, serif; font-size: 28px; letter-spacing: 3px">CERes Workshop</div>
+    <div style="font-size: 128px; font-weight: 700; line-height: 1; margin-top: 24px; letter-spacing: -3px; white-space: nowrap">21–22 Jan</div>
+    <div style="font-size: 38px; font-style: italic; margin-top: 24px">Thu 13–17 h, Fri 9–13 h</div>
+    <div style="font-size: 32px; font-style: italic; margin-top: 64px">Register by 14 Jan</div>
+  </div>
+  <img src="/_blob/3ed3eee30448a714359f1b0cfd44af4a" alt="PhD Representatives, University of Muenster" style="position: absolute; left: 26px; bottom: 30px; width: 112px; height: auto">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "color", "default": "#8CA392", "options": ["#8CA392", "#93A3BA", "#E0B66A", "#D08B71", "#AE93A6", "#DDA0A0"]}, "$preview": {"width": 1080, "height": 1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#8CA392' };
+  }
+}
+</script>
+</body>
+</html>

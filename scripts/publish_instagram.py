@@ -1,0 +1,81 @@
+"""Publish approved posts from queue/ to Instagram (runs in GitHub Actions).
+
+Each queue item is a folder queue/<YYYY-MM-DD>_<ID>/ with:
+  post.json   {"id", "publish_at" (ISO 8601 with offset), "caption", "alt_text", "story": true|false}
+  post.jpg    1080x1350 JPEG
+  story.jpg   1080x1920 JPEG (optional)
+Only Claude's Instagram-Manager role writes queue items, and only for posts Paul set to "Freigegeben".
+Due items are published once; the result goes to published/<folder>.json and the queue folder is removed.
+
+Env: IG_TOKEN (secret), IG_USER_ID (optional, else /me), RAW_BASE (public base URL of the repo files),
+     IG_API_VERSION (default v23.0), DRY_RUN=1 to only print.
+API: Instagram API with Instagram Login, graph.instagram.com: create container, wait until FINISHED, media_publish.
+"""
+import json, os, sys, time, shutil, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VER = os.environ.get("IG_API_VERSION", "v23.0")
+API = f"https://graph.instagram.com/{VER}"
+TOKEN = os.environ.get("IG_TOKEN", "")
+RAW = os.environ.get("RAW_BASE", "").rstrip("/")
+DRY = os.environ.get("DRY_RUN") == "1"
+
+def call(method, path, **params):
+    params["access_token"] = TOKEN
+    data = urllib.parse.urlencode(params).encode()
+    url = f"{API}/{path}"
+    req = urllib.request.Request(url + ("?" + data.decode() if method == "GET" else ""), data=None if method == "GET" else data, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{method} {path}: {e.code} {e.read().decode()[:400]}")
+
+def wait_ready(container):
+    for _ in range(30):
+        st = call("GET", container, fields="status_code").get("status_code")
+        if st == "FINISHED": return
+        if st in ("ERROR", "EXPIRED"): raise RuntimeError(f"container {container}: {st}")
+        time.sleep(5)
+    raise RuntimeError(f"container {container}: timeout")
+
+def publish(user, folder, meta):
+    rel = folder.relative_to(ROOT).as_posix()
+    params = {"image_url": f"{RAW}/{rel}/post.jpg", "caption": meta["caption"]}
+    if meta.get("alt_text"): params["alt_text"] = meta["alt_text"]
+    if DRY:
+        print("DRY", params["image_url"]); return {"dry_run": True}
+    c = call("POST", f"{user}/media", **params)["id"]; wait_ready(c)
+    media = call("POST", f"{user}/media_publish", creation_id=c)["id"]
+    res = {"media_id": media, "permalink": call("GET", media, fields="permalink").get("permalink")}
+    if meta.get("story") and (folder / "story.jpg").exists():
+        try:
+            s = call("POST", f"{user}/media", image_url=f"{RAW}/{rel}/story.jpg", media_type="STORIES")["id"]; wait_ready(s)
+            res["story_id"] = call("POST", f"{user}/media_publish", creation_id=s)["id"]
+        except RuntimeError as e:  # stories need a business account; the post itself is already live
+            res["story_error"] = str(e)
+    return res
+
+def main():
+    if not TOKEN and not DRY: sys.exit("IG_TOKEN missing")
+    user = os.environ.get("IG_USER_ID") or ("me" if DRY else call("GET", "me", fields="user_id")["user_id"])
+    now = datetime.now(timezone.utc); done = 0
+    for meta_file in sorted((ROOT / "queue").glob("*/post.json")):
+        folder = meta_file.parent; meta = json.loads(meta_file.read_text())
+        if datetime.fromisoformat(meta["publish_at"]).astimezone(timezone.utc) > now: continue
+        out = ROOT / "published" / f"{folder.name}.json"
+        try:
+            res = publish(user, folder, meta); res.update(status="published")
+        except Exception as e:
+            res = {"status": "error", "error": str(e)}
+        res.update(id=meta.get("id"), folder=folder.name, at=now.isoformat())
+        out.write_text(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res, ensure_ascii=False))
+        if res["status"] == "published" and not DRY:
+            shutil.rmtree(folder)
+        done += 1
+    print(f"processed {done} item(s)")
+
+if __name__ == "__main__":
+    main()

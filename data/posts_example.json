@@ -1,0 +1,163 @@
+[
+ {
+  "id": "S2_E001",
+  "layout": "S2",
+  "cat": "Workshop",
+  "day_big": "3",
+  "month_big": "Dec",
+  "kicker": "CERes Workshop",
+  "title": "Managing doctorates as projects",
+  "sub": "Plan your PhD like a project",
+  "time": "Thu + Fri, 9–14 h",
+  "place": "Zoom",
+  "register": "Register now, or join the waitlist"
+ },
+ {
+  "id": "S3_E002",
+  "layout": "S3",
+  "cat": "Networking",
+  "kicker": "CERes Walk & Talk",
+  "title": "Während der Promotion ins Ausland?",
+  "sub": "Eine Stunde Austausch im Gehen",
+  "date_big": "8 Dec",
+  "time_html": "11–12 h<br>in German",
+  "register": "Register now"
+ },
+ {
+  "id": "S1_E007",
+  "layout": "S1",
+  "cat": "Wohlbefinden",
+  "head1": "Mental",
+  "head2": "Health",
+  "kicker": "CERes Workshop",
+  "date_big": "21–22 Jan",
+  "time": "Thu 13–17 h, Fri 9–13 h",
+  "register": "Register by 14 Jan"
+ },
+ {
+  "id": "S2_E008",
+  "layout": "S2",
+  "cat": "Workshop",
+  "day_big": "25",
+  "month_big": "Jan",
+  "kicker": "CERes Workshop",
+  "title": "Disputations­training",
+  "sub": "Prepare your defence",
+  "time": "Mon + Tue, 9–16 h",
+  "place": "Zoom, in German",
+  "register": "Register by 18 Jan"
+ },
+ {
+  "id": "S3_E011",
+  "layout": "S3",
+  "cat": "Networking",
+  "kicker": "CERes Workshop",
+  "title": "Professional Networking",
+  "sub": "Network on purpose",
+  "date_big": "3 + 10 Feb",
+  "time_html": "10–13 h<br>13–17 h",
+  "register": "Register by 27 Jan"
+ },
+ {
+  "id": "W1_0123",
+  "layout": "W1",
+  "range": "1–7 February",
+  "items": [
+   {
+    "cat": "Workshop",
+    "wd": "Tue",
+    "d": "2",
+    "m": "Feb",
+    "title": "Logik und Argumentation",
+    "meta": "Zoom, in German, register by 26 Jan"
+   },
+   {
+    "cat": "Networking",
+    "wd": "Wed",
+    "d": "3",
+    "m": "Feb",
+    "title": "Professional networking",
+    "meta": "CERes, register by 27 Jan"
+   },
+   {
+    "cat": "Karriere",
+    "wd": "Fri",
+    "d": "5",
+    "m": "Feb",
+    "title": "Professor at a UAS?",
+    "meta": "Zoom, register by 29 Jan"
+   }
+  ]
+ },
+ {
+  "id": "W2_0123",
+  "layout": "W2",
+  "range": "1–7 February",
+  "week": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "items": [
+   {
+    "cat": "Workshop",
+    "wd": "Tue",
+    "d": "2",
+    "m": "Feb",
+    "title": "Logik und Argumentation",
+    "meta": "Zoom, in German, register by 26 Jan"
+   },
+   {
+    "cat": "Networking",
+    "wd": "Wed",
+    "d": "3",
+    "m": "Feb",
+    "title": "Professional networking",
+    "meta": "CERes, register by 27 Jan"
+   },
+   {
+    "cat": "Karriere",
+    "wd": "Fri",
+    "d": "5",
+    "m": "Feb",
+    "title": "Professor at a UAS?",
+    "meta": "Zoom, register by 29 Jan"
+   }
+  ]
+ },
+ {
+  "id": "W3_0123",
+  "layout": "W3",
+  "range": "1–7 February",
+  "items": [
+   {
+    "cat": "Workshop",
+    "wd": "Tue",
+    "d": "2",
+    "m": "Feb",
+    "title": "Logik und Argumentation",
+    "meta": "Zoom, in German, register by 26 Jan"
+   },
+   {
+    "cat": "Networking",
+    "wd": "Wed",
+    "d": "3",
+    "m": "Feb",
+    "title": "Professional networking",
+    "meta": "CERes, register by 27 Jan"
+   },
+   {
+    "cat": "Karriere",
+    "wd": "Fri",
+    "d": "5",
+    "m": "Feb",
+    "title": "Professor at a UAS?",
+    "meta": "Zoom, register by 29 Jan"
+   }
+  ]
+ }
+]

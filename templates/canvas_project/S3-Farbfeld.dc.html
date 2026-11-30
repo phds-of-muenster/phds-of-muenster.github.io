@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S3 Farbfeld – Single Event Post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"LMR";src:url(/_blob/53ce1dca7a6ed2ecd1191293b5aca158);font-weight:400;font-style:normal}
+@font-face{font-family:"LMR";src:url(/_blob/657ecc6e373573c5be14edef6c419af3);font-weight:700;font-style:normal}
+@font-face{font-family:"LMR";src:url(/_blob/d62134f4ad1c8ff069f59bb784579264);font-weight:400;font-style:italic}
+@font-face{font-family:"LMRCaps";src:url(/_blob/fbd5420cea318e87f9ae632617efb169)}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #F3ECDD; color: #1E1B18; font-family: LMR, serif">
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 760px; box-sizing: border-box; background: {{accent}}; color: {{onAccent}}; padding: 96px 80px 0">
+    <div style="font-family: LMRCaps, serif; font-size: 28px; letter-spacing: 3px">CERes Workshop</div>
+    <div style="font-size: 100px; font-weight: 700; line-height: 0.95; letter-spacing: -1px; text-transform: uppercase; margin-top: 30px; overflow-wrap: break-word; hyphens: auto">Professional Networking</div>
+    <div style="font-size: 40px; font-style: italic; margin-top: 34px">Network on purpose</div>
+  </div>
+  <svg aria-hidden="true" width="1080" height="118" viewBox="0 0 1080 118" style="position: absolute; left: 0; top: 733px">
+    <path d="M10 118 V56 A50 50 0 0 1 110 56 V118 M130 118 V56 A50 50 0 0 1 230 56 V118 M250 118 V56 A50 50 0 0 1 350 56 V118 M370 118 V56 A50 50 0 0 1 470 56 V118 M490 118 V56 A50 50 0 0 1 590 56 V118 M610 118 V56 A50 50 0 0 1 710 56 V118 M730 118 V56 A50 50 0 0 1 830 56 V118 M850 118 V56 A50 50 0 0 1 950 56 V118 M970 118 V56 A50 50 0 0 1 1070 56 V118" fill="none" stroke="{{accent}}" stroke-width="4"></path>
+  </svg>
+  <div style="position: absolute; left: 80px; right: 80px; top: 950px; display: flex; align-items: flex-end; justify-content: space-between">
+    <div style="font-size: 116px; font-weight: 700; line-height: 0.9; letter-spacing: -3px; white-space: nowrap">3 + 10 Feb</div>
+    <div style="font-size: 34px; line-height: 1.4; text-align: right">
+      <div>10–13 h</div>
+      <div>13–17 h</div>
+    </div>
+  </div>
+  <div style="position: absolute; left: 80px; bottom: 60px; font-size: 32px; font-style: italic">Register by 27 Jan</div>
+  <img src="/_blob/3ed3eee30448a714359f1b0cfd44af4a" alt="PhD Representatives, University of Muenster" style="position: absolute; right: 80px; bottom: 50px; width: 112px; height: auto">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "color", "default": "#E0B66A", "options": ["#E0B66A", "#8CA392", "#93A3BA", "#D08B71", "#AE93A6", "#DDA0A0"]}, "onAccent": {"editor": "color", "default": "#1E1B18", "options": ["#1E1B18", "#F3ECDD"]}, "$preview": {"width": 1080, "height": 1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#E0B66A', onAccent: this.props.onAccent ?? '#1E1B18' };
+  }
+}
+</script>
+</body>
+</html>

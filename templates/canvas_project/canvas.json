@@ -1,0 +1,81 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-30T13:44:13Z"
+ },
+ "title": "PhD Reps Münster – Instagram-Vorlagen",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1080,
+   "h": 1350,
+   "title": "S1 Bogen – Single Event"
+  },
+  "S2-Datum.dc.html": {
+   "x": 1160,
+   "y": 300,
+   "w": 1080,
+   "h": 1350,
+   "title": "S2 Großes Datum – Single Event"
+  },
+  "S3-Farbfeld.dc.html": {
+   "x": 2320,
+   "y": 300,
+   "w": 1080,
+   "h": 1350,
+   "title": "S3 Farbfeld – Single Event"
+  },
+  "W1-Liste.dc.html": {
+   "x": 0,
+   "y": 2070,
+   "w": 1080,
+   "h": 1350,
+   "title": "W1 Liste – Weekly Overview"
+  },
+  "W2-Woche.dc.html": {
+   "x": 1160,
+   "y": 2070,
+   "w": 1080,
+   "h": 1350,
+   "title": "W2 Wochenleiste – Weekly Overview"
+  },
+  "W3-Baender.dc.html": {
+   "x": 2320,
+   "y": 2070,
+   "w": 1080,
+   "h": 1350,
+   "title": "W3 Farbbänder – nicht in Rotation"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "S2-Datum.dc.html",
+  "S3-Farbfeld.dc.html",
+  "W1-Liste.dc.html",
+  "W2-Woche.dc.html",
+  "W3-Baender.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": 0,
+   "text": "Single Event Post",
+   "kind": "title1",
+   "maxW": 3400
+  },
+  "t2": {
+   "x": 0,
+   "y": 1770,
+   "text": "Weekly Overview",
+   "kind": "title1",
+   "maxW": 3400
+  }
+ },
+ "designSystems": []
+}

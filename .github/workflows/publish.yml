@@ -1,0 +1,27 @@
+name: Publish to Instagram
+# Publishes queue items whose publish_at has passed. Only approved posts ever reach queue/.
+on:
+  schedule:
+    - cron: "5,35 7-18 * * *"   # every 30 min, 08:05-19:35 Berlin (winter time)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Publish due posts
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+        run: python scripts/publish_instagram.py
+      - name: Commit results
+        run: |
+          git config user.name "phds-publisher"; git config user.email "actions@users.noreply.github.com"
+          git add -A queue published
+          git diff --cached --quiet || (git commit -m "Publish results $(date -u +%FT%TZ)" && git push)

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S2 Großes Datum – Single Event Post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"LMR";src:url(/_blob/53ce1dca7a6ed2ecd1191293b5aca158);font-weight:400;font-style:normal}
+@font-face{font-family:"LMR";src:url(/_blob/657ecc6e373573c5be14edef6c419af3);font-weight:700;font-style:normal}
+@font-face{font-family:"LMR";src:url(/_blob/d62134f4ad1c8ff069f59bb784579264);font-weight:400;font-style:italic}
+@font-face{font-family:"LMRCaps";src:url(/_blob/fbd5420cea318e87f9ae632617efb169)}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #F3ECDD; color: #1E1B18; font-family: LMR, serif">
+  <div style="position: absolute; right: -20px; top: -60px; font-size: 600px; font-weight: 700; line-height: 1; letter-spacing: -30px; color: {{accent}}">25</div>
+  <div style="position: absolute; left: 80px; top: 90px; font-family: LMRCaps, serif; font-size: 28px; letter-spacing: 3px">CERes Workshop</div>
+  <div style="position: absolute; left: 76px; top: 136px; font-size: 88px; font-weight: 700; line-height: 1">Jan</div>
+  <div style="position: absolute; left: 80px; right: 80px; top: 650px">
+    <div style="font-size: 96px; font-weight: 700; line-height: 0.95; letter-spacing: -1px; text-transform: uppercase; overflow-wrap: break-word; hyphens: auto">Disputations&shy;training</div>
+    <div style="font-size: 40px; font-style: italic; margin-top: 26px; color: #625B52">Prepare your defence</div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 230px; background: {{accent}}; color: #1E1B18; padding: 50px 80px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start">
+    <div style="font-size: 36px; line-height: 1.4">
+      <div>Mon + Tue, 9–16 h</div>
+      <div>Zoom, in German</div>
+    </div>
+    <div style="font-size: 32px; line-height: 1.45; text-align: right; font-style: italic">
+      <div>Register by 18 Jan</div>
+    </div>
+  </div>
+  <img src="/_blob/3ed3eee30448a714359f1b0cfd44af4a" alt="PhD Representatives, University of Muenster" style="position: absolute; right: 80px; bottom: 280px; width: 112px; height: auto">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "color", "default": "#93A3BA", "options": ["#93A3BA", "#8CA392", "#E0B66A", "#D08B71", "#AE93A6", "#DDA0A0"]}, "$preview": {"width": 1080, "height": 1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#93A3BA' };
+  }
+}
+</script>
+</body>
+</html>

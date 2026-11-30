@@ -1,0 +1,26 @@
+[
+ {
+  "id": "E004",
+  "layout": "S1",
+  "cat": "Karriere",
+  "head1": "Academic",
+  "head2": "careers",
+  "kicker": "CERes Walk & Talk",
+  "date_big": "12 Jan",
+  "time": "Tue 11–12 h, CERes",
+  "register": "Register by 5 Jan",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "walk"
+   },
+   {
+    "name": "figure",
+    "pose": "walk",
+    "hat": "grad",
+    "scale": 0.95
+   },
+   "tree_winter"
+  ]
+ }
+]

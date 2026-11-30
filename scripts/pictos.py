@@ -79,6 +79,7 @@ def leaf(a):         return f'<path d="M50 160 C50 90 100 50 160 45 C158 110 120
 
 # ---------------------------------------------------------------- objects (unit width 200)
 def book_pen(a):     return f'<path d="M40 150 L100 165 L160 150 V70 L100 85 L40 70 Z" fill="{a}"/><path d="M100 85 V165"/><path d="M150 40 L120 100 l-4 14 l11 -9 L157 44 Z"/>'
+def book_open(a):    return f'<path d="M100 72 C80 58 52 56 26 62 V158 C52 152 80 154 100 168 Z" fill="{a}"/><path d="M100 72 C120 58 148 56 174 62 V158 C148 152 120 154 100 168 Z" fill="{a}"/>'
 def speech(a):       return f'<path d="M30 60 h90 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-56 l-20 18 v-18 h-14 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14z" fill="{a}"/><path d="M150 96 h20 a10 10 0 0 1 10 10 v30 a10 10 0 0 1 -10 10 h-6 v14 l-16 -14 h-34 a10 10 0 0 1 -10 -10 v-6"/>'
 def briefcase(a):    return f'<rect x="40" y="80" width="120" height="85" rx="10" fill="{a}"/><path d="M78 80 V64 a8 8 0 0 1 8 -8 h28 a8 8 0 0 1 8 8 v16 M40 118 h120"/>'
 def laptop(a):       return f'<rect x="52" y="62" width="96" height="66" rx="6" fill="{a}"/><path d="M34 150 h132 l-12 -20 h-108 z"/>'
@@ -93,18 +94,19 @@ def calendar(a):     return f'<rect x="40" y="60" width="120" height="110" rx="8
 # ---------------------------------------------------------------- Münster motifs (unit width 200)
 def arcade(a):       return "".join(f'<path d="M{x} 190 V120 A27 27 0 0 1 {x+54} 120 V190"/>' for x in (19, 73, 127)) + '<path d="M10 100 H190"/>'
 def gable(a):        return f'<path d="M50 190 V100 L70 100 L70 80 L85 80 L85 60 L100 40 L115 60 L115 80 L130 80 L130 100 L150 100 V190 Z" fill="{a}"/><path d="M80 190 v-40 a20 20 0 0 1 40 0 v40"/>'
+def signpost(a):     return f'<path d="M100 190 V40"/><path d="M100 58 H160 L178 74 L160 90 H100 Z" fill="{a}"/><path d="M100 104 H42 L24 120 L42 136 H100"/>'
 def bike(a):         return '<circle cx="55" cy="150" r="32"/><circle cx="145" cy="150" r="32"/><path d="M55 150 L85 100 L130 100 L145 150 M85 100 L105 150 L130 100 M80 88 h18 M130 100 l-6 -20 h14"/>'
 
 ITEMS = {"figure": (figure, 90)}
-for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, speech, briefcase,
-           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, bike]:
+for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, book_open, speech, briefcase,
+           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike]:
     ITEMS[_f.__name__] = (_f, 200)
 
 SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",
           6: "summer", 7: "summer", 8: "summer", 9: "autumn", 10: "autumn", 11: "autumn"}
 
 
-GROUNDED = {"figure", "tree_winter", "tree_spring", "tree_summer", "tree_autumn", "arcade", "gable", "bike"}
+GROUNDED = {"figure", "tree_winter", "tree_spring", "tree_summer", "tree_autumn", "arcade", "gable", "signpost", "bike"}
 
 
 def scene(items, accent, width=360, height=240, ground=None, gap=10, ink=INK):

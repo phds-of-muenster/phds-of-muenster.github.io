@@ -24,6 +24,10 @@ CAT = {  # cream-leaning tints, always ink text on them
     "Social": "#DDA0A0",        # rose
     "Info": "#C9BFAE",          # stone
 }
+def col(p):
+    """Post colour: the category colour, or an explicit "color" (hex) when Paul asks for a specific scheme."""
+    return p.get("color") or CAT[p["cat"]]
+
 e = lambda s: html.escape(re.sub(r"\s*·\s*", ", ", s or ""))  # house rule: no middle dots
 
 def _font(name):
@@ -64,7 +68,7 @@ def picto(p, pos, w, h, on_color=False):
     On a colour field the accent fills turn cream; on cream they take the category colour.
     The renderer removes it automatically if it would touch any text."""
     if not p.get("picto"): return ""
-    c = CAT[p["cat"]]
+    c = col(p)
     acc = (CREAM if on(c) == INK else "#8CA392") if on_color else c
     ink = on(c) if on_color else INK
     return f'<div class="picto" style="position:absolute;{pos};width:{w}px;height:{h}px">{scene(p["picto"], acc, w, h, ink=ink)}</div>'
@@ -76,7 +80,7 @@ def arcade(color, y0, n=9, w=1080, h=118):
 
 # ---------- Single event post --------------------------------------------------
 def s1_bogen(p):
-    c = CAT[p["cat"]]
+    c = col(p)
     return f"""<div class="p">
       <div class="head fit" style="position:absolute;left:80px;right:80px;top:80px;font-size:128px">{e(p['head1'])}<br>{e(p['head2'])}</div>
       <div style="position:absolute;left:150px;right:150px;top:450px;bottom:0;background:{c};color:{on(c)};border-radius:390px 390px 0 0;
@@ -91,7 +95,7 @@ def s1_bogen(p):
     </div>"""
 
 def s2_datum(p):
-    c = CAT[p["cat"]]
+    c = col(p)
     return f"""<div class="p">
       <div class="b bleed" style="position:absolute;right:-20px;top:-60px;font-size:600px;line-height:1;letter-spacing:-30px;color:{c}">{e(p['day_big'])}</div>
       <div class="caps" style="position:absolute;left:80px;top:90px">{e(p['kicker'])}</div>
@@ -109,7 +113,7 @@ def s2_datum(p):
     </div>"""
 
 def s3_farbfeld(p):
-    c = CAT[p["cat"]]
+    c = col(p)
     return f"""<div class="p">
       <div style="position:absolute;left:0;right:0;top:0;height:760px;background:{c};color:{on(c)};padding:96px 80px 0">
         <div class="caps">{e(p['kicker'])}</div>

@@ -1,5 +1,31 @@
 [
  {
+  "id": "E035",
+  "title": "SAFIR Mindsnack: How can I find suitable research funding?",
+  "start": "2026-12-01",
+  "end": "2026-12-01",
+  "when": "Tue 1 Dec, 12:00–12:15",
+  "meta": "SAFIR, Zoom, English",
+  "deadline": null,
+  "post": "2026-11-28",
+  "url": "https://www.uni-muenster.de/de/veranstaltungskalender/prod/ausgabe/termine.php?layout=toptermin-detail&id=42591&einrichtungsid=112",
+  "cat": "Info",
+  "dl_est": false
+ },
+ {
+  "id": "E031",
+  "title": "Überzeugend von Anfang bis Ende: Wie formuliere ich Einleitung und Schluss?",
+  "start": "2026-12-03",
+  "end": "2026-12-03",
+  "when": "Thu 3 Dec, 12:15–15:45",
+  "meta": "Schreib-Lese-Zentrum (SLZ)",
+  "deadline": null,
+  "post": "2026-11-28",
+  "url": "https://studium.uni-muenster.de/qisserver/rds?state=verpublish&status=init&vmfile=no&publishid=469619&moduleCall=webInfo&publishConfFile=webInfo&publishSubDir=veranstaltung",
+  "cat": "Schreiben",
+  "dl_est": false
+ },
+ {
   "id": "E002",
   "title": "Walk & Talk: Während der Promotion ins Ausland?",
   "start": "2026-12-08",
@@ -10,7 +36,33 @@
   "post": "2026-12-01",
   "url": "https://www.uni-muenster.de/Fortbildung/gesamtprogramm/wissenschaft/promovierende_postdocs/reihen/walk_and_talk_de.html",
   "cat": "Networking",
-  "dl_est": true
+  "dl_est": false
+ },
+ {
+  "id": "E032",
+  "title": "Wissenschaftlicher Stil: Wie formuliere ich klar und präzise?",
+  "start": "2026-12-17",
+  "end": "2026-12-17",
+  "when": "Thu 17 Dec, 12:15–15:45",
+  "meta": "Schreib-Lese-Zentrum (SLZ)",
+  "deadline": null,
+  "post": "2026-12-12",
+  "url": "https://studium.uni-muenster.de/qisserver/rds?state=verpublish&status=init&vmfile=no&publishid=469620&moduleCall=webInfo&publishConfFile=webInfo&publishSubDir=veranstaltung",
+  "cat": "Schreiben",
+  "dl_est": false
+ },
+ {
+  "id": "E033",
+  "title": "Wie nutze ich KI beim wissenschaftlichen Schreiben verantwortungsvoll?",
+  "start": "2027-01-07",
+  "end": "2027-01-07",
+  "when": "Thu 7 Jan, 12:15–15:45",
+  "meta": "Schreib-Lese-Zentrum (SLZ)",
+  "deadline": null,
+  "post": "2027-01-02",
+  "url": "https://studium.uni-muenster.de/qisserver/rds?state=verpublish&status=init&vmfile=no&publishid=462623&moduleCall=webInfo&publishConfFile=webInfo&publishSubDir=veranstaltung",
+  "cat": "Schreiben",
+  "dl_est": false
  },
  {
   "id": "E004",
@@ -62,6 +114,19 @@
   "post": "2026-12-22",
   "url": "https://www.uni-muenster.de/Fortbildung/gesamtprogramm/wissenschaft/promovierende_postdocs/workshops-coworking/mental_health.html",
   "cat": "Wohlbefinden",
+  "dl_est": true
+ },
+ {
+  "id": "E014",
+  "title": "GenAI Lab: Hands-on AI training",
+  "start": "2027-01-21",
+  "end": "2027-04-23",
+  "when": "Thu 21 Jan, 14:00–17:00 (first of four sessions until 23 Apr)",
+  "meta": "CERes workshop series, Zoom and CERes, English",
+  "deadline": "2027-01-14",
+  "post": "2026-12-21",
+  "url": "https://www.uni-muenster.de/Fortbildung/en/gesamtprogramm/wissenschaft/promovierende_postdocs/workshops-coworking/GenAI_Lab.html",
+  "cat": "Workshop",
   "dl_est": true
  },
  {
@@ -141,6 +206,19 @@
   "url": "https://www.uni-muenster.de/Fortbildung/en/gesamtprogramm/wissenschaft/promovierende_postdocs/workshops-coworking/gsp.html",
   "cat": "Workshop",
   "dl_est": true
+ },
+ {
+  "id": "E034",
+  "title": "Intensivkurs Rechtschreibung und Zeichensetzung",
+  "start": "2027-02-16",
+  "end": "2027-02-16",
+  "when": "From Tue 16 Feb, 10:15–15:45 (4-day block course)",
+  "meta": "Schreib-Lese-Zentrum (SLZ)",
+  "deadline": null,
+  "post": "2027-02-13",
+  "url": "https://studium.uni-muenster.de/qisserver/rds?state=verpublish&status=init&vmfile=no&publishid=467794&moduleCall=webInfo&publishConfFile=webInfo&publishSubDir=veranstaltung",
+  "cat": "Schreiben",
+  "dl_est": false
  },
  {
   "id": "E015",

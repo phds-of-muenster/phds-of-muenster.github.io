@@ -1,0 +1,30 @@
+[
+ {
+  "id": "E002",
+  "layout": "S2",
+  "cat": "Networking",
+  "color": "#8CA392",
+  "day_big": "8",
+  "month_big": "Dec",
+  "kicker": "CERes Walk & Talk",
+  "title": "Während der Promotion ins Ausland?",
+  "sub": "A walk through the Botanical Garden",
+  "time": "Tue 8 Dec, 11–12 h",
+  "place": "CERes, in German",
+  "register": "Register now",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "walk",
+    "hold": "suitcase"
+   },
+   {
+    "name": "figure",
+    "pose": "talk",
+    "bubble": true,
+    "scale": 0.95
+   },
+   "signpost"
+  ]
+ }
+]

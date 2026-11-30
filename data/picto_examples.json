@@ -60,10 +60,6 @@
   "place": "Zoom",
   "register": "Register by 11 Jan",
   "picto": [
-   {
-    "name": "figure",
-    "pose": "read"
-   },
    "book_pen"
   ]
  },
@@ -78,21 +74,7 @@
   "time_html": "10–13 h<br>13–17 h",
   "register": "Register by 27 Jan",
   "picto": [
-   {
-    "name": "figure",
-    "pose": "talk",
-    "bubble": true
-   },
-   {
-    "name": "figure",
-    "pose": "stand"
-   },
-   {
-    "name": "figure",
-    "pose": "talk",
-    "flip": true,
-    "bubble": true
-   }
+   "speech"
   ]
  },
  {
@@ -106,12 +88,6 @@
   "time": "Thu 12–13:30 h, Zoom, in German",
   "register": "Register by 21 Jan",
   "picto": [
-   {
-    "name": "figure",
-    "pose": "talk",
-    "bubble": true
-   },
-   "cup",
    "microphone"
   ]
  }

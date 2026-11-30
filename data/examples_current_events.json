@@ -1,10 +1,101 @@
 [
- {"id":"S1_E004","layout":"S1","cat":"Karriere","head1":"Academic","head2":"careers","kicker":"CERes Walk & Talk","date_big":"12 Jan","time":"Tue 11–12 h, CERes","register":"Register by 5 Jan","picto":[{"name":"figure","pose":"walk"},{"name":"figure","pose":"walk","hat":"grad","scale":0.95},"tree_winter"]},
- {"id":"S2_E005","layout":"S2","cat":"Workshop","day_big":"14","month_big":"Jan","kicker":"CERes Workshop","title":"Reading, fast and slow","sub":"From skimming to deep dive","time":"Thu 14 + Fri 29 Jan, 9–13 h","place":"CERes and Zoom","register":"Register by 7 Jan","picto":[{"name":"figure","pose":"read"},"book_pen"]},
- {"id":"S3_E006","layout":"S3","cat":"Schreiben","kicker":"CERes Workshop","title":"Advanced academic writing","sub":"Bring 3 to 4 pages of your own text","date_big":"18 Jan","time_html":"10–16 h<br>Zoom","register":"Register by 11 Jan","picto":[{"name":"figure","pose":"stand","hold":"laptop"},"book_pen"]},
- {"id":"S1_E007","layout":"S1","cat":"Wohlbefinden","head1":"Mental","head2":"Health","kicker":"CERes Workshop","date_big":"21–22 Jan","time":"Thu 13–17 h, Fri 9–13 h","register":"Register by 14 Jan","picto":[{"name":"figure","pose":"stand"},"leaf","tree_winter"]},
- {"id":"W1_0109","layout":"W1","range":"18–24 January","items":[
-   {"cat":"Schreiben","wd":"Mon","d":"18","m":"Jan","title":"Advanced academic writing","meta":"Zoom, register by 11 Jan"},
-   {"cat":"Wohlbefinden","wd":"Thu","d":"21","m":"Jan","title":"Mental health in academia","meta":"CERes, register by 14 Jan"},
-   {"cat":"Workshop","wd":"Thu","d":"21","m":"Jan","title":"GenAI Lab","meta":"Zoom, register by 14 Jan"}]}
+ {
+  "id": "S1_E004",
+  "layout": "S1",
+  "cat": "Karriere",
+  "head1": "Academic",
+  "head2": "careers",
+  "kicker": "CERes Walk & Talk",
+  "date_big": "12 Jan",
+  "time": "Tue 11–12 h, CERes",
+  "register": "Register by 5 Jan",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "walk"
+   },
+   {
+    "name": "figure",
+    "pose": "walk",
+    "hat": "grad",
+    "scale": 0.95
+   },
+   "tree_winter"
+  ]
+ },
+ {
+  "id": "S2_E005",
+  "layout": "S2",
+  "cat": "Workshop",
+  "day_big": "14",
+  "month_big": "Jan",
+  "kicker": "CERes Workshop",
+  "title": "Reading, fast and slow",
+  "sub": "From skimming to deep dive",
+  "time": "Thu 14 + Fri 29 Jan, 9–13 h",
+  "place": "CERes and Zoom",
+  "register": "Register by 7 Jan",
+  "picto": [
+   "book_pen"
+  ]
+ },
+ {
+  "id": "S3_E006",
+  "layout": "S3",
+  "cat": "Schreiben",
+  "kicker": "CERes Workshop",
+  "title": "Advanced academic writing",
+  "sub": "Bring 3 to 4 pages of your own text",
+  "date_big": "18 Jan",
+  "time_html": "10–16 h<br>Zoom",
+  "register": "Register by 11 Jan",
+  "picto": [
+   "book_pen"
+  ]
+ },
+ {
+  "id": "S1_E007",
+  "layout": "S1",
+  "cat": "Wohlbefinden",
+  "head1": "Mental",
+  "head2": "Health",
+  "kicker": "CERes Workshop",
+  "date_big": "21–22 Jan",
+  "time": "Thu 13–17 h, Fri 9–13 h",
+  "register": "Register by 14 Jan",
+  "picto": [
+   "leaf"
+  ]
+ },
+ {
+  "id": "W1_0109",
+  "layout": "W1",
+  "range": "18–24 January",
+  "items": [
+   {
+    "cat": "Schreiben",
+    "wd": "Mon",
+    "d": "18",
+    "m": "Jan",
+    "title": "Advanced academic writing",
+    "meta": "Zoom, register by 11 Jan"
+   },
+   {
+    "cat": "Wohlbefinden",
+    "wd": "Thu",
+    "d": "21",
+    "m": "Jan",
+    "title": "Mental health in academia",
+    "meta": "CERes, register by 14 Jan"
+   },
+   {
+    "cat": "Workshop",
+    "wd": "Thu",
+    "d": "21",
+    "m": "Jan",
+    "title": "GenAI Lab",
+    "meta": "Zoom, register by 14 Jan"
+   }
+  ]
+ }
 ]

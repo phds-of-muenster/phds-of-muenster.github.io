@@ -104,8 +104,15 @@ SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "
           6: "summer", 7: "summer", 8: "summer", 9: "autumn", 10: "autumn", 11: "autumn"}
 
 
-def scene(items, accent, width=360, height=240, ground=True, gap=10, ink=INK):
+GROUNDED = {"figure", "tree_winter", "tree_spring", "tree_summer", "tree_autumn", "arcade", "gable", "bike"}
+
+
+def scene(items, accent, width=360, height=240, ground=None, gap=10, ink=INK):
+    """ground=None: draw the ground line only if something stands on it (figures, trees, buildings)."""
     _LINE[0] = ink
+    names = [it if isinstance(it, str) else it["name"] for it in items]
+    if ground is None:
+        ground = any(n in GROUNDED for n in names)
     x, parts = 0, []
     for it in items:
         spec = {"name": it} if isinstance(it, str) else dict(it)
@@ -113,6 +120,7 @@ def scene(items, accent, width=360, height=240, ground=True, gap=10, ink=INK):
         flip, s = spec.pop("flip", False), spec.pop("scale", 1.0)
         parts.append(_g(fn(accent, **spec), x, flip, s, w)); x += w * s + gap
     vb = x - gap
+    top = -40 if ground or "figure" in names else 20   # single objects: crop the empty sky so they can be larger
     line = f'<path d="M6 190 H{vb - 6}" stroke="{ink}" stroke-width="{SW}" stroke-linecap="round"/>' if ground else ""
-    return (f'<svg aria-hidden="true" width="{width}" height="{height}" viewBox="0 -40 {vb} 240" '
+    return (f'<svg aria-hidden="true" width="{width}" height="{height}" viewBox="0 {top} {vb} {200 - top + (0 if ground else -10)}" '
             f'preserveAspectRatio="xMidYMax meet">{"".join(parts)}{line}</svg>')

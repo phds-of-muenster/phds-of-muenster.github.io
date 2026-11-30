@@ -1,0 +1,118 @@
+[
+ {
+  "id": "S3_E002",
+  "layout": "S3",
+  "cat": "Networking",
+  "kicker": "CERes Walk & Talk",
+  "title": "Während der Promotion ins Ausland?",
+  "sub": "Eine Stunde Austausch im Gehen",
+  "date_big": "8 Dec",
+  "time_html": "11–12 h<br>in German",
+  "register": "Register now",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "walk",
+    "hold": "suitcase"
+   },
+   {
+    "name": "figure",
+    "pose": "walk",
+    "scale": 0.92
+   },
+   "tree_winter"
+  ]
+ },
+ {
+  "id": "S1_E004",
+  "layout": "S1",
+  "cat": "Karriere",
+  "head1": "Academic",
+  "head2": "careers",
+  "kicker": "CERes Walk & Talk",
+  "date_big": "12 Jan",
+  "time": "Tue 11–12 h, Botanical Garden",
+  "register": "Register by 5 Jan",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "walk"
+   },
+   {
+    "name": "figure",
+    "pose": "walk",
+    "hat": "grad",
+    "scale": 0.95
+   },
+   "tree_winter"
+  ]
+ },
+ {
+  "id": "S2_E006",
+  "layout": "S2",
+  "cat": "Schreiben",
+  "day_big": "18",
+  "month_big": "Jan",
+  "kicker": "CERes Workshop",
+  "title": "Advanced academic writing",
+  "sub": "Bring 3 to 4 pages of your own text",
+  "time": "Mon, 10–16 h",
+  "place": "Zoom",
+  "register": "Register by 11 Jan",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "read"
+   },
+   "book_pen"
+  ]
+ },
+ {
+  "id": "S3_E011",
+  "layout": "S3",
+  "cat": "Networking",
+  "kicker": "CERes Workshop",
+  "title": "Professional Networking",
+  "sub": "Network on purpose",
+  "date_big": "3 + 10 Feb",
+  "time_html": "10–13 h<br>13–17 h",
+  "register": "Register by 27 Jan",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "talk",
+    "bubble": true
+   },
+   {
+    "name": "figure",
+    "pose": "stand"
+   },
+   {
+    "name": "figure",
+    "pose": "talk",
+    "flip": true,
+    "bubble": true
+   }
+  ]
+ },
+ {
+  "id": "S4_E009",
+  "layout": "S4",
+  "cat": "Karriere",
+  "kicker": "CERes Spill the tea!",
+  "date_big": "28 Jan",
+  "title": "Von der Wissenschaft in den Journalismus?",
+  "sub": "Erfahrungen aus erster Hand",
+  "time": "Thu 12–13:30 h, Zoom, in German",
+  "register": "Register by 21 Jan",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "talk",
+    "bubble": true
+   },
+   "cup",
+   "microphone"
+  ]
+ }
+]

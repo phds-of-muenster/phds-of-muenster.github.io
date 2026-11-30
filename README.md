@@ -16,6 +16,10 @@ The event table (Claude Sheet "PhD Münster – Event-Pipeline") is the single s
 
 ## Folders
 
+- `DESIGN.md`: binding design guide (tokens, text rules, layouts, event-specific pictograms, quality check).
+- `scripts/pictos.py`: pictogram kit (figures, objects, seasons, Münster motifs) for event-specific scenes.
+- `scripts/kit.py` and `scripts/concepts.py`: layout building blocks and new layout concepts.
+
 - `scripts/render.py`: post templates S1 Bogen, S2 Großes Datum, S3 Farbfeld; overviews W1 Liste, W2 Wochenleiste (W3 kept, not in rotation). Fits headlines to their box. Also writes a 1080x1920 story.
 - `scripts/schedule.py`: posting-date rules v3.
 - `scripts/build_linkpage.py`: builds the link-in-bio page into `site/` from `data/linkpage_events.json` and `data/bio_links.json`.

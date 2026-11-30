@@ -8,6 +8,8 @@ Layouts mirror the editable canvas "PhD Reps Münster – Instagram-Vorlagen".
 Usage: python3 render_v5.py <posts.json> <outdir>
 """
 import json, sys, html, re, base64, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pictos import scene
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
@@ -48,6 +50,14 @@ _LOGO = base64.b64encode((ROOT / "assets/logo.png").read_bytes()).decode()
 def mark(pos, w=112):  # the PhD representatives' own logo (round stamp)
     return f'<img class="mark" alt="" src="data:image/png;base64,{_LOGO}" style="{pos};width:{w}px;height:auto">'
 
+def picto(p, pos, w, h, on_color=False):
+    """Optional thematic scene, e.g. "picto": ["walkers", "tree_winter"] (see pictos.py).
+    On a colour field the accent fills turn cream; on cream they take the category colour.
+    The renderer removes it automatically if it would touch any text."""
+    if not p.get("picto"): return ""
+    acc = CREAM if on_color else CAT[p["cat"]]
+    return f'<div class="picto" style="position:absolute;{pos};width:{w}px;height:{h}px">{scene(p["picto"], acc, w, h)}</div>'
+
 def arcade(color, y0, n=9, w=1080, h=118):
     aw = w / n
     d = " ".join(f"M{i*aw+10:.0f} {h} V56 A50 50 0 0 1 {(i+1)*aw-10:.0f} 56 V{h}" for i in range(n))
@@ -59,12 +69,13 @@ def s1_bogen(p):
     return f"""<div class="p">
       <div class="head fit" style="position:absolute;left:80px;right:80px;top:80px;font-size:128px">{e(p['head1'])}<br>{e(p['head2'])}</div>
       <div style="position:absolute;left:150px;right:150px;top:450px;bottom:0;background:{c};border-radius:390px 390px 0 0;
-                  display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:210px">
+                  display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:{290 if p.get('picto') else 210}px">
         <div class="caps">{e(p['kicker'])}</div>
         <div class="b fit" style="font-size:128px;line-height:1;margin-top:24px;letter-spacing:-3px;white-space:nowrap;max-width:700px">{e(p['date_big'])}</div>
         <div class="i" style="font-size:38px;margin-top:24px">{e(p['time'])}</div>
         <div class="i" style="font-size:32px;margin-top:64px">{e(p['register'])}</div>
       </div>
+      {picto(p, 'left:350px;top:500px', 380, 220, True)}
       {mark('left:26px;bottom:30px')}
     </div>"""
 
@@ -82,6 +93,7 @@ def s2_datum(p):
         <div style="font-size:36px;line-height:1.4">{e(p['time'])}<br>{e(p['place'])}</div>
         <div class="i" style="font-size:32px;line-height:1.45;text-align:right">{e(p['register']).replace(', ','<br>',1)}</div>
       </div>
+      {picto(p, 'left:80px;top:300px', 360, 300)}
       {mark('right:80px;bottom:280px')}
     </div>"""
 
@@ -93,6 +105,7 @@ def s3_farbfeld(p):
         <div class="head fit" style="font-size:100px;margin-top:30px;letter-spacing:-1px;line-height:.95">{e(p['title'])}</div>
         <div class="i" style="font-size:40px;margin-top:34px">{e(p['sub'])}</div>
       </div>
+      {picto(p, 'right:70px;top:565px', 380, 185, True)}
       {arcade(c, 733)}
       <div style="position:absolute;left:80px;right:80px;top:950px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px">
         <div class="b fit" style="font-size:116px;line-height:.9;letter-spacing:-3px;white-space:nowrap">{e(p['date_big'])}</div>
@@ -150,6 +163,11 @@ def w3_baender(p):
     </div>"""
 
 LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
+try:  # approved and experimental concepts built from kit.py
+    from concepts import build_concepts
+    LAYOUTS.update(build_concepts(globals()))
+except ImportError:
+    pass
 
 # Shrink every .fit element until its content (longest word, or a nowrap line) fits its box.
 FIT_JS = """() => {
@@ -159,6 +177,40 @@ FIT_JS = """() => {
     const min = fs * 0.55;
     while (t.scrollWidth > t.clientWidth + 1 && fs > min) { fs -= 2; t.style.fontSize = fs + 'px'; }
     if (t.scrollWidth > t.clientWidth + 1) bad.push(t.textContent.trim());
+  }
+  // a pictogram must not touch any visible text (measured on the text itself, not its box)
+  const textRects = [];
+  const walker = document.createTreeWalker(document.querySelector('.p'), NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (!n.textContent.trim() || n.parentElement.closest('.picto') || n.parentElement.closest('svg')) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    const fs = parseFloat(getComputedStyle(n.parentElement).fontSize);
+    for (const q of r.getClientRects()) {   // glyph band: about 0.72 em around the line's middle
+      const mid = (q.top + q.bottom) / 2, h = fs * 0.36;
+      textRects.push([{left: q.left, right: q.right, top: mid - h, bottom: mid + h}, n.textContent.trim()]);
+    }
+  }
+  for (const pic of document.querySelectorAll('.picto')) {
+    // bounds of what is actually drawn, not of the slot
+    let r = null;
+    for (const g of pic.querySelectorAll('svg > *')) {
+      const b = g.getBoundingClientRect();
+      r = r ? {left: Math.min(r.left, b.left), top: Math.min(r.top, b.top), right: Math.max(r.right, b.right), bottom: Math.max(r.bottom, b.bottom)} : b;
+    }
+    if (!r) continue;
+    const pad = 12;
+    for (const [t, txt] of textRects) {
+      if (t.left < r.right + pad && t.right > r.left - pad && t.top < r.bottom + pad && t.bottom > r.top - pad) {
+        pic.remove(); bad.push('picto removed: overlaps ' + txt.slice(0, 30)); break; }
+    }
+  }
+  // no text may sit on other text
+  for (let i = 0; i < textRects.length; i++) for (let j = i + 1; j < textRects.length; j++) {
+    const [a, ta] = textRects[i], [b, tb] = textRects[j];
+    if (ta === tb) continue;
+    if (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2)
+      bad.push('text overlap: ' + ta.slice(0, 20) + ' / ' + tb.slice(0, 20));
   }
   const p = document.querySelector('.p').getBoundingClientRect();
   for (const el of document.querySelectorAll('.p *')) {

@@ -16,11 +16,12 @@ Props, nature and Münster motifs: see ITEMS below. New primitives may be added 
 """
 INK = "#1E1B18"
 SW = 5
+_LINE = [INK]  # line colour of the current scene (cream on dark colour fields)
 
 
 def _g(body, x=0, flip=False, s=1.0, w=200):
     tr = f"translate({x + (w * s if flip else 0)},{190 * (1 - s)}) scale({-s if flip else s},{s})"
-    return (f'<g transform="{tr}" fill="none" stroke="{INK}" stroke-width="{SW / s:.2f}" '
+    return (f'<g transform="{tr}" fill="none" stroke="{_LINE[0]}" stroke-width="{SW / s:.2f}" '
             f'stroke-linecap="round" stroke-linejoin="round">{body}</g>')
 
 
@@ -40,7 +41,7 @@ def figure(accent, pose="walk", hold=None, bubble=False, hat=None):
             "wave": f"M{cx} {sh} L{cx-14} {hip} M{cx} {sh} L{cx+22} {sh-14} L{cx+26} {sh-38}"}[pose]
     body = f'<circle cx="{cx}" cy="{top + r}" r="{r}"/><path d="M{cx} {neck} L{cx + 2} {hip}"/><path d="{legs}"/><path d="{arms}"/>'
     if hat == "grad":
-        body += f'<path d="M{cx-20} {top+2} L{cx} {top-8} L{cx+20} {top+2} L{cx} {top+12} Z" fill="{INK}"/><path d="M{cx+20} {top+2} v14"/>'
+        body += f'<path d="M{cx-20} {top+2} L{cx} {top-8} L{cx+20} {top+2} L{cx} {top+12} Z" fill="{_LINE[0]}"/><path d="M{cx+20} {top+2} v14"/>'
     hx, hy = {"walk": (cx + 22, hip - 14), "stand": (cx + 14, hip), "talk": (cx - 14, hip),
               "read": (cx + 30, sh + 22), "wave": (cx - 14, hip)}[pose]
     if hold == "suitcase":
@@ -65,7 +66,7 @@ def _trunk():
 def _dots(pts, r, fill):
     return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="none"/>' for x, y in pts)
 
-def tree_winter(a):  return _trunk() + _dots([(40, 60), (160, 40), (150, 130), (45, 150), (170, 95), (30, 105), (100, 25), (130, 165), (70, 30)], 2.5, INK)
+def tree_winter(a):  return _trunk() + _dots([(40, 60), (160, 40), (150, 130), (45, 150), (170, 95), (30, 105), (100, 25), (130, 165), (70, 30)], 2.5, _LINE[0])
 def tree_spring(a):  return _trunk() + _dots([(62, 104), (140, 82), (78, 58), (122, 50), (58, 90), (146, 70), (100, 70), (88, 44), (132, 100)], 7, a)
 def tree_summer(a):  return f'<path d="M100 190 V110"/><circle cx="100" cy="76" r="56" fill="{a}"/>'
 def tree_autumn(a):
@@ -103,7 +104,8 @@ SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "
           6: "summer", 7: "summer", 8: "summer", 9: "autumn", 10: "autumn", 11: "autumn"}
 
 
-def scene(items, accent, width=360, height=240, ground=True, gap=10):
+def scene(items, accent, width=360, height=240, ground=True, gap=10, ink=INK):
+    _LINE[0] = ink
     x, parts = 0, []
     for it in items:
         spec = {"name": it} if isinstance(it, str) else dict(it)
@@ -111,6 +113,6 @@ def scene(items, accent, width=360, height=240, ground=True, gap=10):
         flip, s = spec.pop("flip", False), spec.pop("scale", 1.0)
         parts.append(_g(fn(accent, **spec), x, flip, s, w)); x += w * s + gap
     vb = x - gap
-    line = f'<path d="M6 190 H{vb - 6}" stroke="{INK}" stroke-width="{SW}" stroke-linecap="round"/>' if ground else ""
+    line = f'<path d="M6 190 H{vb - 6}" stroke="{ink}" stroke-width="{SW}" stroke-linecap="round"/>' if ground else ""
     return (f'<svg aria-hidden="true" width="{width}" height="{height}" viewBox="0 -40 {vb} 240" '
             f'preserveAspectRatio="xMidYMax meet">{"".join(parts)}{line}</svg>')

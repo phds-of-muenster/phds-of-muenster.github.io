@@ -50,13 +50,24 @@ _LOGO = base64.b64encode((ROOT / "assets/logo.png").read_bytes()).decode()
 def mark(pos, w=112):  # the PhD representatives' own logo (round stamp)
     return f'<img class="mark" alt="" src="data:image/png;base64,{_LOGO}" style="{pos};width:{w}px;height:auto">'
 
+def _lum(hexc):
+    r, g, b = (int(hexc[i:i+2], 16) / 255 for i in (1, 3, 5))
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+def on(c):
+    """Text colour on a colour field: ink on light colours, cream on dark ones (e.g. forest green)."""
+    return CREAM if _lum(c) < 0.18 else INK
+
 def picto(p, pos, w, h, on_color=False):
     """Optional thematic scene, e.g. "picto": ["walkers", "tree_winter"] (see pictos.py).
     On a colour field the accent fills turn cream; on cream they take the category colour.
     The renderer removes it automatically if it would touch any text."""
     if not p.get("picto"): return ""
-    acc = CREAM if on_color else CAT[p["cat"]]
-    return f'<div class="picto" style="position:absolute;{pos};width:{w}px;height:{h}px">{scene(p["picto"], acc, w, h)}</div>'
+    c = CAT[p["cat"]]
+    acc = (CREAM if on(c) == INK else "#8CA392") if on_color else c
+    ink = on(c) if on_color else INK
+    return f'<div class="picto" style="position:absolute;{pos};width:{w}px;height:{h}px">{scene(p["picto"], acc, w, h, ink=ink)}</div>'
 
 def arcade(color, y0, n=9, w=1080, h=118):
     aw = w / n
@@ -68,7 +79,7 @@ def s1_bogen(p):
     c = CAT[p["cat"]]
     return f"""<div class="p">
       <div class="head fit" style="position:absolute;left:80px;right:80px;top:80px;font-size:128px">{e(p['head1'])}<br>{e(p['head2'])}</div>
-      <div style="position:absolute;left:150px;right:150px;top:450px;bottom:0;background:{c};border-radius:390px 390px 0 0;
+      <div style="position:absolute;left:150px;right:150px;top:450px;bottom:0;background:{c};color:{on(c)};border-radius:390px 390px 0 0;
                   display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:{290 if p.get('picto') else 210}px">
         <div class="caps">{e(p['kicker'])}</div>
         <div class="b fit" style="font-size:128px;line-height:1;margin-top:24px;letter-spacing:-3px;white-space:nowrap;max-width:700px">{e(p['date_big'])}</div>
@@ -89,7 +100,7 @@ def s2_datum(p):
         <div class="head fit" style="font-size:96px;letter-spacing:-1px;line-height:.95">{e(p['title'])}</div>
         <div class="i" style="font-size:40px;margin-top:26px;color:{SOFT}">{e(p['sub'])}</div>
       </div>
-      <div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:{c};padding:50px 80px;display:flex;justify-content:space-between;align-items:flex-start">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:{c};color:{on(c)};padding:50px 80px;display:flex;justify-content:space-between;align-items:flex-start">
         <div style="font-size:36px;line-height:1.4">{e(p['time'])}<br>{e(p['place'])}</div>
         <div class="i" style="font-size:32px;line-height:1.45;text-align:right">{e(p['register']).replace(', ','<br>',1)}</div>
       </div>
@@ -100,7 +111,7 @@ def s2_datum(p):
 def s3_farbfeld(p):
     c = CAT[p["cat"]]
     return f"""<div class="p">
-      <div style="position:absolute;left:0;right:0;top:0;height:760px;background:{c};padding:96px 80px 0">
+      <div style="position:absolute;left:0;right:0;top:0;height:760px;background:{c};color:{on(c)};padding:96px 80px 0">
         <div class="caps">{e(p['kicker'])}</div>
         <div class="head fit" style="font-size:100px;margin-top:30px;letter-spacing:-1px;line-height:.95">{e(p['title'])}</div>
         <div class="i" style="font-size:40px;margin-top:34px">{e(p['sub'])}</div>
@@ -118,7 +129,7 @@ def s3_farbfeld(p):
 # ---------- Weekly overview -----------------------------------------------------
 def w1_liste(p):
     rows = "".join(f"""<div style="display:flex;gap:44px;align-items:center">
-          <div style="width:160px;height:200px;flex:none;background:{CAT[it['cat']]};border-radius:80px 80px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px">
+          <div style="width:160px;height:200px;flex:none;background:{CAT[it['cat']]};color:{on(CAT[it['cat']])};border-radius:80px 80px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px">
             <div class="caps" style="font-size:26px">{e(it['wd'])}</div><div class="b" style="font-size:84px;line-height:1">{e(it['d'])}</div></div>
           <div style="min-width:0;flex:1"><div class="b fit" style="font-size:54px;line-height:1.05">{e(it['title'])}</div>
                <div class="i" style="font-size:32px;margin-top:12px;color:{SOFT}">{e(it['meta'])}</div></div></div>""" for it in p["items"])
@@ -134,7 +145,7 @@ def w2_woche(p):
     cols = ""
     for i, d in enumerate(p["week"]):
         hit = next((it for it in p["items"] if it["d"] == d), None)
-        sty = f"background:{CAT[hit['cat']]}" if hit else f"border:2px solid #C9BFAE;border-bottom:none;color:{MUTE}"
+        sty = f"background:{CAT[hit['cat']]};color:{on(CAT[hit['cat']])}" if hit else f"border:2px solid #C9BFAE;border-bottom:none;color:{MUTE}"
         cols += f'<div style="flex:1;height:220px;{sty};border-radius:60px 60px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px"><div class="caps" style="font-size:22px;letter-spacing:2px">{days[i]}</div><div class="b" style="font-size:52px;line-height:1">{d}</div></div>'
     rows = "".join(f'''<div style="display:flex;gap:32px;align-items:flex-start">
           <div style="width:40px;height:52px;flex:none;margin-top:4px;background:{CAT[it['cat']]};border-radius:20px 20px 0 0"></div>
@@ -149,7 +160,7 @@ def w2_woche(p):
     </div>"""
 
 def w3_baender(p):
-    bands = "".join(f"""<div style="flex:1;background:{CAT[it['cat']]};display:flex;align-items:center;padding:0 80px;gap:44px">
+    bands = "".join(f"""<div style="flex:1;background:{CAT[it['cat']]};color:{on(CAT[it['cat']])};display:flex;align-items:center;padding:0 80px;gap:44px">
           <div style="width:170px;flex:none"><div class="caps" style="font-size:26px">{e(it['wd'])}</div><div class="b" style="font-size:92px;line-height:.95">{e(it['d'])}<span style="font-size:40px"> {e(it['m'])}</span></div></div>
           <div style="min-width:0;flex:1"><div class="b fit" style="font-size:54px;line-height:1.05">{e(it['title'])}</div><div class="i" style="font-size:32px;margin-top:10px">{e(it['meta'])}</div></div></div>""" for it in p["items"])
     return f"""<div class="p" style="display:flex;flex-direction:column">

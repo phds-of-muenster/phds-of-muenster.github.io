@@ -201,11 +201,11 @@
   "end": "2027-02-12",
   "when": "Fri 12 Feb, 09:00–17:00",
   "meta": "CERes workshop, Zoom, English",
-  "deadline": "2027-02-05",
+  "deadline": "2027-01-29",
   "post": "2027-01-22",
   "url": "https://www.uni-muenster.de/Fortbildung/en/gesamtprogramm/wissenschaft/promovierende_postdocs/workshops-coworking/gsp.html",
   "cat": "Workshop",
-  "dl_est": true
+  "dl_est": false
  },
  {
   "id": "E034",

@@ -76,7 +76,7 @@ footer a{{text-decoration:underline}}
 <body><main>
 <header>{MARK}<span class="word">PhDs of<br>Münster</span></header>
 <h1>Events &amp; links</h1>
-<p class="lead">Workshops, events and support for doctoral researchers in Münster. Tap an event to register.</p>
+<p class="lead">Workshops, events and support for doctoral researchers in Münster.</p>
 <section id="latest" hidden><h2>From our latest posts</h2><div id="latest-list"></div></section>
 <section><h2>Upcoming events</h2>
 {"".join(months)}

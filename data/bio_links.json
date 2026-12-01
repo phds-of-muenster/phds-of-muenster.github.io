@@ -1,8 +1,7 @@
-{"stay":[
- {"label":"Mailing list","sub":"promovierenden-info: events and news by email","url":"https://listserv.uni-muenster.de/mailman/listinfo/promovierenden-info"},
- {"label":"WhatsApp community","sub":"Chat with other PhDs in Münster","url":null},
- {"label":"Instagram","sub":"@phds_of_muenster","url":"https://www.instagram.com/phds_of_muenster/"}],
- "support":[
- {"label":"PhD representation in the AStA","sub":"Who we are and how to reach us","url":"https://www.asta.ms/autonome-referate/promovierendenvertretung"},
- {"label":"CERes workshop programme","sub":"All workshops for doctoral researchers","url":"https://www.uni-muenster.de/CERes/en/qualifizierung/workshops/"},
- {"label":"CERes event series","sub":"Walk & Talk, Spill the tea! and more","url":"https://www.uni-muenster.de/CERes/en/qualifizierung/veranstaltungsreihen/"}]}
+{"stay": [
+ {"label": "Mailing list", "sub": "promovierenden-info: events and news by email", "url": "https://listserv.uni-muenster.de/mailman/listinfo/promovierenden-info"},
+ {"label": "WhatsApp community", "sub": "Chat with other PhDs in Münster", "url": null},
+ {"label": "Instagram", "sub": "@phds_of_muenster", "url": "https://www.instagram.com/phds_of_muenster/"}], "support": [
+ {"label": "PhD representation in the AStA", "sub": "Who we are and how to reach us", "url": "https://www.asta.ms/autonome-referate/promovierendenvertretung"},
+ {"label": "CERes workshop programme", "sub": "All workshops for doctoral researchers", "url": "https://www.uni-muenster.de/CERes/en/qualifizierung/workshops/"},
+ {"label": "CERes event series", "sub": "Walk & Talk, Spill the tea! and more", "url": "https://www.uni-muenster.de/CERes/en/qualifizierung/veranstaltungsreihen/"}], "imprint": "legal.html#imprint", "privacy": "legal.html#privacy"}

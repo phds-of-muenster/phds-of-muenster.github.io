@@ -18,8 +18,8 @@ def card(x):
     d = date.fromisoformat(x["start"]); dl = x.get("deadline")
     if x.get("full"):                       # fully booked according to the event table
         dltxt = "Fully booked: join the waitlist"
-    elif dl:
-        dltxt = f'Register by {"approx. " if x.get("dl_est") else ""}{int(dl[8:])} {MON[int(dl[5:7])-1]}'
+    elif dl and not x.get("dl_est"):          # only confirmed deadlines are shown
+        dltxt = f'Register by {int(dl[8:])} {MON[int(dl[5:7])-1]}'
     else:
         dltxt = "Register now"
     return f'''<a class="ev" href="{e(x['url'])}" data-end="{x['end']}" data-start="{x['start']}" data-post="{x.get('post') or ''}" data-deadline="{dl or ''}" data-est="{1 if x.get('dl_est') else 0}" data-full="{1 if x.get('full') else 0}" rel="noopener">

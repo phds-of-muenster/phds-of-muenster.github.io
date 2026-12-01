@@ -16,8 +16,13 @@ MARK = '<img src="logo.png" alt="PhD Representatives, University of Muenster" wi
 
 def card(x):
     d = date.fromisoformat(x["start"]); dl = x.get("deadline")
-    dltxt = f'Register by {"approx. " if x.get("dl_est") else ""}{int(dl[8:])} {MON[int(dl[5:7])-1]}' if dl else "Register now, waitlist if full"
-    return f'''<a class="ev" href="{e(x['url'])}" data-end="{x['end']}" data-start="{x['start']}" data-post="{x.get('post') or ''}" data-deadline="{dl or ''}" rel="noopener">
+    if x.get("full"):                       # fully booked according to the event table
+        dltxt = "Fully booked: join the waitlist"
+    elif dl:
+        dltxt = f'Register by {"approx. " if x.get("dl_est") else ""}{int(dl[8:])} {MON[int(dl[5:7])-1]}'
+    else:
+        dltxt = "Register now"
+    return f'''<a class="ev" href="{e(x['url'])}" data-end="{x['end']}" data-start="{x['start']}" data-post="{x.get('post') or ''}" data-deadline="{dl or ''}" data-est="{1 if x.get('dl_est') else 0}" data-full="{1 if x.get('full') else 0}" rel="noopener">
   <span class="arch" style="background:{CAT.get(x.get('cat'),'#C9BFAE')}"><b>{d.day}</b><small>{MON[d.month-1]}</small></span>
   <span class="txt"><strong>{e(x['title'])}</strong><span class="when">{e(x['when'])}</span><span class="meta">{e(x['meta'])}</span>
   <span class="dl">{e(dltxt)}</span></span><span class="go" aria-hidden="true">&rarr;</span></a>'''
@@ -79,8 +84,8 @@ footer a{{text-decoration:underline}}
 </section>
 <section><h2>Stay in the loop</h2>{"".join(link(l) for l in links["stay"])}</section>
 <section><h2>Support and programmes</h2>{"".join(link(l) for l in links["support"])}</section>
-<footer>Run by the PhD representatives in the AStA, University of Münster. Updated {built.day} {MON[built.month-1]} {built.year}.<br>
-Registration happens on the organisers' pages. <a href="https://www.asta.ms">Imprint and privacy: AStA Münster</a></footer>
+<footer>PhD representatives in the AStA, University of Münster<br>
+<a href="{e(links.get("imprint", "https://www.asta.ms"))}">Imprint</a>&nbsp;&nbsp;&nbsp;<a href="{e(links.get("privacy", "https://www.asta.ms"))}">Privacy</a></footer>
 </main>
 <script>
 (function(){{
@@ -88,8 +93,10 @@ Registration happens on the organisers' pages. <a href="https://www.asta.ms">Imp
   var ago=new Date(t.getTime()-14*864e5).toISOString().slice(0,10), shown=0, latest=[];
   document.querySelectorAll('.ev').forEach(function(a){{
     if(a.dataset.end<d){{a.remove();return}}
+    if(a.dataset.deadline&&a.dataset.deadline<d&&a.dataset.full!=='1'){{
+      if(a.dataset.est!=='1'){{a.remove();return}}
+      a.classList.add('closed');a.querySelector('.dl').textContent='Registration may be closed, check the event page'}}
     shown++;
-    if(a.dataset.deadline&&a.dataset.deadline<d){{a.classList.add('closed');a.querySelector('.dl').textContent='Registration closed, try the waitlist'}}
     if(a.dataset.post&&a.dataset.post<=d&&a.dataset.post>=ago) latest.push(a);
   }});
   document.querySelectorAll('h3[data-month]').forEach(function(h){{var n=h.nextElementSibling;if(!n||!n.classList.contains('ev'))h.remove()}});

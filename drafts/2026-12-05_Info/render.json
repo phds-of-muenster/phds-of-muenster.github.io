@@ -1,0 +1,14 @@
+[
+ {
+  "id": "Info",
+  "layout": "S3",
+  "cat": "Info",
+  "kicker": "PhD representatives, AStA",
+  "title": "Hello, PhDs of Münster",
+  "sub": "Workshops and events for doctoral researchers",
+  "date_big": "Mon–Fri",
+  "time_html": "event posts<br>Saturdays: overview",
+  "register": "Mailing list: promovierenden-info",
+  "picto": ["gable"]
+ }
+]

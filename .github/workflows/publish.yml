@@ -2,7 +2,7 @@ name: Publish to Instagram
 # Publishes queue items whose publish_at has passed. Only approved posts ever reach queue/.
 on:
   schedule:
-    - cron: "5,35 7-18 * * *"   # every 30 min, 08:05-19:35 Berlin (winter time)
+    - cron: "5,35 5-21 * * *"   # every 30 min, 06:05-22:35 Berlin (winter time), 07:05-23:35 summer
   workflow_dispatch:
 permissions:
   contents: write

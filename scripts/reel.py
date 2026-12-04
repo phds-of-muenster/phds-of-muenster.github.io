@@ -15,6 +15,7 @@ Each block may carry "at": seconds after the scene start (default: staggered by 
 The first frame is the cover: put the hook (kicker + headline) of scene 1 at "at": -1 so it shows from frame 0.
 A scene may set "field": true for a colour field behind the upper part.
 Frames are captured with Playwright and piped straight into ffmpeg (no PNGs on disk).
+Also writes cover.jpg (first frame) next to the video; the first frame is the Reel cover.
 """
 import json, subprocess, sys, os, html
 from pathlib import Path
@@ -138,7 +139,8 @@ def main():
         ff.stdin.close(); rc = ff.wait(); b.close()
         if rc != 0: sys.exit("ffmpeg failed")
         os.replace(tmp, out)
-        print(f"{out}: {n} frames, {total:.1f} s")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-frames:v", "1", "-q:v", "2", str(Path(out).with_name("cover.jpg"))], check=True)
+        print(f"{out}: {n} frames, {total:.1f} s, cover.jpg written")
 
 
 if __name__ == "__main__":

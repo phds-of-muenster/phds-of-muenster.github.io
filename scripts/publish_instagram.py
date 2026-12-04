@@ -1,9 +1,12 @@
 """Publish approved posts from queue/ to Instagram (runs in GitHub Actions).
 
 Each queue item is a folder queue/<YYYY-MM-DD>_<ID>/ with:
-  post.json   {"id", "publish_at" (ISO 8601 with offset), "caption", "alt_text", "story": true|false}
-  post.jpg    1080x1350 JPEG
-  story.jpg   1080x1920 JPEG (optional)
+  post.json   {"id", "publish_at" (ISO 8601 with offset), "caption", "alt_text", "story": true|false,
+               optional "type": "reel", "trial": "MANUAL"|"SS_PERFORMANCE" (reels only)}
+  post.jpg    1080x1350 JPEG            (image posts)
+  story.jpg   1080x1920 JPEG (optional)  (image posts)
+  post.mp4    1080x1920 H.264 + AAC     (reels; the same video also goes to the story)
+  cover.jpg   1080x1920 JPEG (optional)  (reel cover)
 Only Claude's Instagram-Manager role writes queue items, and only for posts Paul set to "Freigegeben".
 Due items are published once; the result goes to published/<folder>.json and the queue folder is removed.
 
@@ -36,16 +39,46 @@ def call(method, path, **params):
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"{method} {path}: {e.code} {e.read().decode()[:400]}")
 
-def wait_ready(container):
-    for _ in range(30):
+def wait_ready(container, tries=30):
+    for _ in range(tries):
         st = call("GET", container, fields="status_code").get("status_code")
         if st == "FINISHED": return
         if st in ("ERROR", "EXPIRED"): raise RuntimeError(f"container {container}: {st}")
         time.sleep(5)
     raise RuntimeError(f"container {container}: timeout")
 
+def rupload(container, path):
+    """Resumable upload of a local video straight to Meta (no public URL needed)."""
+    data = path.read_bytes()
+    req = urllib.request.Request(f"https://rupload.facebook.com/ig-api-upload/{VER}/{container}", data=data, method="POST",
+                                 headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(data))})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r: return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"rupload: {e.code} {e.read().decode()[:400]}")
+
+def publish_reel(user, folder, meta, rel):
+    params = {"media_type": "REELS", "upload_type": "resumable", "caption": meta["caption"], "share_to_feed": "true"}
+    if (folder / "cover.jpg").exists(): params["cover_url"] = f"{RAW}/{rel}/cover.jpg"
+    if meta.get("trial"): params["trial_params"] = json.dumps({"graduation_strategy": meta["trial"]})
+    if DRY:
+        print("DRY reel", folder / "post.mp4"); return {"dry_run": True}
+    c = call("POST", f"{user}/media", **params)["id"]; rupload(c, folder / "post.mp4"); wait_ready(c, tries=60)
+    media = call("POST", f"{user}/media_publish", creation_id=c)["id"]
+    res = {"media_id": media, "permalink": call("GET", media, fields="permalink").get("permalink")}
+    if meta.get("story") and not meta.get("trial"):
+        try:
+            s = call("POST", f"{user}/media", media_type="STORIES", upload_type="resumable")["id"]
+            rupload(s, folder / "post.mp4"); wait_ready(s, tries=60)
+            res["story_id"] = call("POST", f"{user}/media_publish", creation_id=s)["id"]
+        except RuntimeError as e:
+            res["story_error"] = str(e)
+    return res
+
 def publish(user, folder, meta):
     rel = folder.relative_to(ROOT).as_posix()
+    if meta.get("type") == "reel":
+        return publish_reel(user, folder, meta, rel)
     params = {"image_url": f"{RAW}/{rel}/post.jpg", "caption": meta["caption"]}
     if meta.get("alt_text"): params["alt_text"] = meta["alt_text"]
     if DRY:

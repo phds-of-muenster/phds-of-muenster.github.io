@@ -326,6 +326,8 @@ def w3_baender(p):
     </div>"""
 
 LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "S4": s4_fenster, "S5": s5_ticket, "S6": s6_kalender, "S7": s7_giebel, "S8": s8_arkaden, "S9": s9_kreis, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
+from compose import build as _build_compose, GAP_JS  # free composition from building blocks (layout "C")
+LAYOUTS["C"] = _build_compose(globals())
 try:  # approved and experimental concepts built from kit.py
     from concepts import build_concepts
     LAYOUTS.update({k: v for k, v in build_concepts(globals()).items() if k not in LAYOUTS})
@@ -394,7 +396,7 @@ def render(posts, out):
             pg = b.new_page(viewport={"width": 1080, "height": 1350})
             pg.set_content(f"<html lang='en'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{LAYOUTS[p['layout']](p)}</body></html>")
             pg.wait_for_timeout(150)
-            bad = pg.evaluate(FIT_JS)
+            bad = pg.evaluate(FIT_JS) + (pg.evaluate(GAP_JS) if p['layout'] == 'C' else [])
             if bad: problems[p["id"]] = bad
             png = out / f"{p['id']}.png"
             pg.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})

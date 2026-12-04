@@ -16,7 +16,7 @@ Paul approves every post. Changes to this guide only with Paul's approval.
 | Grid | outer margin 80 px, spacing in steps of 8 px |
 | Logo | the PhD representatives' round stamp, about 112 px, in a bottom corner; never altered |
 
-One colour per post from the seven palette colours above. The category colour is only a suggestion: colours rotate for variety, never the same colour as the post before, and layout plus colour never repeats within 9 posts. Set it as "color" in the post data. No gradients, shadows, photos of people, AI images, emoji, running heads or footer notes.
+One colour per post from the seven palette colours above. The category colour is only a suggestion; never the same colour as the post before. Set it as "color" in the post data. No gradients, shadows, photos of people, AI images, emoji, running heads or footer notes.
 
 ## Text on images
 
@@ -27,23 +27,23 @@ One colour per post from the seven palette colours above. The category colour is
 - No middle dots as separators; use a line break or a comma.
 - Less is more: kicker, title, at most one subtitle, date, times, deadline.
 
-## Layouts
+## Layouts: free composition (Paul, 4.12.)
 
-Nine single-post layouts in `scripts/render.py` (Paul, 4.12.: clearly different, but recognisably one brand). Sample with the same content: docs/Layout-Varianten.jpg.
-- S1 Bogen: headline on top, the arch fills the rest (date inside)
-- S2 Großes Datum: huge day number top right, colour band at the bottom
-- S3 Farbfeld: colour field on top, arcade row, date below
-- S4 Fenster: whole page in the colour, a cream arch window with the pictogram, text centred
-- S5 Ticket: an admission ticket with a date stub and perforation
-- S6 Kalenderblatt: tear-off calendar sheet with month header and huge day
-- S7 Giebel: the Prinzipalmarkt skyline of stepped gables along the bottom, the tallest house carries the date
-- S8 Arkaden-Trio: three arches like the Prinzipalmarkt facade, one fact each (date, when, where)
-- S9 Kreis: big colour circle cut by the page edge with the date
-All take the same fields: kicker, title (S1: head1/head2), sub, day_big, month_big, date_big, time, place, register, picto, cat/color.
-Weekly overview: W1 Liste, W2 Wochenleiste (W3 kept, not used). Experimental concepts in concepts.py are named K1, K2 ….
-- Variety is the point: no layout that is among the last 5 single posts (by post date), and vary pictogram, size and position. Two posts in a row must never look alike.
-- Pick the layout that suits the content: long titles S2, S5, S8; striking single date S6, S9; strong scene S1, S4; many facts S8. Say in the note why.
-- Same brand everywhere: cream, ink, exactly one palette colour, LM Roman, the arch motif, the round stamp.
+No fixed templates. Every single post and info post is composed individually from the building blocks in
+`scripts/compose.py` (layout "C"): colour field, arch (up or down), circle, arcade row, Münster gables, rule,
+perforation, calendar sheet, text (kicker, head, sub, meta, date, big number), text stack, pictogram, logo.
+The result must be recognisably the brand and fit the content, and no post may look like an earlier one.
+Examples: data/compose_examples.json and docs/Freie-Komposition_Beispiele.jpg. The nine presets S1–S9
+(docs/Layout-Varianten.jpg) are only inspiration, never a template to copy.
+
+Rules for every composition
+- Brand: cream background, ink text, exactly one palette colour (the category colour is a suggestion; never the same colour as the post before), LM Roman, at least one arch or arcade or gable element, the round stamp exactly once.
+- Hierarchy: the title is the most prominent text, then the date; kicker, times, place and registration smaller. Big numbers may bleed over the page edge ("bleed": true).
+- Space: text keeps at least 48 px from the page edge and at least 18 px from other text groups; inside a stack use gap 16–32. No text on text, no line, logo or pictogram touching text, no cramped corners, no tiny leftover gaps between shapes (either clearly apart, at least 40 px, or clearly touching).
+- Variety: before composing, look at the last 9 posts (drafts/*/render.json and the images). Do not reuse their main shape, its position or the colour of the post before. Two posts in a row must never look alike.
+- render.py must report "overflow: none" (it also checks edges, gaps, lines, logo and pictogram). Then look at the image yourself at phone size: calm, balanced, nothing squeezed. If in doubt, simplify.
+- Store the composition in the post's render.json (it is the record of the design).
+Weekly overview: W1 Liste, W2 Wochenleiste (W3 kept, not used); they may also be composed freely with "C".
 
 ## Pictograms (event-specific, sparing)
 

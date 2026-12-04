@@ -97,9 +97,12 @@ def gable(a):        return f'<path d="M50 190 V100 L70 100 L70 80 L85 80 L85 60
 def signpost(a):     return f'<path d="M100 190 V40"/><path d="M100 58 H160 L178 74 L160 90 H100 Z" fill="{a}"/><path d="M100 104 H42 L24 120 L42 136 H100"/>'
 def bike(a):         return '<circle cx="55" cy="150" r="32"/><circle cx="145" cy="150" r="32"/><path d="M55 150 L85 100 L130 100 L145 150 M85 100 L105 150 L130 100 M80 88 h18 M130 100 l-6 -20 h14"/>'
 
+def quiz(a):         return f'<path d="M36 40 h128 a16 16 0 0 1 16 16 v76 a16 16 0 0 1 -16 16 h-74 l-28 26 v-26 h-26 a16 16 0 0 1 -16 -16 v-76 a16 16 0 0 1 16 -16 z" fill="{a}"/><path d="M80 78 a20 20 0 1 1 28 18 c-6 3 -8 7 -8 13 v4"/><circle cx="100" cy="130" r="4" fill="{_LINE[0]}"/>'
+def pen_spark(a):    return f'<path d="M160 50 L80 140 l-6 20 l18 -10 L172 60 Z" fill="{a}"/><path d="M150 61 l12 10 M40 176 h72"/><path d="M62 36 Q66 64 92 68 Q66 72 62 100 Q58 72 32 68 Q58 64 62 36 Z" fill="{a}"/><path d="M150 124 q2 12 14 14 q-12 2 -14 14 q-2 -12 -14 -14 q12 -2 14 -14 z"/>'
+
 ITEMS = {"figure": (figure, 90)}
 for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, book_open, speech, briefcase,
-           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike]:
+           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark]:
     ITEMS[_f.__name__] = (_f, 200)
 
 SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",

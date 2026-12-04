@@ -82,7 +82,7 @@ def arcade(color, y0, n=9, w=1080, h=118):
 def s1_bogen(p):
     c = col(p)
     return f"""<div class="p">
-      <div class="head fit" style="position:absolute;left:80px;right:80px;top:80px;font-size:128px">{e(p['head1'])}<br>{e(p['head2'])}</div>
+      <div class="head fit" style="position:absolute;left:80px;right:80px;top:80px;font-size:128px;padding-bottom:20px">{e(p['head1'])}<br>{e(p['head2'])}</div>
       <div style="position:absolute;left:150px;right:150px;top:450px;bottom:0;background:{c};color:{on(c)};border-radius:390px 390px 0 0;
                   display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:{290 if p.get('picto') else 210}px">
         <div class="caps">{e(p['kicker'])}</div>

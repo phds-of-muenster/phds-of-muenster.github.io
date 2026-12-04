@@ -16,7 +16,7 @@ Paul approves every post. Changes to this guide only with Paul's approval.
 | Grid | outer margin 80 px, spacing in steps of 8 px |
 | Logo | the PhD representatives' round stamp, about 112 px, in a bottom corner; never altered |
 
-One category colour per post. No gradients, shadows, photos of people, AI images, emoji, running heads or footer notes.
+One colour per post from the seven palette colours above. The category colour is only a suggestion: colours rotate for variety, never the same colour as the post before, and layout plus colour never repeats within 9 posts. Set it as "color" in the post data. No gradients, shadows, photos of people, AI images, emoji, running heads or footer notes.
 
 ## Text on images
 
@@ -36,14 +36,14 @@ Nine single-post layouts in `scripts/render.py` (Paul, 4.12.: clearly different,
 - S4 Fenster: whole page in the colour, a cream arch window with the pictogram, text centred
 - S5 Ticket: an admission ticket with a date stub and perforation
 - S6 Kalenderblatt: tear-off calendar sheet with month header and huge day
-- S7 Typo: almost only type, huge title with a colour marker stripe, no pictogram
+- S7 Giebel: the Prinzipalmarkt skyline of stepped gables along the bottom, the tallest house carries the date
 - S8 Arkaden-Trio: three arches like the Prinzipalmarkt facade, one fact each (date, when, where)
 - S9 Kreis: big colour circle cut by the page edge with the date
 All take the same fields: kicker, title (S1: head1/head2), sub, day_big, month_big, date_big, time, place, register, picto, cat/color.
 Weekly overview: W1 Liste, W2 Wochenleiste (W3 kept, not used). Experimental concepts in concepts.py are named K1, K2 ….
 - Variety is the point: no layout that is among the last 5 single posts (by post date), and vary pictogram, size and position. Two posts in a row must never look alike.
-- Pick the layout that suits the content: long titles S2, S5, S7, S8; striking single date S6, S9; strong scene S1, S4; many facts S8. Say in the note why.
-- Same brand everywhere: cream, ink, exactly one category colour, LM Roman, the arch motif, the round stamp.
+- Pick the layout that suits the content: long titles S2, S5, S8; striking single date S6, S9; strong scene S1, S4; many facts S8. Say in the note why.
+- Same brand everywhere: cream, ink, exactly one palette colour, LM Roman, the arch motif, the round stamp.
 
 ## Pictograms (event-specific, sparing)
 

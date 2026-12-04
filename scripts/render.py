@@ -188,37 +188,49 @@ def s6_kalender(p):
     and the title beneath the sheet."""
     c = col(p); t = on(c)
     return f"""<div class="p">
-      <div style="position:absolute;left:250px;right:250px;top:80px;height:600px;background:#FBF7EE;border:4px solid {INK};border-radius:28px;overflow:hidden">
+      <div style="position:absolute;left:440px;right:80px;top:80px;height:600px;background:#FBF7EE;border:4px solid {INK};border-radius:28px;overflow:hidden">
         <div style="height:150px;background:{c};color:{t};display:flex;align-items:center;justify-content:center;border-bottom:4px solid {INK}">
           <div class="caps" style="font-size:44px;letter-spacing:8px">{e(p['month_big'])}</div></div>
         <div class="b" style="font-size:330px;line-height:440px;text-align:center;letter-spacing:-12px">{e(p['day_big'])}</div>
       </div>
-      <div style="position:absolute;left:330px;top:58px;width:24px;height:52px;border-radius:12px;background:{INK}"></div>
-      <div style="position:absolute;right:330px;top:58px;width:24px;height:52px;border-radius:12px;background:{INK}"></div>
+      <div style="position:absolute;left:520px;top:58px;width:24px;height:52px;border-radius:12px;background:{INK}"></div>
+      <div style="position:absolute;right:160px;top:58px;width:24px;height:52px;border-radius:12px;background:{INK}"></div>
       <div style="position:absolute;left:80px;right:80px;top:740px">
         <div class="caps">{e(p['kicker'])}</div>
         <div class="head fit" style="font-size:96px;margin-top:20px;line-height:.95">{e(p['title'])}</div>
         <div class="i" style="font-size:38px;margin-top:22px;color:{SOFT}">{e(p.get('sub'))}</div>
       </div>
       <div style="position:absolute;left:80px;right:250px;bottom:70px;font-size:34px;line-height:1.45">{e(p['time'])}, {e(p['place'])}<br><span class="i">{e(p['register'])}</span></div>
-      {picto(p, 'left:40px;top:440px', 190, 180)}
+      {picto(p, 'left:80px;top:200px', 300, 300)}
       {mark('right:80px;bottom:60px')}
     </div>"""
 
-def s7_typo(p):
-    """S7 Typo: almost only type. A huge title fills the page, one colour marker stripe behind
-    the first line; date and details small at the bottom. No pictogram."""
-    c = col(p)
+def s7_giebel(p):
+    """S7 Giebel: the Prinzipalmarkt skyline. A row of stepped-gable houses in the colour along the
+    bottom; the tallest house carries the date. Title on cream above, details on one line."""
+    c = col(p); t = on(c)
+    # stepped gables (x, width, height); the third house is the big one with the date
+    houses = [(40, 190, 330), (240, 170, 280), (420, 330, 520), (760, 150, 300), (920, 120, 250)]
+    def gable(x, w, h):
+        st = w / 6; top = 1350 - h; s1 = 70
+        pts = [(x, 1350), (x, top + 2 * s1), (x + st, top + 2 * s1), (x + st, top + s1), (x + 2 * st, top + s1), (x + 2 * st, top),
+               (x + w - 2 * st, top), (x + w - 2 * st, top + s1), (x + w - st, top + s1), (x + w - st, top + 2 * s1), (x + w, top + 2 * s1), (x + w, 1350)]
+        return '<polygon points="' + " ".join(f"{a:.0f},{b:.0f}" for a, b in pts) + f'" fill="{c}"/>'
+    svg = '<svg width="1080" height="1350" style="position:absolute;left:0;top:0">' + "".join(gable(*hh) for hh in houses) + "</svg>"
     return f"""<div class="p">
-      <div class="caps" style="position:absolute;left:80px;top:90px">{e(p['kicker'])}</div>
-      <div style="position:absolute;left:0;width:760px;top:205px;height:150px;background:{c}"></div>
-      <div class="head fit" style="position:absolute;left:80px;right:80px;top:200px;font-size:150px;line-height:1.02;letter-spacing:-3px">{e(p['title'])}</div>
-      <div style="position:absolute;left:80px;right:80px;bottom:80px;border-top:4px solid {INK};padding-top:36px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
-        <div><div class="b" style="font-size:96px;line-height:.9;letter-spacing:-2px;white-space:nowrap">{e(p['date_big'])}</div>
-          <div style="font-size:34px;margin-top:20px;line-height:1.4">{e(p['time'])}, {e(p['place'])}</div>
-          <div class="i" style="font-size:32px;margin-top:10px">{e(p['register'])}</div></div>
-        {mark('position:static', 120)}
+      {svg}
+      <div style="position:absolute;left:80px;right:210px;top:90px">
+        <div class="caps">{e(p['kicker'])}</div>
+        <div class="head fit" style="font-size:100px;margin-top:24px;line-height:.95">{e(p['title'])}</div>
+        <div class="i" style="font-size:38px;margin-top:22px;color:{SOFT}">{e(p.get('sub'))}</div>
+        <div style="font-size:34px;line-height:1.45;margin-top:44px;max-width:520px">{e(p['place'])}<br><span class="i">{e(p['register'])}</span></div>
       </div>
+      <div style="position:absolute;left:420px;width:330px;top:1010px;text-align:center;color:{t}">
+        <div class="b" style="font-size:132px;line-height:.9;letter-spacing:-4px">{e(p['day_big'])}</div>
+        <div class="b" style="font-size:56px;line-height:1.1">{e(p['month_big'])}</div>
+        <div class="i" style="font-size:30px;margin-top:12px">{e(p['time'])}</div></div>
+      {picto(p, 'right:80px;top:560px', 300, 220)}
+      {mark('right:80px;top:80px', 100)}
     </div>"""
 
 def s8_arkaden(p):
@@ -313,7 +325,7 @@ def w3_baender(p):
         <span class="i" style="font-size:30px">All links in bio</span>{mark('position:static', 84)}</div>
     </div>"""
 
-LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "S4": s4_fenster, "S5": s5_ticket, "S6": s6_kalender, "S7": s7_typo, "S8": s8_arkaden, "S9": s9_kreis, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
+LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "S4": s4_fenster, "S5": s5_ticket, "S6": s6_kalender, "S7": s7_giebel, "S8": s8_arkaden, "S9": s9_kreis, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
 try:  # approved and experimental concepts built from kit.py
     from concepts import build_concepts
     LAYOUTS.update({k: v for k, v in build_concepts(globals()).items() if k not in LAYOUTS})

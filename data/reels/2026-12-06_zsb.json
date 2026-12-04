@@ -1,0 +1,21 @@
+{"color": "#8CA392", "scenes": [
+ {"dur": 3.6, "field": true, "blocks": [
+   {"t": "kicker", "text": "Wusstest du? / Did you know?", "at": -1},
+   {"t": "head", "text": "Psychologische Beratung gibt’s auch für Promovierende", "size": 100, "sub": "PhDs can get psychological counselling too", "subsize": 48, "at": -1},
+   {"t": "picto", "items": ["speech", "heart"], "w": 520, "h": 290, "at": 0.4}]},
+ {"dur": 3.0, "blocks": [
+   {"t": "kicker", "text": "Für wen? / Who?"},
+   {"t": "text", "text": "Alle eingeschriebenen Studierenden und Promovierenden der Uni Münster", "size": 62, "sub": "All students and doctoral candidates enrolled at the University of Münster"},
+   {"t": "text", "text": "Vertraulich, vor Ort", "size": 52, "sub": "Confidential, in person", "at": 0.9}]},
+ {"dur": 3.8, "blocks": [
+   {"t": "kicker", "text": "Angebote / What’s offered"},
+   {"t": "list", "items": [["Einzelberatung", "One-to-one counselling"], ["Workshops und Vorträge", "Workshops and talks"], ["Hilfe bei der Therapieplatzsuche", "Help finding a therapist"]], "at": 0.25}]},
+ {"dur": 3.6, "blocks": [
+   {"t": "kicker", "text": "Termin / Appointment"},
+   {"t": "text", "text": "Kontaktformular der ZSB oder", "size": 56, "sub": "ZSB contact form or call"},
+   {"t": "head", "text": "0251 83-20002", "size": 116, "at": 0.4},
+   {"t": "text", "text": "Botanicum, Schlossgarten 3", "size": 50, "sub": "Language? Ask zsb@uni-muenster.de", "at": 0.7}]},
+ {"dur": 2.4, "field": true, "blocks": [
+   {"t": "head", "text": "Schick das jemandem, der es gerade braucht.", "size": 100, "sub": "Send this to someone who needs it.", "subsize": 50, "at": 0.05},
+   {"t": "logo", "at": 0.4}]}
+]}

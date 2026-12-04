@@ -1,0 +1,21 @@
+{"color": "#8CA392", "scenes": [
+ {"dur": 2.8, "field": true, "blocks": [
+   {"t": "kicker", "text": "Did you know?", "at": -1},
+   {"t": "head", "text": "PhDs can get psychological counselling too", "size": 116, "at": -1},
+   {"t": "picto", "items": ["speech", "heart"], "w": 600, "h": 330, "at": 0.3}]},
+ {"dur": 2.4, "blocks": [
+   {"t": "kicker", "text": "Who?"},
+   {"t": "text", "text": "All students and doctoral candidates enrolled at the University of Münster. Confidential, in person.", "size": 68},
+   {"t": "picto", "items": [{"name": "figure", "pose": "read", "hat": "grad"}, "cup"], "w": 460, "h": 330, "at": 0.6}]},
+ {"dur": 3.0, "blocks": [
+   {"t": "kicker", "text": "What the ZSB offers"},
+   {"t": "list", "items": ["One-to-one counselling", "Workshops and talks", "Help finding a therapist"], "at": 0.25}]},
+ {"dur": 3.0, "blocks": [
+   {"t": "kicker", "text": "Book an appointment"},
+   {"t": "text", "text": "ZSB contact form or call", "size": 60},
+   {"t": "head", "text": "0251 83-20002", "size": 120, "at": 0.4},
+   {"t": "text", "text": "Botanicum, Schlossgarten 3\nLanguage? Ask zsb@uni-muenster.de", "size": 52, "at": 0.7}]},
+ {"dur": 2.0, "field": true, "blocks": [
+   {"t": "head", "text": "Send this to someone who needs it.", "size": 116, "at": 0.05},
+   {"t": "logo", "at": 0.4}]}
+]}

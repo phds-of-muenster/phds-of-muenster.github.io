@@ -84,7 +84,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{CREAM};color:{IN
 .bars b{{display:block;height:100%;width:0;background:{INK}}}
 """
     js = """
-document.querySelectorAll(".head").forEach(h=>{let f=parseFloat(h.style.fontSize);while(h.scrollWidth>h.clientWidth+1&&f>40){f-=2;h.style.fontSize=f+"px"}});
+window.fit=()=>document.querySelectorAll(".head").forEach(h=>{let f=parseFloat(h.style.fontSize);h.style.overflow="hidden";while(h.scrollWidth>h.clientWidth+1&&f>40){f-=2;h.style.fontSize=f+"px"}h.style.overflow="";});
 const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
 window.setT=function(t){
   const scs=[...document.querySelectorAll('.sc')], bars=[...document.querySelectorAll('.bars b')];
@@ -107,7 +107,7 @@ def main():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": W, "height": H})
-        pg.set_content(doc); pg.wait_for_timeout(300)
+        pg.set_content(doc); pg.evaluate("document.fonts.ready.then(()=>fit())"); pg.wait_for_timeout(300)
         if stills:
             for t in stills:
                 pg.evaluate(f"setT({t})"); pg.screenshot(path=f"{out}_{t:05.2f}.jpg", type="jpeg", quality=92)

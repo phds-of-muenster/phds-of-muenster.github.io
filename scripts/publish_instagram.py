@@ -113,6 +113,11 @@ def main():
         out = ROOT / "published" / "feed.json"; out.parent.mkdir(exist_ok=True)
         out.write_text(json.dumps({"fetched_at": datetime.now(timezone.utc).isoformat(), "media": items}, ensure_ascii=False, indent=1))
         print(f"feed: {len(items)} item(s)"); return
+    if os.environ.get("CHECK_REEL"):  # upload + process a reel container WITHOUT publishing (containers expire unused)
+        folder = ROOT / os.environ["CHECK_REEL"]
+        c = call("POST", f"{user}/media", media_type="REELS", upload_type="resumable", caption="test (not published)")["id"]
+        rupload(c, folder / "post.mp4"); wait_ready(c, tries=60)
+        print(f"OK: reel container {c} processed (FINISHED), not published"); return
     now = datetime.now(timezone.utc); done = 0
     for meta_file in sorted((ROOT / "queue").glob("*/post.json")):
         folder = meta_file.parent; meta = json.loads(meta_file.read_text())

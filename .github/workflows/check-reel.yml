@@ -1,0 +1,19 @@
+name: Check reel upload
+# Uploads a reel to Instagram and waits until it is processed, but never publishes it.
+on:
+  workflow_dispatch:
+    inputs:
+      folder: { description: "Folder with post.mp4, e.g. drafts/2026-12-06_REEL-zsb", required: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check reel
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841460136448962' }}
+          CHECK_REEL: ${{ inputs.folder }}
+        run: python scripts/publish_instagram.py

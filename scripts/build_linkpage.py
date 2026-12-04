@@ -17,7 +17,7 @@ MARK = '<img src="logo.png" alt="PhD Representatives, University of Muenster" wi
 def card(x):
     d = date.fromisoformat(x["start"]); dl = x.get("deadline")
     if x.get("full"):                       # fully booked according to the event table
-        dltxt = "Fully booked: join the waitlist"
+        dltxt = "Fully booked"
     elif dl and not x.get("dl_est"):          # only confirmed deadlines are shown
         dltxt = f'Register by {int(dl[8:])} {MON[int(dl[5:7])-1]}'
     else:

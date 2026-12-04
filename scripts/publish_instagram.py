@@ -9,7 +9,8 @@ Due items are published once; the result goes to published/<folder>.json and the
 
 Env: IG_TOKEN (secret), IG_USER_ID (optional), RAW_BASE (public base URL of the repo files),
      IG_API_HOST (default graph.facebook.com = Instagram API with Unified Login; graph.instagram.com = Instagram Login),
-     IG_API_VERSION (default v23.0), DRY_RUN=1 to only print, CHECK=1 to only verify the token and print the account.
+     IG_API_VERSION (default v23.0), DRY_RUN=1 to only print, CHECK=1 to only verify the token and print the account,
+     FEED=1 to only write published/feed.json (last 50 posts with permalink, time, likes, comments; read-only).
 API: create container, wait until FINISHED, media_publish.
 """
 import json, os, sys, time, shutil, urllib.parse, urllib.request
@@ -73,6 +74,12 @@ def main():
     if os.environ.get("CHECK") == "1":
         info = call("GET", user, fields="username")
         print(f"OK: token works for @{info.get('username')} (IG user id {user}, host {HOST})"); return
+    if os.environ.get("FEED") == "1":  # read-only snapshot of the live feed for the Quality-Manager
+        items = call("GET", f"{user}/media", limit=50,
+                     fields="id,caption,media_type,permalink,timestamp,like_count,comments_count").get("data") or []
+        out = ROOT / "published" / "feed.json"; out.parent.mkdir(exist_ok=True)
+        out.write_text(json.dumps({"fetched_at": datetime.now(timezone.utc).isoformat(), "media": items}, ensure_ascii=False, indent=1))
+        print(f"feed: {len(items)} item(s)"); return
     now = datetime.now(timezone.utc); done = 0
     for meta_file in sorted((ROOT / "queue").glob("*/post.json")):
         folder = meta_file.parent; meta = json.loads(meta_file.read_text())

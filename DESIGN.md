@@ -29,9 +29,13 @@ One category colour per post. No gradients, shadows, photos of people, AI images
 
 ## Layouts
 
-Presets in `scripts/render.py`: S1 Bogen, S2 Großes Datum, S3 Farbfeld (single posts); W1 Liste, W2 Wochenleiste (weekly overview). W3 is kept but not used.
-- The rotation in the sheet is the default. The designer may deviate when content fits another layout better (e.g. a very long title, a striking single date, a strong scene) and says so in the note.
-- Never the same layout twice in a row.
+Presets in `scripts/render.py`, single posts (Paul, 4.12.: same building blocks, always a slightly different arrangement):
+- S1 Bogen (arch at the bottom, headline on top), S1b Bogen seitlich (tall arch hanging from the top right with the date, headline left)
+- S2 Großes Datum (huge day number top right, band at the bottom), S2b Datum unten (band on top, huge day number rising from the bottom left)
+- S3 Farbfeld (colour field on top, arcade row below), S3b Farbfeld unten (title on cream, colour field rising from the bottom behind the arcade row)
+Weekly overview: W1 Liste, W2 Wochenleiste. W3 is kept but not used. A sample of all six single-post layouts with the same content: docs/Layout-Varianten.jpg.
+- Variety is the point: never one of the same six layouts within the last 4 single posts (check the Layout column), and vary the pictogram, its size and position too. Two posts in a row must never look alike.
+- The rotation in the sheet is a suggestion. The designer picks the layout that fits the content best within the rule above and says why in the note.
 - New layouts and variations are built from `scripts/kit.py` in `scripts/concepts.py`. At most one new concept per week, shown as an alternative (`alt_<name>.jpg`) next to the standard draft. Used in posts only after Paul approves it; then it is added here and to the rotation.
 
 ## Pictograms (event-specific, sparing)

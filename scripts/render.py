@@ -130,6 +130,67 @@ def s3_farbfeld(p):
       {mark('right:80px;bottom:50px')}
     </div>"""
 
+# ---------- Variants (same building blocks, different arrangement; Paul 4.12.) ----------
+def s1b_bogen_seite(p):
+    """S1 variant: tall arch on the right holding date and times, headline on cream to the left/below,
+    pictogram on cream in the category colour."""
+    c = col(p)
+    return f"""<div class="p">
+      <div style="position:absolute;left:560px;right:80px;top:0;height:900px;background:{c};color:{on(c)};border-radius:0 0 220px 220px;
+                  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 24px 96px">
+        <div class="caps">{e(p['kicker'])}</div>
+        <div class="b fit" style="font-size:112px;line-height:1;margin-top:22px;letter-spacing:-3px;white-space:nowrap;max-width:390px">{e(p['date_big'])}</div>
+        <div class="i" style="font-size:34px;margin-top:20px;line-height:1.35">{e(p['time'])}</div>
+      </div>
+      {picto(p, 'left:80px;top:120px', 400, 300)}
+      <div class="head fit" style="position:absolute;left:80px;right:540px;top:470px;font-size:96px;line-height:.98">{e(p['head1'])}<br>{e(p['head2'])}</div>
+      <div style="position:absolute;left:80px;right:80px;top:1000px;border-top:3px solid {c};padding-top:34px">
+        <div class="i" style="font-size:38px">{e(p['register'])}</div>
+      </div>
+      {mark('right:80px;bottom:60px')}
+    </div>"""
+
+def s2b_datum_unten(p):
+    """S2 variant: colour band on top with time, place and registration; huge day number bleeding
+    out at the bottom left; title in the middle."""
+    c = col(p)
+    return f"""<div class="p">
+      <div style="position:absolute;left:0;right:0;top:0;height:250px;background:{c};color:{on(c)};padding:64px 80px 0;display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="font-size:36px;line-height:1.4">{e(p['time'])}<br>{e(p['place'])}</div>
+        <div class="i" style="font-size:32px;line-height:1.45;text-align:right">{e(p['register']).replace(', ','<br>',1)}</div>
+      </div>
+      <div class="caps" style="position:absolute;left:80px;top:330px">{e(p['kicker'])}</div>
+      <div style="position:absolute;left:80px;right:80px;top:390px">
+        <div class="head fit" style="font-size:100px;letter-spacing:-1px;line-height:.95">{e(p['title'])}</div>
+        <div class="i" style="font-size:40px;margin-top:26px;color:{SOFT}">{e(p['sub'])}</div>
+      </div>
+      <div class="b bleed" style="position:absolute;left:40px;bottom:-90px;font-size:540px;line-height:1;letter-spacing:-28px;color:{c}">{e(p['day_big'])}</div>
+      <div class="b" style="position:absolute;right:80px;bottom:300px;font-size:88px;line-height:1">{e(p['month_big'])}</div>
+      {picto(p, 'right:80px;top:700px', 320, 240)}
+      {mark('right:80px;bottom:60px')}
+    </div>"""
+
+def s3b_farbfeld_unten(p):
+    """S3 variant: title and date on cream at the top, the colour field rises from the bottom
+    behind a row of arcade arches; pictogram and times inside the field."""
+    c = col(p); t = on(c)
+    return f"""<div class="p">
+      <div style="position:absolute;left:80px;right:80px;top:96px">
+        <div class="caps">{e(p['kicker'])}</div>
+        <div class="head fit" style="font-size:104px;margin-top:30px;letter-spacing:-1px;line-height:.95">{e(p['title'])}</div>
+        <div class="i" style="font-size:40px;margin-top:30px;color:{SOFT}">{e(p['sub'])}</div>
+      </div>
+      <div style="position:absolute;left:0;right:0;top:760px;bottom:0;background:{c}"></div>
+      {arcade(c, 642)}
+      <div style="position:absolute;left:80px;right:80px;top:820px;color:{t}">
+        <div class="b fit" style="font-size:132px;line-height:.9;letter-spacing:-3px;white-space:nowrap">{e(p['date_big'])}</div>
+        <div style="font-size:36px;line-height:1.4;margin-top:26px">{p['time_html']}</div>
+        <div class="i" style="font-size:32px;margin-top:22px">{e(p['register'])}</div>
+      </div>
+      {picto(p, 'right:80px;top:880px', 330, 230, True)}
+      {mark('right:80px;bottom:50px')}
+    </div>"""
+
 # ---------- Weekly overview -----------------------------------------------------
 def w1_liste(p):
     rows = "".join(f"""<div style="display:flex;gap:44px;align-items:center">
@@ -177,7 +238,7 @@ def w3_baender(p):
         <span class="i" style="font-size:30px">All links in bio</span>{mark('position:static', 84)}</div>
     </div>"""
 
-LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
+LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "S1b": s1b_bogen_seite, "S2b": s2b_datum_unten, "S3b": s3b_farbfeld_unten, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
 try:  # approved and experimental concepts built from kit.py
     from concepts import build_concepts
     LAYOUTS.update(build_concepts(globals()))

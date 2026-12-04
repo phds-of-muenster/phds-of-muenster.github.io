@@ -1,0 +1,16 @@
+name: Check Instagram connection
+# Verifies the IG_TOKEN secret without posting anything.
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check token
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          CHECK: "1"
+        run: python scripts/publish_instagram.py

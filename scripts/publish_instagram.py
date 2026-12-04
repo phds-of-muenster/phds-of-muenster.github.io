@@ -7,9 +7,10 @@ Each queue item is a folder queue/<YYYY-MM-DD>_<ID>/ with:
 Only Claude's Instagram-Manager role writes queue items, and only for posts Paul set to "Freigegeben".
 Due items are published once; the result goes to published/<folder>.json and the queue folder is removed.
 
-Env: IG_TOKEN (secret), IG_USER_ID (optional, else /me), RAW_BASE (public base URL of the repo files),
-     IG_API_VERSION (default v23.0), DRY_RUN=1 to only print.
-API: Instagram API with Instagram Login, graph.instagram.com: create container, wait until FINISHED, media_publish.
+Env: IG_TOKEN (secret), IG_USER_ID (optional), RAW_BASE (public base URL of the repo files),
+     IG_API_HOST (default graph.facebook.com = Instagram API with Unified Login; graph.instagram.com = Instagram Login),
+     IG_API_VERSION (default v23.0), DRY_RUN=1 to only print, CHECK=1 to only verify the token and print the account.
+API: create container, wait until FINISHED, media_publish.
 """
 import json, os, sys, time, shutil, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -17,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VER = os.environ.get("IG_API_VERSION", "v23.0")
-API = f"https://graph.instagram.com/{VER}"
+HOST = os.environ.get("IG_API_HOST") or "graph.facebook.com"
+API = f"https://{HOST}/{VER}"
 TOKEN = os.environ.get("IG_TOKEN", "")
 RAW = os.environ.get("RAW_BASE", "").rstrip("/")
 DRY = os.environ.get("DRY_RUN") == "1"
@@ -58,9 +60,19 @@ def publish(user, folder, meta):
             res["story_error"] = str(e)
     return res
 
+def find_user():
+    if HOST == "graph.instagram.com":
+        return call("GET", "me", fields="user_id")["user_id"]
+    data = call("GET", "me/assigned_instagram_accounts").get("data") or []
+    if not data: raise RuntimeError("no Instagram account assigned to this token")
+    return data[0]["id"]
+
 def main():
     if not TOKEN and not DRY: sys.exit("IG_TOKEN missing")
-    user = os.environ.get("IG_USER_ID") or ("me" if DRY else call("GET", "me", fields="user_id")["user_id"])
+    user = os.environ.get("IG_USER_ID") or ("me" if DRY else find_user())
+    if os.environ.get("CHECK") == "1":
+        info = call("GET", user, fields="username")
+        print(f"OK: token works for @{info.get('username')} (IG user id {user}, host {HOST})"); return
     now = datetime.now(timezone.utc); done = 0
     for meta_file in sorted((ROOT / "queue").glob("*/post.json")):
         folder = meta_file.parent; meta = json.loads(meta_file.read_text())

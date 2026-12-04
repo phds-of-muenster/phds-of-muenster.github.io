@@ -17,7 +17,7 @@ jobs:
       - name: Publish due posts
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841460136448962' }}
           RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
         run: python scripts/publish_instagram.py
       - name: Commit results

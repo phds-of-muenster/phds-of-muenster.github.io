@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VER = os.environ.get("IG_API_VERSION", "v23.0")
-HOST = os.environ.get("IG_API_HOST") or "graph.facebook.com"
+HOST = os.environ.get("IG_API_HOST") or ("graph.instagram.com" if os.environ.get("IG_TOKEN","").startswith("IG") else "graph.facebook.com")
 API = f"https://{HOST}/{VER}"
 TOKEN = os.environ.get("IG_TOKEN", "")
 RAW = os.environ.get("RAW_BASE", "").rstrip("/")

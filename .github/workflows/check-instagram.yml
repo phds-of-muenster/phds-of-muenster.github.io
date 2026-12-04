@@ -11,6 +11,6 @@ jobs:
       - name: Check token
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841460136448962' }}
           CHECK: "1"
         run: python scripts/publish_instagram.py

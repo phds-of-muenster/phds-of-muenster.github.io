@@ -40,4 +40,4 @@ def build_concepts(R):
             mark("right:80px;bottom:40px"),
         )
 
-    return {"S4": s4_band_oben, "S5": s5_weg}
+    return {"K1": s4_band_oben, "K2": s5_weg}  # experimental concepts (renamed; S4-S9 are now approved presets)

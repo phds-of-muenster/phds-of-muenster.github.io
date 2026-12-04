@@ -80,17 +80,23 @@ def arcade(color, y0, n=9, w=1080, h=118):
 
 # ---------- Single event post --------------------------------------------------
 def s1_bogen(p):
+    """S1 Bogen: headline on top, the arch fills the rest of the page (it moves down with longer headlines)."""
     c = col(p)
+    n = len(p['head1']) + len(p['head2'])
+    hs = 128 if n <= 26 else 104 if n <= 40 else 88   # longer headlines get smaller so the arch keeps its room
+    pic = picto(p, 'position:relative;left:0;top:0;margin-bottom:14px', 340, 170, True) if p.get('picto') else ''
     return f"""<div class="p">
-      <div class="head fit" style="position:absolute;left:80px;right:80px;top:80px;font-size:128px;padding-bottom:20px">{e(p['head1'])}<br>{e(p['head2'])}</div>
-      <div style="position:absolute;left:150px;right:150px;top:450px;bottom:0;background:{c};color:{on(c)};border-radius:390px 390px 0 0;
-                  display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:{290 if p.get('picto') else 210}px">
-        <div class="caps">{e(p['kicker'])}</div>
-        <div class="b fit" style="font-size:128px;line-height:1;margin-top:24px;letter-spacing:-3px;white-space:nowrap;max-width:700px">{e(p['date_big'])}</div>
-        <div class="i" style="font-size:38px;margin-top:24px">{e(p['time'])}</div>
-        <div class="i" style="font-size:32px;margin-top:64px">{e(p['register'])}</div>
+      <div style="position:absolute;left:80px;right:80px;top:80px;bottom:0;display:flex;flex-direction:column">
+        <div class="head fit" style="font-size:{hs}px;padding-bottom:40px;flex:none">{e(p['head1'])}<br>{e(p['head2'])}</div>
+        <div style="flex:1;margin:0 70px;min-height:560px;background:{c};color:{on(c)};border-radius:390px 390px 0 0;
+                    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 30px 40px">
+          {pic}
+          <div class="caps">{e(p['kicker'])}</div>
+          <div class="b fit" style="font-size:128px;line-height:1;margin-top:24px;letter-spacing:-3px;white-space:nowrap;max-width:700px">{e(p['date_big'])}</div>
+          <div class="i" style="font-size:38px;margin-top:24px">{e(p['time'])}</div>
+          <div class="i" style="font-size:32px;margin-top:40px">{e(p['register'])}</div>
+        </div>
       </div>
-      {picto(p, 'left:350px;top:500px', 380, 220, True)}
       {mark('left:26px;bottom:30px')}
     </div>"""
 
@@ -130,65 +136,134 @@ def s3_farbfeld(p):
       {mark('right:80px;bottom:50px')}
     </div>"""
 
-# ---------- Variants (same building blocks, different arrangement; Paul 4.12.) ----------
-def s1b_bogen_seite(p):
-    """S1 variant: tall arch on the right holding date and times, headline on cream to the left/below,
-    pictogram on cream in the category colour."""
-    c = col(p)
-    return f"""<div class="p">
-      <div style="position:absolute;left:560px;right:80px;top:0;height:900px;background:{c};color:{on(c)};border-radius:0 0 220px 220px;
-                  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 24px 96px">
-        <div class="caps">{e(p['kicker'])}</div>
-        <div class="b fit" style="font-size:112px;line-height:1;margin-top:22px;letter-spacing:-3px;white-space:nowrap;max-width:390px">{e(p['date_big'])}</div>
-        <div class="i" style="font-size:34px;margin-top:20px;line-height:1.35">{e(p['time'])}</div>
+# ---------- More single-post layouts (Paul, 4.12.: about nine, clearly different, one brand) ----------
+# All use the same fields: kicker, title, sub, day_big, month_big, date_big, time, place, register, picto (+ cat/color).
+# Brand constants everywhere: cream, ink, one category colour, LM Roman, arch/arcade motif, round stamp logo.
+
+def s4_fenster(p):
+    """S4 Fenster: the whole page in the category colour; a cream arch window in the middle holds
+    the pictogram; title below on the colour, date top left."""
+    c = col(p); t = on(c)
+    return f"""<div class="p" style="background:{c};color:{t}">
+      <div class="caps" style="position:absolute;left:80px;top:80px">{e(p['kicker'])}</div>
+      <div style="position:absolute;right:80px;top:70px;text-align:right">
+        <div class="b" style="font-size:96px;line-height:.9;letter-spacing:-2px">{e(p['day_big'])}</div>
+        <div class="b" style="font-size:48px;line-height:1">{e(p['month_big'])}</div></div>
+      <div style="position:absolute;left:270px;right:270px;top:170px;height:470px;background:{CREAM};border-radius:270px 270px 0 0"></div>
+      {picto(p, 'left:330px;top:300px', 420, 300)}
+      <div style="position:absolute;left:80px;right:80px;top:690px;text-align:center">
+        <div class="head fit" style="font-size:92px;line-height:.95">{e(p['title'])}</div>
+        <div class="i" style="font-size:38px;margin-top:24px">{e(p.get('sub'))}</div>
+        <div style="font-size:36px;margin-top:40px;line-height:1.4">{e(p['time'])}, {e(p['place'])}</div>
+        <div class="i" style="font-size:32px;margin-top:14px">{e(p['register'])}</div>
       </div>
-      {picto(p, 'left:80px;top:120px', 400, 300)}
-      <div class="head fit" style="position:absolute;left:80px;right:540px;top:470px;font-size:96px;line-height:.98">{e(p['head1'])}<br>{e(p['head2'])}</div>
-      <div style="position:absolute;left:80px;right:80px;top:1000px;border-top:3px solid {c};padding-top:34px">
-        <div class="i" style="font-size:38px">{e(p['register'])}</div>
-      </div>
-      {mark('right:80px;bottom:60px')}
+      {mark('right:60px;bottom:50px', 100)}
     </div>"""
 
-def s2b_datum_unten(p):
-    """S2 variant: colour band on top with time, place and registration; huge day number bleeding
-    out at the bottom left; title in the middle."""
-    c = col(p)
+def s5_ticket(p):
+    """S5 Ticket: an admission ticket on cream; stub on the left with the date, perforation,
+    title and details on the right; pictogram above the ticket."""
+    c = col(p); t = on(c)
+    dots = "".join(f'<div style="width:14px;height:14px;border-radius:7px;background:{CREAM}"></div>' for _ in range(18))
     return f"""<div class="p">
-      <div style="position:absolute;left:0;right:0;top:0;height:250px;background:{c};color:{on(c)};padding:64px 80px 0;display:flex;justify-content:space-between;align-items:flex-start">
-        <div style="font-size:36px;line-height:1.4">{e(p['time'])}<br>{e(p['place'])}</div>
-        <div class="i" style="font-size:32px;line-height:1.45;text-align:right">{e(p['register']).replace(', ','<br>',1)}</div>
+      <div class="caps" style="position:absolute;left:80px;top:90px">{e(p['kicker'])}</div>
+      {picto(p, 'right:80px;top:70px', 380, 260)}
+      <div style="position:absolute;left:60px;right:60px;top:350px;height:760px;display:flex;border-radius:36px;overflow:hidden">
+        <div style="width:300px;background:{c};color:{t};display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div class="b" style="font-size:150px;line-height:.9;letter-spacing:-4px">{e(p['day_big'])}</div>
+          <div class="b" style="font-size:60px;margin-top:10px">{e(p['month_big'])}</div></div>
+        <div style="width:14px;background:{c};display:flex;flex-direction:column;justify-content:space-around;align-items:center">{dots}</div>
+        <div style="flex:1;border:4px solid {c};border-left:none;border-radius:0 36px 36px 0;padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between">
+          <div><div class="head fit" style="font-size:72px;line-height:.95">{e(p['title'])}</div>
+            <div class="i" style="font-size:34px;margin-top:20px;color:{SOFT}">{e(p.get('sub'))}</div></div>
+          <div><div style="font-size:34px;line-height:1.4">{e(p['time'])}<br>{e(p['place'])}</div>
+            <div class="i" style="font-size:32px;margin-top:16px">{e(p['register'])}</div></div>
+        </div>
       </div>
-      <div class="caps" style="position:absolute;left:80px;top:330px">{e(p['kicker'])}</div>
-      <div style="position:absolute;left:80px;right:80px;top:390px">
-        <div class="head fit" style="font-size:100px;letter-spacing:-1px;line-height:.95">{e(p['title'])}</div>
-        <div class="i" style="font-size:40px;margin-top:26px;color:{SOFT}">{e(p['sub'])}</div>
-      </div>
-      <div class="b bleed" style="position:absolute;left:40px;bottom:-90px;font-size:540px;line-height:1;letter-spacing:-28px;color:{c}">{e(p['day_big'])}</div>
-      <div class="b" style="position:absolute;right:80px;bottom:300px;font-size:88px;line-height:1">{e(p['month_big'])}</div>
-      {picto(p, 'right:80px;top:700px', 320, 240)}
-      {mark('right:80px;bottom:60px')}
+      {mark('left:80px;bottom:60px')}
     </div>"""
 
-def s3b_farbfeld_unten(p):
-    """S3 variant: title and date on cream at the top, the colour field rises from the bottom
-    behind a row of arcade arches; pictogram and times inside the field."""
+def s6_kalender(p):
+    """S6 Kalenderblatt: a tear-off calendar sheet with a colour header (month), a huge day,
+    and the title beneath the sheet."""
     c = col(p); t = on(c)
     return f"""<div class="p">
-      <div style="position:absolute;left:80px;right:80px;top:96px">
+      <div style="position:absolute;left:250px;right:250px;top:80px;height:600px;background:#FBF7EE;border:4px solid {INK};border-radius:28px;overflow:hidden">
+        <div style="height:150px;background:{c};color:{t};display:flex;align-items:center;justify-content:center;border-bottom:4px solid {INK}">
+          <div class="caps" style="font-size:44px;letter-spacing:8px">{e(p['month_big'])}</div></div>
+        <div class="b" style="font-size:330px;line-height:440px;text-align:center;letter-spacing:-12px">{e(p['day_big'])}</div>
+      </div>
+      <div style="position:absolute;left:330px;top:58px;width:24px;height:52px;border-radius:12px;background:{INK}"></div>
+      <div style="position:absolute;right:330px;top:58px;width:24px;height:52px;border-radius:12px;background:{INK}"></div>
+      <div style="position:absolute;left:80px;right:80px;top:740px">
         <div class="caps">{e(p['kicker'])}</div>
-        <div class="head fit" style="font-size:104px;margin-top:30px;letter-spacing:-1px;line-height:.95">{e(p['title'])}</div>
-        <div class="i" style="font-size:40px;margin-top:30px;color:{SOFT}">{e(p['sub'])}</div>
+        <div class="head fit" style="font-size:96px;margin-top:20px;line-height:.95">{e(p['title'])}</div>
+        <div class="i" style="font-size:38px;margin-top:22px;color:{SOFT}">{e(p.get('sub'))}</div>
       </div>
-      <div style="position:absolute;left:0;right:0;top:760px;bottom:0;background:{c}"></div>
-      {arcade(c, 642)}
-      <div style="position:absolute;left:80px;right:80px;top:820px;color:{t}">
-        <div class="b fit" style="font-size:132px;line-height:.9;letter-spacing:-3px;white-space:nowrap">{e(p['date_big'])}</div>
-        <div style="font-size:36px;line-height:1.4;margin-top:26px">{p['time_html']}</div>
-        <div class="i" style="font-size:32px;margin-top:22px">{e(p['register'])}</div>
+      <div style="position:absolute;left:80px;right:250px;bottom:70px;font-size:34px;line-height:1.45">{e(p['time'])}, {e(p['place'])}<br><span class="i">{e(p['register'])}</span></div>
+      {picto(p, 'left:40px;top:440px', 190, 180)}
+      {mark('right:80px;bottom:60px')}
+    </div>"""
+
+def s7_typo(p):
+    """S7 Typo: almost only type. A huge title fills the page, one colour marker stripe behind
+    the first line; date and details small at the bottom. No pictogram."""
+    c = col(p)
+    return f"""<div class="p">
+      <div class="caps" style="position:absolute;left:80px;top:90px">{e(p['kicker'])}</div>
+      <div style="position:absolute;left:0;width:760px;top:205px;height:150px;background:{c}"></div>
+      <div class="head fit" style="position:absolute;left:80px;right:80px;top:200px;font-size:150px;line-height:1.02;letter-spacing:-3px">{e(p['title'])}</div>
+      <div style="position:absolute;left:80px;right:80px;bottom:80px;border-top:4px solid {INK};padding-top:36px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+        <div><div class="b" style="font-size:96px;line-height:.9;letter-spacing:-2px;white-space:nowrap">{e(p['date_big'])}</div>
+          <div style="font-size:34px;margin-top:20px;line-height:1.4">{e(p['time'])}, {e(p['place'])}</div>
+          <div class="i" style="font-size:32px;margin-top:10px">{e(p['register'])}</div></div>
+        {mark('position:static', 120)}
       </div>
-      {picto(p, 'right:80px;top:880px', 330, 230, True)}
-      {mark('right:80px;bottom:50px')}
+    </div>"""
+
+def s8_arkaden(p):
+    """S8 Arkaden-Trio: three tall arches like the Prinzipalmarkt facade across the lower half,
+    one fact in each (date, time, place); title and pictogram above."""
+    c = col(p); t = on(c)
+    def arc(top, body):
+        return (f'<div style="flex:1;background:{c};color:{t};border-radius:140px 140px 0 0;padding:80px 18px 0;'
+                f'display:flex;flex-direction:column;align-items:center;text-align:center">{body}</div>')
+    return f"""<div class="p">
+      <div style="position:absolute;left:80px;right:460px;top:90px">
+        <div class="caps">{e(p['kicker'])}</div>
+        <div class="head fit" style="font-size:92px;margin-top:22px;line-height:.95">{e(p['title'])}</div>
+        <div class="i" style="font-size:36px;margin-top:20px;color:{SOFT}">{e(p.get('sub'))}</div>
+      </div>
+      {picto(p, 'right:80px;top:110px', 340, 300)}
+      <div style="position:absolute;left:60px;right:60px;top:640px;bottom:150px;display:flex;gap:24px">
+        {arc(0, f'<div class="b" style="font-size:120px;line-height:.9;letter-spacing:-3px">{e(p["day_big"])}</div><div class="b" style="font-size:52px">{e(p["month_big"])}</div>')}
+        {arc(0, f'<div class="caps" style="font-size:26px">When</div><div style="font-size:36px;margin-top:20px;line-height:1.35">{e(p["time"])}</div>')}
+        {arc(0, f'<div class="caps" style="font-size:26px">Where</div><div style="font-size:36px;margin-top:20px;line-height:1.35">{e(p["place"])}</div>')}
+      </div>
+      <div style="position:absolute;left:60px;right:60px;bottom:146px;height:4px;background:{INK}"></div>
+      <div class="i" style="position:absolute;left:80px;bottom:70px;font-size:34px">{e(p['register'])}</div>
+      {mark('right:80px;bottom:26px', 100)}
+    </div>"""
+
+def s9_kreis(p):
+    """S9 Kreis: a big circle in the category colour (sun / stamp) with the date, cut by the right
+    page edge; title bottom left, pictogram in the open space."""
+    c = col(p); t = on(c)
+    return f"""<div class="p">
+      <div style="position:absolute;right:-220px;top:-160px;width:900px;height:900px;border-radius:50%;background:{c}"></div>
+      <div style="position:absolute;right:120px;top:150px;width:460px;text-align:center;color:{t}">
+        <div class="caps">{e(p['kicker'])}</div>
+        <div class="b" style="font-size:220px;line-height:.9;letter-spacing:-8px;margin-top:20px">{e(p['day_big'])}</div>
+        <div class="b" style="font-size:72px;line-height:1">{e(p['month_big'])}</div>
+        <div class="i" style="font-size:34px;margin-top:24px">{e(p['time'])}</div>
+      </div>
+      {picto(p, 'left:80px;top:120px', 300, 260)}
+      <div style="position:absolute;left:80px;right:80px;top:820px">
+        <div class="head fit" style="font-size:100px;line-height:.95">{e(p['title'])}</div>
+        <div class="i" style="font-size:38px;margin-top:22px;color:{SOFT}">{e(p.get('sub'))}</div>
+      </div>
+      <div style="position:absolute;left:80px;right:260px;bottom:70px;font-size:34px;line-height:1.45">{e(p['place'])}<br><span class="i">{e(p['register'])}</span></div>
+      {mark('right:80px;bottom:60px')}
     </div>"""
 
 # ---------- Weekly overview -----------------------------------------------------
@@ -238,10 +313,10 @@ def w3_baender(p):
         <span class="i" style="font-size:30px">All links in bio</span>{mark('position:static', 84)}</div>
     </div>"""
 
-LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "S1b": s1b_bogen_seite, "S2b": s2b_datum_unten, "S3b": s3b_farbfeld_unten, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
+LAYOUTS = {"S1": s1_bogen, "S2": s2_datum, "S3": s3_farbfeld, "S4": s4_fenster, "S5": s5_ticket, "S6": s6_kalender, "S7": s7_typo, "S8": s8_arkaden, "S9": s9_kreis, "W1": w1_liste, "W2": w2_woche, "W3": w3_baender}
 try:  # approved and experimental concepts built from kit.py
     from concepts import build_concepts
-    LAYOUTS.update(build_concepts(globals()))
+    LAYOUTS.update({k: v for k, v in build_concepts(globals()).items() if k not in LAYOUTS})
 except ImportError:
     pass
 

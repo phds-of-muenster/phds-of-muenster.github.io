@@ -1,0 +1,135 @@
+{
+ "color": "#8CA392",
+ "scenes": [
+  {
+   "dur": 3.6,
+   "field": true,
+   "blocks": [
+    {
+     "t": "kicker",
+     "text": "Wusstest du?",
+     "at": -1
+    },
+    {
+     "t": "head",
+     "text": "Psychologische Beratung gibt’s auch für Promovierende",
+     "size": 110,
+     "at": -1
+    },
+    {
+     "t": "picto",
+     "items": [
+      "speech",
+      "heart"
+     ],
+     "w": 600,
+     "h": 330,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 3.8,
+   "blocks": [
+    {
+     "t": "kicker",
+     "text": "Für wen?"
+    },
+    {
+     "t": "text",
+     "text": "Für alle Studierenden und Promovierenden, die an der Uni Münster eingeschrieben sind.",
+     "size": 68
+    },
+    {
+     "t": "text",
+     "text": "Vertraulich und persönlich vor Ort.",
+     "size": 54,
+     "at": 1.4
+    },
+    {
+     "t": "picto",
+     "items": [
+      {
+       "name": "figure",
+       "pose": "read",
+       "hat": "grad"
+      },
+      "cup"
+     ],
+     "w": 460,
+     "h": 330,
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "blocks": [
+    {
+     "t": "kicker",
+     "text": "Das bietet die ZSB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Einzelberatung",
+      "Workshops und Vorträge",
+      "Hilfe bei der Therapieplatzsuche",
+      "Wiedereinstieg nach psychischer Erkrankung"
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "blocks": [
+    {
+     "t": "kicker",
+     "text": "So bekommst du einen Termin"
+    },
+    {
+     "t": "text",
+     "text": "Kontaktformular auf der Seite der ZSB oder anrufen:",
+     "size": 60
+    },
+    {
+     "t": "head",
+     "text": "0251 83-20002",
+     "size": 120,
+     "at": 1.0
+    },
+    {
+     "t": "text",
+     "text": "Mo–Do 14–16 Uhr, Fr 10–12 Uhr\nBotanicum, Schlossgarten 3",
+     "size": 52,
+     "at": 1.5
+    },
+    {
+     "t": "picto",
+     "items": [
+      "calendar",
+      "gable"
+     ],
+     "w": 460,
+     "h": 260,
+     "at": 1.9
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "field": true,
+   "blocks": [
+    {
+     "t": "head",
+     "text": "Schick das jemandem, der es gerade braucht.",
+     "size": 110
+    },
+    {
+     "t": "logo",
+     "at": 0.9
+    }
+   ]
+  }
+ ]
+}

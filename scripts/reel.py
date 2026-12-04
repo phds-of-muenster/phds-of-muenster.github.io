@@ -7,7 +7,8 @@ Blocks (stacked top-down inside the safe area 80..940 x 230..1480):
   {"t": "kicker", "text": "..."}                 small caps
   {"t": "head", "text": "...", "size": 104}      bold caps headline
   {"t": "text", "text": "...", "size": 46}       body line(s), \n allowed
-  {"t": "list", "items": ["...", ...]}           items appear one by one, with arch bullets
+  {"t": "list", "items": ["...", ...]}           items appear one by one, with arch bullets; an item may be [de, en]
+  "sub": "..." on head/text adds a translation below (bilingual reels: German first, English smaller and italic)
   {"t": "picto", "items": ["heart"], "w": 360, "h": 260}
   {"t": "logo"}                                  round stamp + handle
 Each block may carry "at": seconds after the scene start (default: staggered by 0.25 s; a negative value = already visible).
@@ -25,17 +26,29 @@ W, H, FPS = 1080, 1920, 30
 e = lambda s: html.escape((s or "").replace("·", ","))
 
 
+def sub(b, size):
+    """Optional translation under a block (bilingual reels): smaller, italic, softer."""
+    return f'<div class="sub" style="font-size:{size}px">{e(b["sub"]).replace(chr(10), "<br>")}</div>' if b.get("sub") else ""
+
+
 def block_html(b, color, field):
     t = b["t"]
     ink = on(color) if field else INK
     if t == "kicker":
         return f'<div class="caps">{e(b["text"])}</div>'
     if t == "head":
-        return f'<div class="head" style="font-size:{b.get("size", 104)}px">{e(b["text"])}</div>'
+        sz = b.get("size", 104)
+        return f'<div><div class="head" style="font-size:{sz}px">{e(b["text"])}</div>{sub(b, b.get("subsize", round(sz * .42)))}</div>'
     if t == "text":
-        return f'<div class="txt" style="font-size:{b.get("size", 46)}px">{e(b["text"]).replace(chr(10), "<br>")}</div>'
+        sz = b.get("size", 46)
+        return f'<div><div class="txt" style="font-size:{sz}px">{e(b["text"]).replace(chr(10), "<br>")}</div>{sub(b, b.get("subsize", round(sz * .72)))}</div>'
     if t == "list":
-        return "".join(f'<div class="li a"><span class="bul" style="background:{color}"></span><span>{e(x)}</span></div>' for x in b["items"])
+        out = []
+        for x in b["items"]:
+            de, en = (x, "") if isinstance(x, str) else x
+            tr = f'<div class="sub" style="font-size:40px">{e(en)}</div>' if en else ""
+            out.append(f'<div class="li a"><span class="bul" style="background:{color}"></span><span><div>{e(de)}</div>{tr}</span></div>')
+        return "".join(out)
     if t == "picto":
         acc = CREAM if field else color
         return f'<div style="width:{b.get("w", 360)}px;height:{b.get("h", 260)}px">{picto_scene(b["items"], acc, b.get("w", 360), b.get("h", 260), ink=ink)}</div>'
@@ -75,9 +88,10 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{CREAM};color:{IN
 .stack{{position:absolute;left:80px;right:130px;top:230px;bottom:430px;display:flex;flex-direction:column;justify-content:center;gap:44px}}
 .caps{{font-family:'LM Roman Caps 10';letter-spacing:4px;font-size:40px}}
 .head{{font-weight:700;text-transform:uppercase;line-height:.96;letter-spacing:-1px;overflow-wrap:normal;hyphens:manual}}
-.txt{{line-height:1.3}}
-.li{{display:flex;gap:30px;align-items:center;font-size:60px;line-height:1.15}}
-.bul{{flex:none;width:40px;height:52px;border-radius:20px 20px 0 0}}
+.txt{{line-height:1.25}}
+.sub{{font-style:italic;opacity:.72;line-height:1.25;margin-top:10px}}
+.li{{display:flex;gap:30px;align-items:flex-start;font-size:60px;line-height:1.15}}
+.bul{{flex:none;width:40px;height:52px;border-radius:20px 20px 0 0;margin-top:8px}}
 .logo{{display:flex;align-items:center;gap:26px}}
 .bars{{position:absolute;left:80px;right:80px;top:120px;display:flex;gap:10px}}
 .bars i{{flex:1;height:6px;border-radius:3px;background:{INK}22;overflow:hidden}}

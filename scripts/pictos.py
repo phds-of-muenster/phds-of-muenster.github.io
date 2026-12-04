@@ -104,9 +104,13 @@ def nib(a):          return (f'<g transform="translate(66 174) rotate(40) scale(
                              f'<path d="M100 170 L72 108 Q72 84 86 66 H114 Q128 84 128 108 Z" fill="{a}"/>'
                              '<path d="M86 66 V44 H114 V66 M100 170 V118"/><circle cx="100" cy="110" r="6"/></g><path d="M8 176 H58"/>')
 
+def laptop_spark(a): return (f'<rect x="52" y="62" width="96" height="66" rx="6" fill="{a}"/><path d="M34 150 h132 l-12 -20 h-108 z"/>'
+                             '<path d="M100 72 Q103 92 122 95 Q103 98 100 118 Q97 98 78 95 Q97 92 100 72 Z"/>'
+                             '<path d="M166 22 q2 12 14 14 q-12 2 -14 14 q-2 -12 -14 -14 q12 -2 14 -14 z"/>')
+
 ITEMS = {"figure": (figure, 90)}
 for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, book_open, speech, briefcase,
-           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib]:
+           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib, laptop_spark]:
     ITEMS[_f.__name__] = (_f, 200)
 
 SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",

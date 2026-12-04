@@ -1,0 +1,18 @@
+[
+ {
+  "id": "E014",
+  "layout": "S2",
+  "cat": "Workshop",
+  "day_big": "21",
+  "month_big": "Jan",
+  "kicker": "CERes Workshop",
+  "title": "GenAI Lab",
+  "sub": "Hands-on AI training",
+  "time": "Thu 21 Jan, 14–17 h",
+  "place": "+ 3 sessions, Zoom and CERes",
+  "register": "Register by 14 Jan",
+  "picto": [
+   "laptop_spark"
+  ]
+ }
+]

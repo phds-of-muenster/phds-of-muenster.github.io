@@ -15,8 +15,10 @@ e = lambda s: html.escape(s or "")
 MARK = '<img src="logo.png" alt="PhD Representatives, University of Muenster" width="72" height="73">'
 
 def card(x):
-    d = date.fromisoformat(x["start"]); dl = x.get("deadline")
-    if x.get("full"):                       # fully booked according to the event table
+    d = date.fromisoformat(x["start"]); dl = None if x.get("noreg") else x.get("deadline")
+    if x.get("noreg"):                      # no registration (e.g. Walk & Talk): just info
+        dltxt = "Info"
+    elif x.get("full"):                       # fully booked according to the event table
         dltxt = "Fully booked"
     elif dl and not x.get("dl_est"):          # only confirmed deadlines are shown
         dltxt = f'Register by {int(dl[8:])} {MON[int(dl[5:7])-1]}'

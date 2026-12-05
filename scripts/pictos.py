@@ -108,9 +108,13 @@ def laptop_spark(a): return (f'<rect x="52" y="62" width="96" height="66" rx="6"
                              '<path d="M100 72 Q103 92 122 95 Q103 98 100 118 Q97 98 78 95 Q97 92 100 72 Z"/>'
                              '<path d="M166 22 q2 12 14 14 q-12 2 -14 14 q-2 -12 -14 -14 q12 -2 14 -14 z"/>')
 
+def manuscript(a):   return (f'<path d="M46 28 H122 L154 60 V176 H46 Z" fill="{a}"/><path d="M122 28 V60 H154"/>'
+                             '<path d="M68 84 H132 M68 108 H132 M68 132 H104 M68 156 H96"/>'
+                             '<path d="M186 96 L130 168 l-4 16 l14 -8 L194 104 Z"/><path d="M178 106 l9 8"/>')
+
 ITEMS = {"figure": (figure, 90)}
 for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, book_open, speech, briefcase,
-           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib, laptop_spark]:
+           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib, laptop_spark, manuscript]:
     ITEMS[_f.__name__] = (_f, 200)
 
 SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",

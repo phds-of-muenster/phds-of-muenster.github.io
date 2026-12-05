@@ -1,16 +1,17 @@
-[
- {
-  "id": "E006",
-  "layout": "S1",
-  "cat": "Schreiben",
-  "head1": "Advanced",
-  "head2": "academic writing",
-  "kicker": "CERes Workshop",
-  "date_big": "18 Jan",
-  "time": "Mon 10–16 h, Zoom",
-  "register": "Register by 11 Jan",
-  "picto": [
-   "book_pen"
-  ]
- }
-]
+[{"id": "E006", "layout": "C", "color": "#E0B66A", "picto": ["manuscript"], "blocks": [
+ {"b": "field", "x": 680, "y": 0, "w": 400, "h": 1350, "color": "accent"},
+ {"b": "arch", "x": 730, "y": 150, "w": 300, "h": 560, "dir": "up", "color": "cream"},
+ {"b": "picto", "x": 755, "y": 330, "w": 250, "h": 250},
+ {"b": "stack", "x": 720, "y": 1040, "w": 320, "gap": 14, "items": [
+   {"role": "sub", "text": "Register now", "size": 38, "align": "center"},
+   {"role": "meta", "text": "Send 3–4 pages\nby 11 Jan", "size": 30, "align": "center"}]},
+ {"b": "stack", "x": 80, "y": 110, "w": 540, "gap": 28, "items": [
+   {"role": "kicker", "text": "CERes Workshop"},
+   {"role": "head", "text": "Advanced academic writing", "size": 96},
+   {"role": "sub", "text": "Polish your own chapter or paper in English", "color": "soft"}]},
+ {"b": "rule", "x": 80, "y": 690, "w": 540, "t": 4, "color": "ink"},
+ {"b": "stack", "x": 80, "y": 770, "w": 540, "gap": 18, "items": [
+   {"role": "date", "text": "18 Jan", "size": 104},
+   {"role": "meta", "text": "Mon 10–16 h, Zoom"}]},
+ {"b": "logo", "x": 80, "y": 1160, "size": 110}
+]}]

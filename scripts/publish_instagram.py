@@ -101,7 +101,21 @@ def find_user():
     if not data: raise RuntimeError("no Instagram account assigned to this token")
     return data[0]["id"]
 
+def pending(now=None):
+    """Queue items still to publish: (publish_at, folder, meta). With NO_RETRY=1 an item whose last try failed is left out."""
+    items = []
+    for meta_file in sorted((ROOT / "queue").glob("*/post.json")):
+        folder = meta_file.parent; meta = json.loads(meta_file.read_text())
+        res = ROOT / "published" / f"{folder.name}.json"
+        if os.environ.get("NO_RETRY") == "1" and res.exists() and json.loads(res.read_text()).get("status") == "error":
+            continue
+        items.append((datetime.fromisoformat(meta["publish_at"]).astimezone(timezone.utc), folder, meta))
+    return items
+
 def main():
+    if "--next" in sys.argv:  # epoch seconds of the earliest pending post, empty if none (no token needed)
+        items = pending()
+        print(int(min(i[0] for i in items).timestamp()) if items else ""); return
     if not TOKEN and not DRY: sys.exit("IG_TOKEN missing")
     user = os.environ.get("IG_USER_ID") or ("me" if DRY else find_user())
     if os.environ.get("CHECK") == "1":
@@ -119,9 +133,8 @@ def main():
         rupload(c, folder / "post.mp4"); wait_ready(c, tries=60)
         print(f"OK: reel container {c} processed (FINISHED), not published"); return
     now = datetime.now(timezone.utc); done = 0
-    for meta_file in sorted((ROOT / "queue").glob("*/post.json")):
-        folder = meta_file.parent; meta = json.loads(meta_file.read_text())
-        if datetime.fromisoformat(meta["publish_at"]).astimezone(timezone.utc) > now: continue
+    for at, folder, meta in pending():
+        if at > now: continue
         out = ROOT / "published" / f"{folder.name}.json"
         try:
             res = publish(user, folder, meta); res.update(status="published")

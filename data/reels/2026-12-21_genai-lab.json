@@ -1,0 +1,25 @@
+{"color": "#93A3BA", "scenes": [
+ {"dur": 3.4, "field": true, "blocks": [
+   {"t": "kicker", "text": "Did you know? / Wusstest du?", "at": -1},
+   {"t": "head", "text": "Hands-on AI training for PhDs", "size": 112, "sub": "KI-Training zum Mitmachen, für Promovierende und Postdocs", "subsize": 48, "at": -1},
+   {"t": "picto", "items": ["laptop_spark"], "w": 340, "h": 300, "at": 0.4}]},
+ {"dur": 3.2, "blocks": [
+   {"t": "kicker", "text": "GenAI Lab, CERes"},
+   {"t": "text", "text": "For doctoral researchers and postdocs, beginners welcome", "size": 62, "sub": "Für Promovierende und Postdocs, auch ohne Vorkenntnisse"},
+   {"t": "text", "text": "Exercises, prompting, discussion", "size": 52, "sub": "Übungen, Prompting, Diskussion", "at": 0.9}]},
+ {"dur": 4.6, "blocks": [
+   {"t": "kicker", "text": "4 sessions / 4 Termine"},
+   {"t": "list", "items": [
+     ["21 Jan: ChatGPT basics", "21.1.: ChatGPT verstehen und nutzen"],
+     ["1 Feb: AI and good practice", "1.2.: KI und gute wissenschaftliche Praxis"],
+     ["9 Feb: Academic English", "9.2.: Wissenschaftliches Englisch mit KI"],
+     ["23 Apr: Literature reviews", "23.4.: Literaturrecherche mit KI"]], "at": 0.25}]},
+ {"dur": 3.6, "blocks": [
+   {"t": "kicker", "text": "When and where / Wann und wo"},
+   {"t": "text", "text": "Jan and Feb on Zoom,\n23 Apr at CERes, Schlossplatz 6", "size": 56, "sub": "Jan. und Feb. per Zoom, 23.4. im CERes"},
+   {"t": "text", "text": "In English, 3 to 4 hours each", "size": 52, "sub": "Auf Englisch, je 3 bis 4 Stunden", "at": 0.6},
+   {"t": "head", "text": "Register now", "size": 112, "sub": "Jetzt anmelden", "subsize": 50, "at": 1.0}]},
+ {"dur": 2.6, "field": true, "blocks": [
+   {"t": "head", "text": "Send this to someone who wants to try AI in research.", "size": 96, "sub": "Schick das jemandem, der KI in der Forschung ausprobieren will.", "subsize": 48, "at": 0.05},
+   {"t": "logo", "at": 0.4}]}
+]}

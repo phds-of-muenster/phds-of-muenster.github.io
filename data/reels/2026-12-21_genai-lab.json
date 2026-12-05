@@ -1,25 +1,458 @@
-{"color": "#93A3BA", "scenes": [
- {"dur": 3.4, "field": true, "blocks": [
-   {"t": "kicker", "text": "Did you know? / Wusstest du?", "at": -1},
-   {"t": "head", "text": "Hands-on AI training for PhDs", "size": 112, "sub": "KI-Training zum Mitmachen, für Promovierende und Postdocs", "subsize": 48, "at": -1},
-   {"t": "picto", "items": ["laptop_spark"], "w": 340, "h": 300, "at": 0.4}]},
- {"dur": 3.2, "blocks": [
-   {"t": "kicker", "text": "GenAI Lab, CERes"},
-   {"t": "text", "text": "For doctoral researchers and postdocs, beginners welcome", "size": 62, "sub": "Für Promovierende und Postdocs, auch ohne Vorkenntnisse"},
-   {"t": "text", "text": "Exercises, prompting, discussion", "size": 52, "sub": "Übungen, Prompting, Diskussion", "at": 0.9}]},
- {"dur": 4.6, "blocks": [
-   {"t": "kicker", "text": "4 sessions / 4 Termine"},
-   {"t": "list", "items": [
-     ["21 Jan: ChatGPT basics", "21.1.: ChatGPT verstehen und nutzen"],
-     ["1 Feb: AI and good practice", "1.2.: KI und gute wissenschaftliche Praxis"],
-     ["9 Feb: Academic English", "9.2.: Wissenschaftliches Englisch mit KI"],
-     ["23 Apr: Literature reviews", "23.4.: Literaturrecherche mit KI"]], "at": 0.25}]},
- {"dur": 3.6, "blocks": [
-   {"t": "kicker", "text": "When and where / Wann und wo"},
-   {"t": "text", "text": "Jan and Feb on Zoom,\n23 Apr at CERes, Schlossplatz 6", "size": 56, "sub": "Jan. und Feb. per Zoom, 23.4. im CERes"},
-   {"t": "text", "text": "In English, 3 to 4 hours each", "size": 52, "sub": "Auf Englisch, je 3 bis 4 Stunden", "at": 0.6},
-   {"t": "head", "text": "Register now", "size": 112, "sub": "Jetzt anmelden", "subsize": 50, "at": 1.0}]},
- {"dur": 2.6, "field": true, "blocks": [
-   {"t": "head", "text": "Send this to someone who wants to try AI in research.", "size": 96, "sub": "Schick das jemandem, der KI in der Forschung ausprobieren will.", "subsize": 48, "at": 0.05},
-   {"t": "logo", "at": 0.4}]}
-]}
+{
+ "format": "Event",
+ "lang": "EN/DE",
+ "color": "#93A3BA",
+ "picto": [
+  "laptop_spark"
+ ],
+ "note": "Event-Reel (kein Wusstest du?): Reihe mit vier Terminen. Freie Komposition aus den Bausteinen; Englisch zuerst, Deutsch kleiner darunter.",
+ "scenes": [
+  {
+   "dur": 3.3,
+   "bg": "cream",
+   "blocks": [
+    {
+     "b": "circle",
+     "cx": 900,
+     "cy": 560,
+     "r": 330,
+     "color": "accent",
+     "at": -1
+    },
+    {
+     "b": "picto",
+     "x": 640,
+     "y": 400,
+     "w": 400,
+     "h": 330,
+     "picto": [
+      "laptop_spark"
+     ],
+     "on_color": true,
+     "at": -1
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 840,
+     "w": 860,
+     "gap": 22,
+     "at": -1,
+     "items": [
+      {
+       "role": "kicker",
+       "text": "CERes, from 21 Jan"
+      },
+      {
+       "role": "head",
+       "text": "GenAI Lab",
+       "size": 190
+      },
+      {
+       "role": "sub",
+       "text": "Hands-on AI training for PhDs and postdocs",
+       "size": 52
+      },
+      {
+       "role": "sub",
+       "text": "KI-Training zum Mitmachen",
+       "size": 42,
+       "color": "soft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "accent",
+   "blocks": [
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 520,
+     "w": 860,
+     "gap": 20,
+     "at": 0.1,
+     "anim": "left",
+     "items": [
+      {
+       "role": "head",
+       "text": "No prior knowledge needed",
+       "size": 120,
+       "color": "on"
+      },
+      {
+       "role": "sub",
+       "text": "Keine Vorkenntnisse nötig",
+       "size": 48,
+       "color": "on"
+      }
+     ]
+    },
+    {
+     "b": "rule",
+     "x": 80,
+     "y": 1000,
+     "w": 300,
+     "t": 5,
+     "color": "cream",
+     "at": 0.6,
+     "anim": "wipe"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 1060,
+     "w": 820,
+     "gap": 14,
+     "at": 0.8,
+     "items": [
+      {
+       "role": "meta",
+       "text": "Exercises, prompting, discussion",
+       "size": 56,
+       "color": "on"
+      },
+      {
+       "role": "sub",
+       "text": "Übungen, Prompting, Diskussion",
+       "size": 44,
+       "color": "on"
+      }
+     ]
+    },
+    {
+     "b": "arch",
+     "x": 700,
+     "y": 1420,
+     "w": 300,
+     "h": 500,
+     "dir": "up",
+     "color": "cream",
+     "at": 0.3,
+     "anim": "wipe-up"
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "bg": "cream",
+   "blocks": [
+    {
+     "b": "text",
+     "x": 80,
+     "y": 240,
+     "w": 860,
+     "role": "kicker",
+     "text": "4 sessions / 4 Termine",
+     "at": 0
+    },
+    {
+     "b": "arch",
+     "x": 60,
+     "y": 340,
+     "w": 300,
+     "h": 1160,
+     "dir": "up",
+     "color": "accent",
+     "at": 0.1,
+     "anim": "wipe-up"
+    },
+    {
+     "b": "text",
+     "x": 90,
+     "y": 548,
+     "w": 240,
+     "role": "date",
+     "text": "21 Jan",
+     "size": 72,
+     "align": "center",
+     "at": 0.5
+    },
+    {
+     "b": "text",
+     "x": 90,
+     "y": 788,
+     "w": 240,
+     "role": "date",
+     "text": "1 Feb",
+     "size": 72,
+     "align": "center",
+     "at": 1.2
+    },
+    {
+     "b": "text",
+     "x": 90,
+     "y": 1028,
+     "w": 240,
+     "role": "date",
+     "text": "9 Feb",
+     "size": 72,
+     "align": "center",
+     "at": 1.9
+    },
+    {
+     "b": "text",
+     "x": 90,
+     "y": 1268,
+     "w": 240,
+     "role": "date",
+     "text": "23 Apr",
+     "size": 72,
+     "align": "center",
+     "at": 2.6
+    },
+    {
+     "b": "stack",
+     "x": 410,
+     "y": 540,
+     "w": 520,
+     "gap": 6,
+     "at": 0.55,
+     "anim": "right",
+     "items": [
+      {
+       "role": "meta",
+       "text": "ChatGPT basics",
+       "size": 54
+      },
+      {
+       "role": "sub",
+       "text": "ChatGPT verstehen",
+       "size": 40,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 410,
+     "y": 780,
+     "w": 520,
+     "gap": 6,
+     "at": 1.25,
+     "anim": "right",
+     "items": [
+      {
+       "role": "meta",
+       "text": "AI and good practice",
+       "size": 54
+      },
+      {
+       "role": "sub",
+       "text": "KI und gute Praxis",
+       "size": 40,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 410,
+     "y": 1020,
+     "w": 520,
+     "gap": 6,
+     "at": 1.95,
+     "anim": "right",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Academic English",
+       "size": 54
+      },
+      {
+       "role": "sub",
+       "text": "Englisch mit KI",
+       "size": 40,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 410,
+     "y": 1260,
+     "w": 520,
+     "gap": 6,
+     "at": 2.65,
+     "anim": "right",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Literature reviews",
+       "size": 54
+      },
+      {
+       "role": "sub",
+       "text": "Recherche mit KI",
+       "size": 40,
+       "color": "soft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "cream",
+   "blocks": [
+    {
+     "b": "gables",
+     "base": 1920,
+     "houses": [
+      [
+       0,
+       200,
+       330
+      ],
+      [
+       210,
+       170,
+       270
+      ],
+      [
+       700,
+       170,
+       300
+      ],
+      [
+       880,
+       200,
+       400
+      ]
+     ],
+     "color": "accent",
+     "at": 0,
+     "anim": "wipe-up"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 520,
+     "w": 860,
+     "gap": 18,
+     "at": 0.15,
+     "items": [
+      {
+       "role": "head",
+       "text": "In English, 3–4 h each",
+       "size": 100
+      },
+      {
+       "role": "sub",
+       "text": "Auf Englisch, je 3 bis 4 Stunden",
+       "size": 46,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "rule",
+     "x": 80,
+     "y": 900,
+     "w": 860,
+     "t": 4,
+     "color": "ink",
+     "at": 0.5,
+     "anim": "wipe"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 960,
+     "w": 860,
+     "gap": 12,
+     "at": 0.7,
+     "items": [
+      {
+       "role": "meta",
+       "text": "January and February on Zoom,\n23 April at CERes, Schlossplatz 6",
+       "size": 54
+      },
+      {
+       "role": "sub",
+       "text": "Jan. und Feb. per Zoom, 23.4. im CERes",
+       "size": 42,
+       "color": "soft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "bg": "accent",
+   "blocks": [
+    {
+     "b": "arch",
+     "x": 140,
+     "y": 320,
+     "w": 800,
+     "h": 1300,
+     "dir": "up",
+     "color": "cream",
+     "at": 0,
+     "anim": "wipe-up",
+     "d": 0.6
+    },
+    {
+     "b": "stack",
+     "x": 200,
+     "y": 560,
+     "w": 680,
+     "gap": 18,
+     "align": "center",
+     "at": 0.35,
+     "items": [
+      {
+       "role": "head",
+       "text": "Register now",
+       "size": 120,
+       "align": "center"
+      },
+      {
+       "role": "sub",
+       "text": "Jetzt anmelden",
+       "size": 50,
+       "align": "center",
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 200,
+     "y": 940,
+     "w": 680,
+     "gap": 10,
+     "align": "center",
+     "at": 0.7,
+     "items": [
+      {
+       "role": "meta",
+       "text": "Send this to someone who wants to try AI in research.",
+       "size": 44,
+       "align": "center"
+      },
+      {
+       "role": "sub",
+       "text": "Schick das weiter.",
+       "size": 38,
+       "align": "center",
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "logo",
+     "x": 460,
+     "y": 1200,
+     "size": 160,
+     "at": 0.9,
+     "anim": "grow"
+    }
+   ]
+  }
+ ]
+}

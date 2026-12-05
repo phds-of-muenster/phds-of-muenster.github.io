@@ -45,6 +45,32 @@ Rules for every composition
 - Store the composition in the post's render.json (it is the record of the design).
 Weekly overview: W1 Liste, W2 Wochenleiste (W3 kept, not used); they may also be composed freely with "C".
 
+## Reels: formats and free composition (Paul, 5.12.)
+
+Reels are composed freely from the same building blocks as posts (scripts/reel.py, scenes whose blocks carry "b",
+on the 1080 x 1920 page). No reel looks exactly like an earlier one, but every reel is clearly the brand:
+cream and ink, one palette colour, LM Roman, arch/arcade/gable elements, the progress bars at the top, the round
+stamp exactly once (last scene). Example: data/reels/2026-12-21_genai-lab.json.
+
+Formats (pick the one that fits the content; "Wusstest du?" is not the default)
+- Wusstest du? / Did you know?: only for ongoing offers and contact points that are not a single dated event
+  (counselling, advice services, funding contacts). Hook "Wusstest du?" plus the surprising fact.
+- Event: a single event or a series with many details (e.g. GenAI Lab). Hook = the event name and what you get,
+  then who it is for, dates, place and language, and a call to action (Register now / Einfach vorbeikommen). No "Did you know?".
+- Rückblick: our own photos or clips from an event (only with consent of everyone shown).
+- Überblick: a short list topic (e.g. where to go with which question), 3 to 5 points, one per beat.
+
+Rules for every reel
+- 10 to 18 s, 3 to 6 scenes; each scene readable in its time (at least about 2.5 s; things appear early, nothing in the last 0.6 s).
+- Bilingual: the main language large, the translation smaller and italic below (German first unless the event is in English).
+- The first frame is the cover: hook visible from frame 0 ("at": -1) and inside the middle 4:5 area (y 285 to 1635).
+- Safe area for text: x 60 to 1000 (930 below y 1100), y 210 to 1520; text at least 34 px (body 44 px or more). Shapes may run to the edges.
+- Vary from scene to scene (colour field vs. cream, arch, circle, gables, calendar, big number) and use different entrances
+  ("anim": rise, fade, left, right, grow, wipe, wipe-up, wipe-down, wipe-left). Look at the last 4 reels and do not repeat
+  their main shapes, cover composition or colour.
+- reel.py must print "problems: none" (checks safe area, gaps, sizes, lines, logo, pictograms, timing). Then look at
+  stills (--still) of every scene and at a contact sheet of the finished video yourself.
+
 ## Pictograms (event-specific, sparing)
 
 Built per event from `scripts/pictos.py`. Default: **one single pictogram** per post, the one that says most about this event (e.g. book and pen for a writing workshop, speech bubbles for networking, leaf for well-being, mortarboard for careers, laptop for an online format).

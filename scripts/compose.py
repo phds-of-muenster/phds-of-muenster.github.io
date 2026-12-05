@@ -40,6 +40,8 @@ e = lambda s: html.escape(re.sub(r"\s*·\s*", ", ", s or "")).replace("\n", "<br
 
 def build(R):
     CREAM, INK, SOFT, col, on, picto, mark = R["CREAM"], R["INK"], R["SOFT"], R["col"], R["on"], R["picto"], R["mark"]
+    PH = R.get("PH", 1350)  # page height: 1350 for posts, 1920 for reels
+    ROLES = R.get("ROLE", ROLE)  # reels use larger default sizes
 
     def compose(p):
         acc = col(p)
@@ -47,7 +49,7 @@ def build(R):
         cc = lambda v, d="accent": C.get(v or d, v or C[d])
 
         def text(t, absolute=True):
-            size, css = ROLE[t.get("role", "meta")]
+            size, css = ROLES[t.get("role", "meta")]
             size = t.get("size", size)
             pos = (f"position:absolute;left:{t['x']}px;top:{t['y']}px;width:{t['w']}px;" if absolute else "")
             cls = "gapchk" + (" fit" if t.get("role") in ("head", "date") else "") + (" bleed" if t.get("bleed") else "")
@@ -74,13 +76,13 @@ def build(R):
                 out.append(f'<svg width="1080" height="118" style="position:absolute;left:0;top:{b["y"]}px"><path d="{d}" fill="none" '
                            f'stroke="{cc(b.get("color"))}" stroke-width="4"/></svg>')
             elif k == "gables":
-                base = b.get("base", 1350); polys = []
+                base = b.get("base", PH); polys = []
                 for x, w, h in b["houses"]:
                     st, top, s1 = w / 6, base - h, 70
                     pts = [(x, base), (x, top + 2*s1), (x + st, top + 2*s1), (x + st, top + s1), (x + 2*st, top + s1), (x + 2*st, top),
                            (x + w - 2*st, top), (x + w - 2*st, top + s1), (x + w - st, top + s1), (x + w - st, top + 2*s1), (x + w, top + 2*s1), (x + w, base)]
                     polys.append('<polygon points="' + " ".join(f"{a:.0f},{c:.0f}" for a, c in pts) + f'" fill="{cc(b.get("color"))}"/>')
-                out.append('<svg width="1080" height="1350" style="position:absolute;left:0;top:0">' + "".join(polys) + "</svg>")
+                out.append(f'<svg width="1080" height="{PH}" style="position:absolute;left:0;top:0">' + "".join(polys) + "</svg>")
             elif k == "rule":
                 out.append(f'<div class="lineck" style="position:absolute;left:{b["x"]}px;top:{b["y"]}px;width:{b["w"]}px;height:{b.get("t", 4)}px;background:{cc(b.get("color"), "ink")}"></div>')
             elif k == "dots":

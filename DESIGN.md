@@ -45,6 +45,13 @@ Rules for every composition
 - Store the composition in the post's render.json (it is the record of the design).
 Weekly overview: W1 Liste, W2 Wochenleiste (W3 kept, not used); they may also be composed freely with "C".
 
+## Stories (Paul, 5.12.)
+The story of a feed post is not the post pasted on cream: scripts/story.py frames it as a card (880 px wide,
+rounded corners, soft shadow) on cream, with an arch in the post colour rising behind it, "Neuer Post / New post"
+above and the handle below, all clear of Instagram's story controls. render.py writes it automatically as
+story.jpg. (The Instagram API cannot share a feed post into the story, so this image is posted instead.)
+Reels go to the story as the reel video itself.
+
 ## Reels: formats and free composition (Paul, 5.12.)
 
 Reels are composed freely from the same building blocks as posts (scripts/reel.py, scenes whose blocks carry "b",

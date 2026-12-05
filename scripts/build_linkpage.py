@@ -1,10 +1,10 @@
 """Build the 'link in bio' page from the event table export.
 Usage: python3 build_linkpage.py <events.json> <bio_links.json> <outdir> [build-date]
-Static HTML, fonts beside it. A small script hides events that are over and fills
+Static HTML, fonts beside it. Only events starting within the next month are shown. A small script hides events that are over or more than a month away and fills
 'From our latest posts' by today's date, so the page stays right between rebuilds.
 """
 import json, sys, html
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 ev = json.load(open(sys.argv[1])); links = json.load(open(sys.argv[2])); out = Path(sys.argv[3])
 built = date.fromisoformat(sys.argv[4]) if len(sys.argv) > 4 else date.today()
@@ -34,7 +34,9 @@ def link(l):
         return f'<div class="lk off"><span><strong>{e(l["label"])}</strong><span class="meta">{e(l["sub"])}</span></span><span class="soon">link follows</span></div>'
     return f'<a class="lk" href="{e(l["url"])}" rel="noopener"><span><strong>{e(l["label"])}</strong><span class="meta">{e(l["sub"])}</span></span><span class="go" aria-hidden="true">&rarr;</span></a>'
 
-up = sorted([x for x in ev if x["end"] >= built.isoformat()], key=lambda x: x["start"])
+# Paul, 5.12.: only events coming up within the next month (the script below keeps this true between rebuilds)
+horizon = (built + timedelta(days=45)).isoformat()
+up = sorted([x for x in ev if x["end"] >= built.isoformat() and x["start"] <= horizon], key=lambda x: x["start"])
 months, cur = [], None
 for x in up:
     m = x["start"][:7]
@@ -93,8 +95,9 @@ footer a{{text-decoration:underline}}
 (function(){{
   var t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   var ago=new Date(t.getTime()-14*864e5).toISOString().slice(0,10), shown=0, latest=[];
+  var m=new Date(t.getFullYear(),t.getMonth()+1,t.getDate()),lim=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(m.getDate()).padStart(2,'0');
   document.querySelectorAll('.ev').forEach(function(a){{
-    if(a.dataset.end<d){{a.remove();return}}
+    if(a.dataset.end<d||a.dataset.start>lim){{a.remove();return}}
     if(a.dataset.deadline&&a.dataset.deadline<d&&a.dataset.full!=='1'){{
       if(a.dataset.est!=='1'){{a.remove();return}}
       a.classList.add('closed');a.querySelector('.dl').textContent='Registration may be closed, check the event page'}}

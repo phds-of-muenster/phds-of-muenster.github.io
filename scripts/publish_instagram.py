@@ -13,7 +13,7 @@ Due items are published once; the result goes to published/<folder>.json and the
 Env: IG_TOKEN (secret), IG_USER_ID (optional), RAW_BASE (public base URL of the repo files),
      IG_API_HOST (default graph.facebook.com = Instagram API with Unified Login; graph.instagram.com = Instagram Login),
      IG_API_VERSION (default v23.0), DRY_RUN=1 to only print, CHECK=1 to only verify the token and print the account,
-     FEED=1 to only write published/feed.json (last 50 posts with permalink, time, likes, comments; read-only).
+     FEED=1 to only write published/feed.json (last 25 posts, only if something was published since the last snapshot with permalink, time, likes, comments; read-only).
 API: create container, wait until FINISHED, media_publish.
 """
 import json, os, sys, time, shutil, urllib.parse, urllib.request
@@ -28,7 +28,16 @@ TOKEN = os.environ.get("IG_TOKEN", "")
 RAW = os.environ.get("RAW_BASE", "").rstrip("/")
 DRY = os.environ.get("DRY_RUN") == "1"
 
+PAUSE = ROOT / "published" / "api_pause.json"
+STOP_CODES = {4, 17, 32, 190, 200, 368, 613}  # rate limits, token, permission/blocked, temporarily blocked
+
+class ApiStop(RuntimeError):
+    pass
+
 def call(method, path, **params):
+    """One Graph API call. Paul, 6.12.: the developer account was blocked for activity, so calls are kept to a minimum.
+    Any rate-limit, token or 'blocked' answer writes published/api_pause.json and stops all further calls
+    (every later run skips the API until the file is deleted or CHECK=1 succeeds)."""
     params["access_token"] = TOKEN
     data = urllib.parse.urlencode(params).encode()
     url = f"{API}/{path}"
@@ -37,14 +46,23 @@ def call(method, path, **params):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"{method} {path}: {e.code} {e.read().decode()[:400]}")
+        body = e.read().decode()[:400]
+        try: code = json.loads(body).get("error", {}).get("code")
+        except Exception: code = None
+        if code in STOP_CODES:
+            PAUSE.parent.mkdir(exist_ok=True)
+            PAUSE.write_text(json.dumps({"since": datetime.now(timezone.utc).isoformat(), "call": f"{method} {path}",
+                                         "error": body}, ensure_ascii=False, indent=1))
+            raise ApiStop(f"{method} {path}: {e.code} {body} (API paused, see published/api_pause.json)")
+        raise RuntimeError(f"{method} {path}: {e.code} {body}")
 
-def wait_ready(container, tries=30):
+def wait_ready(container, tries=12):
+    """Poll the container status calmly: first look after 10 s, then every 10 s."""
     for _ in range(tries):
+        time.sleep(10)
         st = call("GET", container, fields="status_code").get("status_code")
         if st == "FINISHED": return
         if st in ("ERROR", "EXPIRED"): raise RuntimeError(f"container {container}: {st}")
-        time.sleep(5)
     raise RuntimeError(f"container {container}: timeout")
 
 def rupload(container, path):
@@ -63,7 +81,7 @@ def publish_reel(user, folder, meta, rel):
     if meta.get("trial"): params["trial_params"] = json.dumps({"graduation_strategy": meta["trial"]})
     if DRY:
         print("DRY reel", folder / "post.mp4"); return {"dry_run": True}
-    c = call("POST", f"{user}/media", **params)["id"]; rupload(c, folder / "post.mp4"); wait_ready(c, tries=60)
+    c = call("POST", f"{user}/media", **params)["id"]; rupload(c, folder / "post.mp4"); wait_ready(c, tries=36)
     media = call("POST", f"{user}/media_publish", creation_id=c)["id"]
     res = {"media_id": media, "permalink": call("GET", media, fields="permalink").get("permalink")}
     if meta.get("story") and not meta.get("trial"):
@@ -107,22 +125,37 @@ def pending(now=None):
     for meta_file in sorted((ROOT / "queue").glob("*/post.json")):
         folder = meta_file.parent; meta = json.loads(meta_file.read_text())
         res = ROOT / "published" / f"{folder.name}.json"
-        if os.environ.get("NO_RETRY") == "1" and res.exists() and json.loads(res.read_text()).get("status") == "error":
+        # a failed post is never retried automatically (Paul, 6.12.): delete published/<folder>.json to try again
+        if res.exists() and json.loads(res.read_text()).get("status") == "error":
             continue
         items.append((datetime.fromisoformat(meta["publish_at"]).astimezone(timezone.utc), folder, meta))
     return items
 
 def main():
     if "--next" in sys.argv:  # epoch seconds of the earliest pending post, empty if none (no token needed)
-        items = pending()
+        items = [] if PAUSE.exists() else pending()
         print(int(min(i[0] for i in items).timestamp()) if items else ""); return
     if not TOKEN and not DRY: sys.exit("IG_TOKEN missing")
+    check = os.environ.get("CHECK") == "1"
+    if PAUSE.exists() and not check:
+        print(f"API paused since {json.loads(PAUSE.read_text()).get('since')}: no calls. Run the check workflow once the account is fine."); return
+    if not check and not os.environ.get("FEED") and not os.environ.get("CHECK_REEL"):
+        now = datetime.now(timezone.utc)
+        if not any(at <= now for at, _, _ in pending()):
+            print("nothing due: no API calls"); return
     user = os.environ.get("IG_USER_ID") or ("me" if DRY else find_user())
-    if os.environ.get("CHECK") == "1":
+    if check:
         info = call("GET", user, fields="username")
-        print(f"OK: token works for @{info.get('username')} (IG user id {user}, host {HOST})"); return
+        if PAUSE.exists(): PAUSE.unlink()
+        print(f"OK: token works for @{info.get('username')} (IG user id {user}, host {HOST}); API pause cleared"); return
     if os.environ.get("FEED") == "1":  # read-only snapshot of the live feed for the Quality-Manager
-        items = call("GET", f"{user}/media", limit=50,
+        feed = ROOT / "published" / "feed.json"
+        last = json.loads(feed.read_text()).get("fetched_at", "") if feed.exists() else ""
+        new_posts = [f for f in (ROOT / "published").glob("*.json") if f.name not in ("feed.json", "api_pause.json")
+                     and json.loads(f.read_text()).get("status") == "published" and json.loads(f.read_text()).get("at", "") > last]
+        if last and not new_posts:
+            print("feed: nothing published since the last snapshot, no API call"); return
+        items = call("GET", f"{user}/media", limit=25,
                      fields="id,caption,media_type,permalink,timestamp,like_count,comments_count").get("data") or []
         out = ROOT / "published" / "feed.json"; out.parent.mkdir(exist_ok=True)
         out.write_text(json.dumps({"fetched_at": datetime.now(timezone.utc).isoformat(), "media": items}, ensure_ascii=False, indent=1))
@@ -142,6 +175,8 @@ def main():
             res = {"status": "error", "error": str(e)}
         res.update(id=meta.get("id"), folder=folder.name, at=now.isoformat())
         out.write_text(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res, ensure_ascii=False))
+        if PAUSE.exists():
+            print("API paused: stopping, no further calls"); break
         if res["status"] == "published" and not DRY:
             shutil.rmtree(folder)
         done += 1

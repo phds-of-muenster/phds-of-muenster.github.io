@@ -2,9 +2,9 @@ name: Refresh Instagram token
 # Long-lived Instagram tokens expire after 60 days. This refreshes the token every month
 # and stores the new one as the IG_TOKEN secret (needs a fine-grained token GH_ADMIN_TOKEN
 # with "Secrets: read and write" on this repository).
+# Paul, 6.12.: switched off. It targets graph.instagram.com (Instagram Login), but our token is a Facebook Login token,
+# so the monthly run only produced failing API calls. Manual start only, and only if Paul asks.
 on:
-  schedule:
-    - cron: "17 3 1 * *"
   workflow_dispatch:
 jobs:
   refresh:

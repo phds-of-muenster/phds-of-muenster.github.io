@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: publish
+concurrency: feed
 jobs:
   feed:
     runs-on: ubuntu-latest

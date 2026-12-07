@@ -4,7 +4,7 @@ name: Check Instagram connection
 on: workflow_dispatch
 permissions:
   contents: write
-concurrency: publish
+concurrency: check
 jobs:
   check:
     runs-on: ubuntu-latest

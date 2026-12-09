@@ -1,0 +1,285 @@
+{
+ "format": "Wusstest du?",
+ "lang": "DE/EN",
+ "color": "#AE93A6",
+ "picto": [
+  "speech"
+ ],
+ "note": "Wusstest-du-Reel zur CERes-Beratung bei Krisen und Konflikten. Cover: hängender Bogen (rund nach unten) mit Sprechblasen, Hook darunter; große Zahl 60, Kontaktkarte, Arkaden. Mauve, Deutsch zuerst, Englisch kleiner darunter.",
+ "scenes": [
+  {
+   "dur": 3.2,
+   "bg": "cream",
+   "blocks": [
+    {
+     "b": "arch",
+     "x": 240,
+     "y": 0,
+     "w": 600,
+     "h": 860,
+     "dir": "down",
+     "color": "accent",
+     "at": -1
+    },
+    {
+     "b": "picto",
+     "x": 340,
+     "y": 420,
+     "w": 400,
+     "h": 330,
+     "on_color": true,
+     "at": -1
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 960,
+     "w": 850,
+     "gap": 22,
+     "align": "center",
+     "at": -1,
+     "items": [
+      {
+       "role": "kicker",
+       "text": "CERes der Uni Münster",
+       "align": "center"
+      },
+      {
+       "role": "head",
+       "text": "Ärger mit der Betreuung?",
+       "size": 110,
+       "align": "center"
+      },
+      {
+       "role": "meta",
+       "text": "Hier gibt es Hilfe.",
+       "size": 60,
+       "align": "center"
+      },
+      {
+       "role": "sub",
+       "text": "Trouble with your supervisor? Here is help.",
+       "size": 42,
+       "align": "center",
+       "color": "soft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "accent",
+   "blocks": [
+    {
+     "b": "text",
+     "x": 80,
+     "y": 480,
+     "w": 860,
+     "role": "kicker",
+     "text": "Wusstest du? / Did you know?",
+     "at": 0.05,
+     "anim": "fade"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 580,
+     "w": 880,
+     "gap": 22,
+     "at": 0.2,
+     "anim": "right",
+     "items": [
+      {
+       "role": "head",
+       "text": "Das CERes berät bei Konflikten",
+       "size": 104
+      },
+      {
+       "role": "meta",
+       "text": "mit der Betreuungsperson oder in der Arbeitsgruppe",
+       "size": 54
+      },
+      {
+       "role": "sub",
+       "text": "CERes advises on conflicts with your supervisor or in your research group",
+       "size": 42
+      }
+     ]
+    },
+    {
+     "b": "arcade",
+     "y": 1560,
+     "n": 9,
+     "color": "cream",
+     "at": 0.5,
+     "anim": "wipe"
+    }
+   ]
+  },
+  {
+   "dur": 2.9,
+   "bg": "cream",
+   "blocks": [
+    {
+     "b": "rule",
+     "x": 80,
+     "y": 520,
+     "w": 220,
+     "t": 6,
+     "color": "accent",
+     "at": 0,
+     "anim": "wipe"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 590,
+     "w": 880,
+     "gap": 24,
+     "at": 0.15,
+     "anim": "rise",
+     "items": [
+      {
+       "role": "head",
+       "text": "Auch bei Krisen,",
+       "size": 112
+      },
+      {
+       "role": "meta",
+       "text": "die deine Forschung blockieren",
+       "size": 64
+      },
+      {
+       "role": "sub",
+       "text": "Also in crises that block your research",
+       "size": 44,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "field",
+     "x": 0,
+     "y": 1380,
+     "w": 1080,
+     "h": 540,
+     "color": "accent",
+     "at": 0.3,
+     "anim": "wipe-up"
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "accent",
+   "blocks": [
+    {
+     "b": "text",
+     "x": 80,
+     "y": 380,
+     "w": 700,
+     "role": "big",
+     "text": "60",
+     "size": 560,
+     "at": 0.05,
+     "anim": "grow"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 1040,
+     "w": 850,
+     "gap": 18,
+     "at": 0.45,
+     "anim": "left",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Minuten Gespräch, vertraulich und für Uni-Angehörige kostenlos",
+       "size": 58
+      },
+      {
+       "role": "sub",
+       "text": "A 60-minute talk, confidential and free for university members",
+       "size": 42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.6,
+   "bg": "cream",
+   "blocks": [
+    {
+     "b": "field",
+     "x": 60,
+     "y": 340,
+     "w": 960,
+     "h": 620,
+     "r": 40,
+     "color": "accent",
+     "at": 0,
+     "anim": "wipe-down"
+    },
+    {
+     "b": "stack",
+     "x": 120,
+     "y": 410,
+     "w": 840,
+     "gap": 14,
+     "at": 0.3,
+     "items": [
+      {
+       "role": "kicker",
+       "text": "Termin vereinbaren / Book a talk"
+      },
+      {
+       "role": "meta",
+       "text": "Dr. Anneka Esch-van Kan",
+       "size": 56
+      },
+      {
+       "role": "meta",
+       "text": "eschvankan@uni-muenster.de\n0251 83-23112\nCERes, Schlossplatz 6",
+       "size": 48
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 1050,
+     "w": 920,
+     "gap": 12,
+     "align": "center",
+     "at": 0.8,
+     "items": [
+      {
+       "role": "meta",
+       "text": "Kennst du jemanden, der gerade feststeckt? Schick es weiter.",
+       "size": 50,
+       "align": "center"
+      },
+      {
+       "role": "sub",
+       "text": "Know someone who is stuck? Send this on.",
+       "size": 40,
+       "align": "center",
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "logo",
+     "x": 460,
+     "y": 1330,
+     "size": 160,
+     "at": 1.0,
+     "anim": "grow"
+    }
+   ]
+  }
+ ]
+}

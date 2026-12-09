@@ -5,7 +5,7 @@
  "picto": [
   "laptop_spark"
  ],
- "note": "Event-Reel (kein Wusstest du?): Reihe mit vier Terminen. Freie Komposition aus den Bausteinen; Englisch zuerst, Deutsch kleiner darunter.",
+ "note": "Event-Reel (kein Wusstest du?): Reihe mit vier Terminen. Freie Komposition aus den Bausteinen; Englisch zuerst, Deutsch kleiner darunter. Umgesetzt 9.12.: Schluss ohne Teilen-Aufruf, motivierender Satz plus Register now.",
  "scenes": [
   {
    "dur": 3.3,
@@ -423,7 +423,7 @@
     {
      "b": "stack",
      "x": 200,
-     "y": 940,
+     "y": 930,
      "w": 680,
      "gap": 10,
      "align": "center",
@@ -431,14 +431,14 @@
      "items": [
       {
        "role": "meta",
-       "text": "Send this to someone who wants to try AI in research.",
-       "size": 44,
+       "text": "Get started with AI in your PhD life.",
+       "size": 52,
        "align": "center"
       },
       {
        "role": "sub",
-       "text": "Schick das weiter.",
-       "size": 38,
+       "text": "Starte mit KI in deinen Promotionsalltag.",
+       "size": 40,
        "align": "center",
        "color": "soft"
       }
@@ -447,7 +447,7 @@
     {
      "b": "logo",
      "x": 460,
-     "y": 1200,
+     "y": 1290,
      "size": 160,
      "at": 0.9,
      "anim": "grow"

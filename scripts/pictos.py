@@ -112,9 +112,13 @@ def manuscript(a):   return (f'<path d="M46 28 H122 L154 60 V176 H46 Z" fill="{a
                              '<path d="M68 84 H132 M68 108 H132 M68 132 H104 M68 156 H96"/>'
                              '<path d="M186 96 L130 168 l-4 16 l14 -8 L194 104 Z"/><path d="M178 106 l9 8"/>')
 
+def sailboat(a):     return (f'<path d="M50 138 H160 L142 160 H68 Z" fill="{a}"/><path d="M104 138 V28"/>'
+                             f'<path d="M109 34 Q152 78 154 126 H109 Z" fill="{a}"/><path d="M99 46 L62 126 H99 Z"/>'
+                             '<path d="M22 176 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0"/><path d="M12 62 H44 M20 88 H46"/>')
+
 ITEMS = {"figure": (figure, 90)}
 for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, book_open, speech, briefcase,
-           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib, laptop_spark, manuscript]:
+           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib, laptop_spark, manuscript, sailboat]:
     ITEMS[_f.__name__] = (_f, 200)
 
 SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",

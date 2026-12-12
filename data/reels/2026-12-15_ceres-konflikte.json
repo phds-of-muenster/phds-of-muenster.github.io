@@ -1,11 +1,11 @@
 {
  "format": "Wusstest du?",
  "lang": "DE/EN",
- "color": "#AE93A6",
+ "color": "#D08B71",
  "picto": [
   "speech"
  ],
- "note": "Wusstest-du-Reel zur CERes-Beratung bei Krisen und Konflikten. Cover: hängender Bogen (rund nach unten) mit Sprechblasen, Hook darunter; große Zahl 60, Kontaktkarte, Arkaden. Mauve, Deutsch zuerst, Englisch kleiner darunter.",
+ "note": "Neu komponiert 12.12. nach Pauls Kommentar: keine persönlichen Kontaktdaten, Verweis auf die CERes-Seite; andere Formulierungen als das ZSB-Reel (kein 'vertraulich und kostenlos'), dafür die Krisenphasen von der CERes-Seite. Ton (clay). Cover: Torbogen unten mit Sprechblasen, Hook darüber; Kreis unten rechts; drei Pillen für die Krisenphasen; Giebel; Farbband oben zum Schluss.",
  "scenes": [
   {
    "dur": 3.2,
@@ -13,29 +13,29 @@
    "blocks": [
     {
      "b": "arch",
-     "x": 240,
-     "y": 0,
-     "w": 600,
-     "h": 860,
-     "dir": "down",
+     "x": 190,
+     "y": 1180,
+     "w": 700,
+     "h": 740,
+     "dir": "up",
      "color": "accent",
      "at": -1
     },
     {
      "b": "picto",
-     "x": 340,
-     "y": 420,
-     "w": 400,
-     "h": 330,
+     "x": 360,
+     "y": 1400,
+     "w": 360,
+     "h": 280,
      "on_color": true,
      "at": -1
     },
     {
      "b": "stack",
      "x": 80,
-     "y": 960,
-     "w": 850,
-     "gap": 22,
+     "y": 420,
+     "w": 920,
+     "gap": 26,
      "align": "center",
      "at": -1,
      "items": [
@@ -47,18 +47,18 @@
       {
        "role": "head",
        "text": "Ärger mit der Betreuung?",
-       "size": 110,
+       "size": 112,
        "align": "center"
       },
       {
        "role": "meta",
        "text": "Hier gibt es Hilfe.",
-       "size": 60,
+       "size": 62,
        "align": "center"
       },
       {
        "role": "sub",
-       "text": "Trouble with your supervisor? Here is help.",
+       "text": "Trouble with your supervisor? There is help.",
        "size": 42,
        "align": "center",
        "color": "soft"
@@ -72,9 +72,18 @@
    "bg": "accent",
    "blocks": [
     {
+     "b": "circle",
+     "cx": 1000,
+     "cy": 1820,
+     "r": 380,
+     "color": "cream",
+     "at": 0.1,
+     "anim": "grow"
+    },
+    {
      "b": "text",
      "x": 80,
-     "y": 480,
+     "y": 400,
      "w": 860,
      "role": "kicker",
      "text": "Wusstest du? / Did you know?",
@@ -84,124 +93,25 @@
     {
      "b": "stack",
      "x": 80,
-     "y": 580,
+     "y": 500,
      "w": 880,
-     "gap": 22,
-     "at": 0.2,
-     "anim": "right",
+     "gap": 24,
+     "at": 0.25,
+     "anim": "left",
      "items": [
       {
        "role": "head",
        "text": "Das CERes berät bei Konflikten",
-       "size": 104
+       "size": 100
       },
       {
        "role": "meta",
-       "text": "mit der Betreuungsperson oder in der Arbeitsgruppe",
+       "text": "zum Beispiel mit der Betreuungsperson oder in der Arbeitsgruppe",
        "size": 54
       },
       {
        "role": "sub",
-       "text": "CERes advises on conflicts with your supervisor or in your research group",
-       "size": 42
-      }
-     ]
-    },
-    {
-     "b": "arcade",
-     "y": 1560,
-     "n": 9,
-     "color": "cream",
-     "at": 0.5,
-     "anim": "wipe"
-    }
-   ]
-  },
-  {
-   "dur": 2.9,
-   "bg": "cream",
-   "blocks": [
-    {
-     "b": "rule",
-     "x": 80,
-     "y": 520,
-     "w": 220,
-     "t": 6,
-     "color": "accent",
-     "at": 0,
-     "anim": "wipe"
-    },
-    {
-     "b": "stack",
-     "x": 80,
-     "y": 590,
-     "w": 880,
-     "gap": 24,
-     "at": 0.15,
-     "anim": "rise",
-     "items": [
-      {
-       "role": "head",
-       "text": "Auch bei Krisen,",
-       "size": 112
-      },
-      {
-       "role": "meta",
-       "text": "die deine Forschung blockieren",
-       "size": 64
-      },
-      {
-       "role": "sub",
-       "text": "Also in crises that block your research",
-       "size": 44,
-       "color": "soft"
-      }
-     ]
-    },
-    {
-     "b": "field",
-     "x": 0,
-     "y": 1380,
-     "w": 1080,
-     "h": 540,
-     "color": "accent",
-     "at": 0.3,
-     "anim": "wipe-up"
-    }
-   ]
-  },
-  {
-   "dur": 3.2,
-   "bg": "accent",
-   "blocks": [
-    {
-     "b": "text",
-     "x": 80,
-     "y": 380,
-     "w": 700,
-     "role": "big",
-     "text": "60",
-     "size": 560,
-     "at": 0.05,
-     "anim": "grow"
-    },
-    {
-     "b": "stack",
-     "x": 80,
-     "y": 1040,
-     "w": 850,
-     "gap": 18,
-     "at": 0.45,
-     "anim": "left",
-     "items": [
-      {
-       "role": "meta",
-       "text": "Minuten Gespräch, vertraulich und für Uni-Angehörige kostenlos",
-       "size": 58
-      },
-      {
-       "role": "sub",
-       "text": "A 60-minute talk, confidential and free for university members",
+       "text": "CERes advises on conflicts, for example with your supervisor or in your research group",
        "size": 42
       }
      ]
@@ -213,58 +123,270 @@
    "bg": "cream",
    "blocks": [
     {
+     "b": "text",
+     "x": 80,
+     "y": 380,
+     "w": 860,
+     "role": "kicker",
+     "text": "Auch bei Krisen / Crises too",
+     "at": 0.05,
+     "anim": "fade"
+    },
+    {
      "b": "field",
-     "x": 60,
-     "y": 340,
-     "w": 960,
-     "h": 620,
-     "r": 40,
+     "x": 80,
+     "y": 500,
+     "w": 600,
+     "h": 110,
+     "r": 55,
+     "color": "accent",
+     "at": 0.2,
+     "anim": "wipe"
+    },
+    {
+     "b": "text",
+     "x": 130,
+     "y": 522,
+     "w": 520,
+     "role": "meta",
+     "text": "Materialkrise",
+     "size": 54,
+     "at": 0.35,
+     "anim": "fade"
+    },
+    {
+     "b": "text",
+     "x": 720,
+     "y": 530,
+     "w": 260,
+     "role": "sub",
+     "text": "material",
+     "size": 40,
+     "color": "soft",
+     "at": 0.45,
+     "anim": "fade"
+    },
+    {
+     "b": "field",
+     "x": 80,
+     "y": 650,
+     "w": 600,
+     "h": 110,
+     "r": 55,
+     "color": "accent",
+     "at": 0.55,
+     "anim": "wipe"
+    },
+    {
+     "b": "text",
+     "x": 130,
+     "y": 672,
+     "w": 520,
+     "role": "meta",
+     "text": "Relevanzkrise",
+     "size": 54,
+     "at": 0.7,
+     "anim": "fade"
+    },
+    {
+     "b": "text",
+     "x": 720,
+     "y": 680,
+     "w": 260,
+     "role": "sub",
+     "text": "relevance",
+     "size": 40,
+     "color": "soft",
+     "at": 0.8,
+     "anim": "fade"
+    },
+    {
+     "b": "field",
+     "x": 80,
+     "y": 800,
+     "w": 600,
+     "h": 110,
+     "r": 55,
+     "color": "accent",
+     "at": 0.9,
+     "anim": "wipe"
+    },
+    {
+     "b": "text",
+     "x": 130,
+     "y": 822,
+     "w": 520,
+     "role": "meta",
+     "text": "Abschlusskrise",
+     "size": 54,
+     "at": 1.05,
+     "anim": "fade"
+    },
+    {
+     "b": "text",
+     "x": 720,
+     "y": 830,
+     "w": 260,
+     "role": "sub",
+     "text": "completion",
+     "size": 40,
+     "color": "soft",
+     "at": 1.15,
+     "anim": "fade"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 1010,
+     "w": 850,
+     "gap": 18,
+     "at": 1.35,
+     "anim": "rise",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Wenn so eine Phase deine Forschung blockiert, kannst du dir Unterstützung holen.",
+       "size": 54
+      },
+      {
+       "role": "sub",
+       "text": "If a phase like this blocks your research, you can get support.",
+       "size": 42,
+       "color": "soft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "accent",
+   "blocks": [
+    {
+     "b": "gables",
+     "base": 1920,
+     "houses": [
+      [
+       60,
+       220,
+       300
+      ],
+      [
+       300,
+       200,
+       380
+      ],
+      [
+       520,
+       240,
+       320
+      ],
+      [
+       780,
+       230,
+       400
+      ]
+     ],
+     "color": "cream",
+     "at": 0.1,
+     "anim": "wipe-up"
+    },
+    {
+     "b": "text",
+     "x": 80,
+     "y": 420,
+     "w": 860,
+     "role": "kicker",
+     "text": "Für Promovierende und Postdocs",
+     "at": 0.05,
+     "anim": "fade"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 530,
+     "w": 880,
+     "gap": 24,
+     "at": 0.25,
+     "anim": "right",
+     "items": [
+      {
+       "role": "head",
+       "text": "Ein Gespräch, etwa eine Stunde",
+       "size": 96
+      },
+      {
+       "role": "meta",
+       "text": "Was du erzählst, bleibt unter euch.",
+       "size": 58
+      },
+      {
+       "role": "sub",
+       "text": "For PhDs and postdocs: one talk, about an hour, and it stays between you.",
+       "size": 42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.4,
+   "bg": "cream",
+   "blocks": [
+    {
+     "b": "field",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 860,
      "color": "accent",
      "at": 0,
      "anim": "wipe-down"
     },
     {
      "b": "stack",
-     "x": 120,
-     "y": 410,
-     "w": 840,
-     "gap": 14,
+     "x": 80,
+     "y": 390,
+     "w": 880,
+     "gap": 20,
      "at": 0.3,
+     "anim": "rise",
      "items": [
       {
        "role": "kicker",
-       "text": "Termin vereinbaren / Book a talk"
+       "text": "Infos und Kontakt"
       },
       {
-       "role": "meta",
-       "text": "Dr. Anneka Esch-van Kan",
-       "size": 56
+       "role": "head",
+       "text": "Auf der Seite des CERes",
+       "size": 96
       },
       {
-       "role": "meta",
-       "text": "eschvankan@uni-muenster.de\n0251 83-23112\nCERes, Schlossplatz 6",
-       "size": 48
+       "role": "sub",
+       "text": "Info and contact on the CERes website",
+       "size": 44
       }
      ]
     },
     {
      "b": "stack",
      "x": 80,
-     "y": 1050,
-     "w": 920,
+     "y": 1000,
+     "w": 850,
      "gap": 12,
      "align": "center",
      "at": 0.8,
+     "anim": "fade",
      "items": [
       {
        "role": "meta",
-       "text": "Kennst du jemanden, der gerade feststeckt? Schick es weiter.",
-       "size": 50,
+       "text": "Kennst du jemanden, dem das hilft? Schick es weiter.",
+       "size": 52,
        "align": "center"
       },
       {
        "role": "sub",
-       "text": "Know someone who is stuck? Send this on.",
+       "text": "Know someone who could use this? Send it on.",
        "size": 40,
        "align": "center",
        "color": "soft"
@@ -273,9 +395,9 @@
     },
     {
      "b": "logo",
-     "x": 460,
-     "y": 1330,
-     "size": 160,
+     "x": 440,
+     "y": 1270,
+     "size": 200,
      "at": 1.0,
      "anim": "grow"
     }

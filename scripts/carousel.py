@@ -7,8 +7,8 @@ spec: {"cover": {"photo": "<path>", "focus": 0.5, "color": "#AE93A6",
        "slides": [{"photo": "<path>", "focus": 0.5}, ...],
        "kicker": "PhD Writing Retreat, Bacharach"}
 Writes slide_01.jpg (cover), slide_02.jpg ... at 1080 x 1350 and story.jpg (story version of the cover).
-Portrait photos fill the slide (cropped to 4:5 around "focus", 0 = top, 1 = bottom); landscape photos keep
-their whole width (nobody cut off at the edges) on cream, with the kicker above and the handle below.
+Every photo slide looks the same: the whole photo (never cropped, nobody cut off) fitted into one box on cream,
+the kicker above and the handle below. The story is the cover as a card on plain cream (Paul, 13.12.).
 """
 import base64, io, json, sys
 from pathlib import Path
@@ -46,17 +46,19 @@ def spaced(d, cx, y, text, font, fill_):
         d.text((x, y), ch, font=font, fill=fill_); x += w + 5
 
 
+BOX_W, BOX_H, TOP = 960, 1010, 170  # every photo slide framed the same way (Paul, 13.12.: all with bars or none)
+
+
 def slide(path, focus, kicker):
+    """Whole photo, never cropped, fitted into the same box on cream; kicker above, handle below."""
     im = load(path)
-    if im.height >= im.width:
-        return fill(im, focus)
+    sc = min(BOX_W / im.width, BOX_H / im.height)
+    pw, ph = round(im.width * sc), round(im.height * sc)
     page = Image.new("RGB", (W, H), CREAM)
-    ph = round(W * im.height / im.width)
-    y = (H - ph) // 2
-    page.paste(im.resize((W, ph), Image.LANCZOS), (0, y))
+    page.paste(im.resize((pw, ph), Image.LANCZOS), ((W - pw) // 2, TOP + (BOX_H - ph) // 2))
     d = ImageDraw.Draw(page)
-    spaced(d, W / 2, y - 92, kicker, ImageFont.truetype(CAPS, 34), INK)
-    spaced(d, W / 2, y + ph + 58, "@phds_of_muenster", ImageFont.truetype(CAPS, 30), INK)
+    spaced(d, W / 2, TOP - 92, kicker, ImageFont.truetype(CAPS, 34), INK)
+    spaced(d, W / 2, TOP + BOX_H + 58, "@phds_of_muenster", ImageFont.truetype(CAPS, 30), INK)
     return page
 
 
@@ -79,7 +81,7 @@ def cover(spec, out):
         b.close()
     im = Image.open(png).convert("RGB"); png.unlink()
     im.save(out / "slide_01.jpg", quality=93)
-    make_story(im, c["color"]).save(out / "story.jpg", quality=93)
+    make_story(im, plain=True).save(out / "story.jpg", quality=93)
     return bad
 
 

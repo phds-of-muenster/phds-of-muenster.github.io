@@ -41,14 +41,15 @@ def spaced(draw, xy, text, font, fill, spacing=6, anchor_center=True):
         draw.text((x, y), ch, font=font, fill=fill); x += w + spacing
 
 
-def make_story(post, colour=None):
+def make_story(post, colour=None, plain=False):
     post = post.convert("RGB")
     acc = hex2rgb(colour) if colour else accent_of(post)
     page = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(page)
     # arch in the post colour behind the lower part of the card, running off the bottom edge
     aw, ax, ay = 940, (W - 940) // 2, 760
-    d.rounded_rectangle([ax, ay, ax + aw, H + aw], radius=aw // 2, fill=acc)
+    if not plain:  # plain = one colour only (cream), no arch
+        d.rounded_rectangle([ax, ay, ax + aw, H + aw], radius=aw // 2, fill=acc)
     # card with shadow and rounded corners
     ch = round(CARD_W * post.height / post.width)
     card = post.resize((CARD_W, ch), Image.LANCZOS)
@@ -64,7 +65,7 @@ def make_story(post, colour=None):
     f = ImageFont.truetype(str(FONT), 40)
     spaced(d, (W / 2, TOP - 78), "Neuer Post / New post", f, INK)
     # handle below the card, on the arch
-    on_dark = sum(acc) / 3 < 110
+    on_dark = (not plain) and sum(acc) / 3 < 110
     spaced(d, (W / 2, TOP + ch + 52), "@phds_of_muenster", ImageFont.truetype(str(FONT), 38), CREAM if on_dark else INK)
     return page
 

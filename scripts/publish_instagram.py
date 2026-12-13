@@ -4,6 +4,7 @@ Each queue item is a folder queue/<YYYY-MM-DD>_<ID>/ with:
   post.json   {"id", "publish_at" (ISO 8601 with offset), "caption", "alt_text", "story": true|false,
                optional "type": "reel", "trial": "MANUAL"|"SS_PERFORMANCE" (reels only)}
   post.jpg    1080x1350 JPEG            (image posts)
+  slide_01.jpg ... slide_10.jpg          (photo carousel, "type": "carousel"; slide_01 is the cover)
   story.jpg   1080x1920 JPEG (optional)  (image posts)
   post.mp4    1080x1920 H.264 + AAC     (reels; the same video also goes to the story)
   cover.jpg   1080x1920 JPEG (optional)  (reel cover)
@@ -97,11 +98,22 @@ def publish(user, folder, meta):
     rel = folder.relative_to(ROOT).as_posix()
     if meta.get("type") == "reel":
         return publish_reel(user, folder, meta, rel)
-    params = {"image_url": f"{RAW}/{rel}/post.jpg", "caption": meta["caption"]}
-    if meta.get("alt_text"): params["alt_text"] = meta["alt_text"]
-    if DRY:
-        print("DRY", params["image_url"]); return {"dry_run": True}
-    c = call("POST", f"{user}/media", **params)["id"]; wait_ready(c)
+    slides = sorted(folder.glob("slide_*.jpg"))
+    if meta.get("type") == "carousel" or slides:  # photo carousel (Paul, 13.12.): slide_01.jpg is the cover
+        if DRY:
+            print("DRY carousel", [f"{RAW}/{rel}/{f.name}" for f in slides]); return {"dry_run": True}
+        kids = []
+        for f in slides[:10]:
+            k = call("POST", f"{user}/media", image_url=f"{RAW}/{rel}/{f.name}", is_carousel_item="true")["id"]
+            wait_ready(k); kids.append(k)
+        c = call("POST", f"{user}/media", media_type="CAROUSEL", children=",".join(kids), caption=meta["caption"])["id"]
+        wait_ready(c)
+    else:
+        params = {"image_url": f"{RAW}/{rel}/post.jpg", "caption": meta["caption"]}
+        if meta.get("alt_text"): params["alt_text"] = meta["alt_text"]
+        if DRY:
+            print("DRY", params["image_url"]); return {"dry_run": True}
+        c = call("POST", f"{user}/media", **params)["id"]; wait_ready(c)
     media = call("POST", f"{user}/media_publish", creation_id=c)["id"]
     res = {"media_id": media, "permalink": call("GET", media, fields="permalink").get("permalink")}
     if meta.get("story") and (folder / "story.jpg").exists():

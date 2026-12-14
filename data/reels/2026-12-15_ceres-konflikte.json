@@ -5,7 +5,7 @@
  "picto": [
   "speech"
  ],
- "note": "Neu 14.12. nach Pauls Kommentar: Szenen 4 und 5 ohne inhaltsleere Schlagzeilen. Vorbild ist das ZSB-Reel, dessen Schluss konkret war (Termin, Ort, Angebote als Liste). Szene 4: wie man einen Termin bekommt und wo das CERes ist; Szene 5: weitere Anlaufstellen, die die CERes-Seite nennt, mit Wegweiser. Szenen 1 bis 3 unverändert.",
+ "note": "Umgesetzt 14.12. (2. Kommentar Paul): Szene 4 schlicht (Termin, per Mail oder Anruf beim CERes melden, Kontaktdaten in der Beschreibung), Szene 5 mit Anlaufstellen bei Problemen mit der Betreuung laut CERes-Wegweiser für Promovierende (Personalrat, Vertrauensperson GWP, Büro für Gleichstellung, Promovierendenvertretung). Szenen 1 bis 3 unverändert.",
  "scenes": [
   {
    "dur": 3.2,
@@ -259,102 +259,102 @@
    ]
   },
   {
-   "dur": 3.4,
+   "dur": 3.0,
    "bg": "accent",
    "blocks": [
     {
-     "b": "text",
-     "x": 80,
-     "y": 400,
-     "w": 860,
-     "role": "kicker",
-     "text": "Termin / Appointment",
-     "at": 0.05,
-     "anim": "fade"
-    },
-    {
      "b": "stack",
      "x": 80,
-     "y": 500,
+     "y": 430,
      "w": 880,
-     "gap": 22,
-     "at": 0.2,
-     "anim": "left",
+     "gap": 10,
+     "at": 0.05,
+     "anim": "rise",
      "items": [
       {
        "role": "head",
-       "text": "Mail oder Anruf ans CERes",
-       "size": 92
-      },
-      {
-       "role": "meta",
-       "text": "und einen Gesprächstermin ausmachen",
-       "size": 56
+       "text": "Termin",
+       "size": 150
       },
       {
        "role": "sub",
-       "text": "Email or call CERes to arrange a time",
-       "size": 42
+       "text": "Appointment",
+       "size": 54
       }
      ]
     },
     {
-     "b": "field",
+     "b": "rule",
      "x": 80,
-     "y": 1100,
-     "w": 860,
-     "h": 340,
-     "r": 40,
+     "y": 720,
+     "w": 220,
+     "t": 6,
      "color": "cream",
-     "at": 0.7,
-     "anim": "rise"
+     "at": 0.35,
+     "anim": "wipe"
     },
     {
      "b": "stack",
-     "x": 130,
-     "y": 1145,
-     "w": 760,
-     "gap": 14,
-     "at": 0.95,
+     "x": 80,
+     "y": 790,
+     "w": 880,
+     "gap": 20,
+     "at": 0.55,
+     "anim": "left",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Melde dich per Mail oder Anruf beim CERes.",
+       "size": 64
+      },
+      {
+       "role": "sub",
+       "text": "Get in touch with CERes by email or phone.",
+       "size": 44
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 1160,
+     "w": 840,
+     "gap": 8,
+     "at": 1.0,
      "anim": "fade",
      "items": [
       {
-       "role": "kicker",
-       "text": "Wo / Where",
-       "color": "ink"
-      },
-      {
        "role": "meta",
-       "text": "CERes, Schlossplatz 6",
-       "size": 60,
-       "color": "ink"
+       "text": "Kontaktdaten in der Beschreibung",
+       "size": 44
       },
       {
        "role": "sub",
-       "text": "Kontakt über die CERes-Website",
-       "size": 38,
-       "color": "soft"
-      },
-      {
-       "role": "sub",
-       "text": "Contact via the CERes website",
-       "size": 36,
-       "color": "soft"
+       "text": "Contact details in the caption",
+       "size": 38
       }
      ]
+    },
+    {
+     "b": "arcade",
+     "y": 1420,
+     "n": 9,
+     "color": "cream",
+     "at": 0.8,
+     "anim": "wipe-up"
     }
    ]
   },
   {
-   "dur": 3.8,
+   "dur": 4.0,
    "bg": "cream",
    "blocks": [
     {
      "b": "picto",
-     "x": 700,
-     "y": 250,
-     "w": 300,
-     "h": 300,
+     "x": 740,
+     "y": 210,
+     "w": 240,
+     "h": 220,
      "picto": [
       "signpost"
      ],
@@ -362,22 +362,33 @@
      "anim": "fade"
     },
     {
+     "b": "text",
+     "x": 80,
+     "y": 390,
+     "w": 600,
+     "role": "kicker",
+     "text": "Weitere Anlaufstellen",
+     "at": 0.05,
+     "anim": "fade"
+    },
+    {
      "b": "stack",
      "x": 80,
-     "y": 400,
-     "w": 600,
-     "gap": 12,
-     "at": 0.05,
-     "anim": "fade",
+     "y": 470,
+     "w": 880,
+     "gap": 8,
+     "at": 0.15,
+     "anim": "rise",
      "items": [
       {
-       "role": "kicker",
-       "text": "Weitere Anlaufstellen"
+       "role": "meta",
+       "text": "bei Problemen mit der Betreuung",
+       "size": 56
       },
       {
        "role": "sub",
-       "text": "Other places to turn to",
-       "size": 40,
+       "text": "More places to turn to with supervision problems",
+       "size": 38,
        "color": "soft"
       }
      ]
@@ -385,31 +396,31 @@
     {
      "b": "rule",
      "x": 80,
-     "y": 580,
+     "y": 650,
      "w": 200,
      "t": 5,
      "color": "accent",
-     "at": 0.2,
+     "at": 0.3,
      "anim": "wipe"
     },
     {
      "b": "stack",
      "x": 80,
-     "y": 630,
+     "y": 700,
      "w": 850,
-     "gap": 6,
-     "at": 0.35,
+     "gap": 4,
+     "at": 0.45,
      "anim": "left",
      "items": [
       {
        "role": "meta",
-       "text": "Psychologische Beratung der ZSB",
-       "size": 52
+       "text": "Personalrat, wenn du angestellt bist",
+       "size": 46
       },
       {
        "role": "sub",
-       "text": "ZSB psychological counselling",
-       "size": 38,
+       "text": "Staff council, if you are employed",
+       "size": 36,
        "color": "soft"
       }
      ]
@@ -417,21 +428,21 @@
     {
      "b": "stack",
      "x": 80,
-     "y": 780,
+     "y": 840,
      "w": 850,
-     "gap": 6,
-     "at": 0.6499999999999999,
+     "gap": 4,
+     "at": 0.75,
      "anim": "left",
      "items": [
       {
        "role": "meta",
-       "text": "Prokrastinationsambulanz",
-       "size": 52
+       "text": "Vertrauensperson für gute wiss. Praxis",
+       "size": 46
       },
       {
        "role": "sub",
-       "text": "Procrastination clinic",
-       "size": 38,
+       "text": "Adviser on good research practice",
+       "size": 36,
        "color": "soft"
       }
      ]
@@ -439,21 +450,21 @@
     {
      "b": "stack",
      "x": 80,
-     "y": 930,
+     "y": 980,
      "w": 850,
-     "gap": 6,
-     "at": 0.95,
+     "gap": 4,
+     "at": 1.05,
      "anim": "left",
      "items": [
       {
        "role": "meta",
-       "text": "Psychotherapie-Ambulanz der Uni",
-       "size": 52
+       "text": "Büro für Gleichstellung",
+       "size": 46
       },
       {
        "role": "sub",
-       "text": "University psychotherapy clinic",
-       "size": 38,
+       "text": "Equal Opportunities Office",
+       "size": 36,
        "color": "soft"
       }
      ]
@@ -461,21 +472,21 @@
     {
      "b": "stack",
      "x": 80,
-     "y": 1080,
+     "y": 1120,
      "w": 850,
-     "gap": 6,
-     "at": 1.25,
+     "gap": 4,
+     "at": 1.35,
      "anim": "left",
      "items": [
       {
        "role": "meta",
        "text": "Promovierendenvertretung, also wir",
-       "size": 52
+       "size": 46
       },
       {
        "role": "sub",
        "text": "Your PhD reps, that's us",
-       "size": 38,
+       "size": 36,
        "color": "soft"
       }
      ]
@@ -483,9 +494,9 @@
     {
      "b": "logo",
      "x": 460,
-     "y": 1290,
+     "y": 1310,
      "size": 160,
-     "at": 1.7,
+     "at": 1.8,
      "anim": "grow"
     }
    ]

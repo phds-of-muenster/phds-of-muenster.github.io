@@ -5,7 +5,7 @@
  "picto": [
   "speech"
  ],
- "note": "Neu komponiert 12.12. nach Pauls Kommentar: keine persönlichen Kontaktdaten, Verweis auf die CERes-Seite; andere Formulierungen als das ZSB-Reel (kein 'vertraulich und kostenlos'), dafür die Krisenphasen von der CERes-Seite. Ton (clay). Cover: Torbogen unten mit Sprechblasen, Hook darüber; Kreis unten rechts; drei Pillen für die Krisenphasen; Giebel; Farbband oben zum Schluss.",
+ "note": "Neu 14.12. nach Pauls Kommentar: Szenen 4 und 5 ohne inhaltsleere Schlagzeilen. Vorbild ist das ZSB-Reel, dessen Schluss konkret war (Termin, Ort, Angebote als Liste). Szene 4: wie man einen Termin bekommt und wo das CERes ist; Szene 5: weitere Anlaufstellen, die die CERes-Seite nennt, mit Wegweiser. Szenen 1 bis 3 unverändert.",
  "scenes": [
   {
    "dur": 3.2,
@@ -259,146 +259,233 @@
    ]
   },
   {
-   "dur": 3.0,
+   "dur": 3.4,
    "bg": "accent",
    "blocks": [
     {
-     "b": "gables",
-     "base": 1920,
-     "houses": [
-      [
-       60,
-       220,
-       300
-      ],
-      [
-       300,
-       200,
-       380
-      ],
-      [
-       520,
-       240,
-       320
-      ],
-      [
-       780,
-       230,
-       400
-      ]
-     ],
-     "color": "cream",
-     "at": 0.1,
-     "anim": "wipe-up"
-    },
-    {
      "b": "text",
      "x": 80,
-     "y": 420,
+     "y": 400,
      "w": 860,
      "role": "kicker",
-     "text": "Für Promovierende und Postdocs",
+     "text": "Termin / Appointment",
      "at": 0.05,
      "anim": "fade"
     },
     {
      "b": "stack",
      "x": 80,
-     "y": 530,
+     "y": 500,
      "w": 880,
-     "gap": 24,
-     "at": 0.25,
-     "anim": "right",
+     "gap": 22,
+     "at": 0.2,
+     "anim": "left",
      "items": [
       {
        "role": "head",
-       "text": "Ein Gespräch, etwa eine Stunde",
-       "size": 96
+       "text": "Mail oder Anruf ans CERes",
+       "size": 92
       },
       {
        "role": "meta",
-       "text": "Was du erzählst, bleibt unter euch.",
-       "size": 58
+       "text": "und einen Gesprächstermin ausmachen",
+       "size": 56
       },
       {
        "role": "sub",
-       "text": "For PhDs and postdocs: one talk, about an hour, and it stays between you.",
+       "text": "Email or call CERes to arrange a time",
        "size": 42
+      }
+     ]
+    },
+    {
+     "b": "field",
+     "x": 80,
+     "y": 1100,
+     "w": 860,
+     "h": 340,
+     "r": 40,
+     "color": "cream",
+     "at": 0.7,
+     "anim": "rise"
+    },
+    {
+     "b": "stack",
+     "x": 130,
+     "y": 1145,
+     "w": 760,
+     "gap": 14,
+     "at": 0.95,
+     "anim": "fade",
+     "items": [
+      {
+       "role": "kicker",
+       "text": "Wo / Where",
+       "color": "ink"
+      },
+      {
+       "role": "meta",
+       "text": "CERes, Schlossplatz 6",
+       "size": 60,
+       "color": "ink"
+      },
+      {
+       "role": "sub",
+       "text": "Kontakt über die CERes-Website",
+       "size": 38,
+       "color": "soft"
+      },
+      {
+       "role": "sub",
+       "text": "Contact via the CERes website",
+       "size": 36,
+       "color": "soft"
       }
      ]
     }
    ]
   },
   {
-   "dur": 3.4,
+   "dur": 3.8,
    "bg": "cream",
    "blocks": [
     {
-     "b": "field",
-     "x": 0,
-     "y": 0,
-     "w": 1080,
-     "h": 860,
-     "color": "accent",
-     "at": 0,
-     "anim": "wipe-down"
+     "b": "picto",
+     "x": 700,
+     "y": 250,
+     "w": 300,
+     "h": 300,
+     "picto": [
+      "signpost"
+     ],
+     "at": 0.05,
+     "anim": "fade"
     },
     {
      "b": "stack",
      "x": 80,
-     "y": 390,
-     "w": 880,
-     "gap": 20,
-     "at": 0.3,
-     "anim": "rise",
+     "y": 400,
+     "w": 600,
+     "gap": 12,
+     "at": 0.05,
+     "anim": "fade",
      "items": [
       {
        "role": "kicker",
-       "text": "Infos und Kontakt"
-      },
-      {
-       "role": "head",
-       "text": "Auf der Seite des CERes",
-       "size": 96
+       "text": "Weitere Anlaufstellen"
       },
       {
        "role": "sub",
-       "text": "Info and contact on the CERes website",
-       "size": 44
+       "text": "Other places to turn to",
+       "size": 40,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "rule",
+     "x": 80,
+     "y": 580,
+     "w": 200,
+     "t": 5,
+     "color": "accent",
+     "at": 0.2,
+     "anim": "wipe"
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 630,
+     "w": 850,
+     "gap": 6,
+     "at": 0.35,
+     "anim": "left",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Psychologische Beratung der ZSB",
+       "size": 52
+      },
+      {
+       "role": "sub",
+       "text": "ZSB psychological counselling",
+       "size": 38,
+       "color": "soft"
       }
      ]
     },
     {
      "b": "stack",
      "x": 80,
-     "y": 1000,
+     "y": 780,
      "w": 850,
-     "gap": 12,
-     "align": "center",
-     "at": 0.8,
-     "anim": "fade",
+     "gap": 6,
+     "at": 0.6499999999999999,
+     "anim": "left",
      "items": [
       {
        "role": "meta",
-       "text": "Kennst du jemanden, dem das hilft? Schick es weiter.",
-       "size": 52,
-       "align": "center"
+       "text": "Prokrastinationsambulanz",
+       "size": 52
       },
       {
        "role": "sub",
-       "text": "Know someone who could use this? Send it on.",
-       "size": 40,
-       "align": "center",
+       "text": "Procrastination clinic",
+       "size": 38,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 930,
+     "w": 850,
+     "gap": 6,
+     "at": 0.95,
+     "anim": "left",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Psychotherapie-Ambulanz der Uni",
+       "size": 52
+      },
+      {
+       "role": "sub",
+       "text": "University psychotherapy clinic",
+       "size": 38,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "b": "stack",
+     "x": 80,
+     "y": 1080,
+     "w": 850,
+     "gap": 6,
+     "at": 1.25,
+     "anim": "left",
+     "items": [
+      {
+       "role": "meta",
+       "text": "Promovierendenvertretung, also wir",
+       "size": 52
+      },
+      {
+       "role": "sub",
+       "text": "Your PhD reps, that's us",
+       "size": 38,
        "color": "soft"
       }
      ]
     },
     {
      "b": "logo",
-     "x": 440,
-     "y": 1270,
-     "size": 200,
-     "at": 1.0,
+     "x": 460,
+     "y": 1290,
+     "size": 160,
+     "at": 1.7,
      "anim": "grow"
     }
    ]

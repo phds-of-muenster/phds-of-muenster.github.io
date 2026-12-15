@@ -132,7 +132,7 @@ html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{CREAM};color:{IN
 .logo{{display:flex;align-items:center;gap:26px}}
 .cmp .a{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}
 .cmp .p{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:hidden;background:none}}
-.fit{{overflow:hidden}}
+.fit{{overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}}
 .mark{{position:absolute}}
 .bars{{position:absolute;left:80px;right:80px;top:120px;display:flex;gap:10px}}
 .bars i{{flex:1;height:6px;border-radius:3px;background:{INK}22;overflow:hidden}}

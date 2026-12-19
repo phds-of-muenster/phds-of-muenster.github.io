@@ -1,0 +1,15 @@
+[{"id": "INFO-2026-12-21", "layout": "C", "color": "#C9BFAE", "picto": ["books"], "blocks": [
+ {"b": "stack", "x": 80, "y": 90, "w": 630, "gap": 24, "items": [{"role": "kicker", "text": "University of Münster"}, {"role": "head", "text": "Libraries\nover the\nholidays", "size": 108}, {"role": "sub", "text": "When you can still get in", "color": "soft"}]},
+ {"b": "picto", "x": 740, "y": 170, "w": 260, "h": 240},
+ {"b": "arch", "x": 80, "y": 560, "w": 440, "h": 600, "color": "accent"},
+ {"b": "arch", "x": 560, "y": 560, "w": 440, "h": 600, "color": "accent"},
+ {"b": "text", "x": 110, "y": 640, "w": 380, "role": "kicker", "text": "ULB Central\nLibrary", "align": "center"},
+ {"b": "stack", "x": 110, "y": 768, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "23 Dec", "align": "center", "size": 38}, {"role": "date", "text": "8–18 h", "align": "center", "size": 80}]},
+ {"b": "stack", "x": 110, "y": 952, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "2–3 Jan, no loans", "align": "center", "size": 38}, {"role": "date", "text": "10–20 h", "align": "center", "size": 80}]},
+ {"b": "text", "x": 590, "y": 640, "w": 380, "role": "kicker", "text": "Forum\nOeconomicum", "align": "center"},
+ {"b": "stack", "x": 590, "y": 768, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "23 Dec", "align": "center", "size": 38}, {"role": "date", "text": "8–18 h", "align": "center", "size": 80}]},
+ {"b": "stack", "x": 590, "y": 952, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "28–30 Dec", "align": "center", "size": 38}, {"role": "date", "text": "10–18 h", "align": "center", "size": 80}]},
+ {"b": "rule", "x": 80, "y": 1160, "w": 920, "t": 4, "color": "ink"},
+ {"b": "text", "x": 80, "y": 1204, "w": 760, "role": "sub", "text": "Both closed on all other days\nfrom 24 Dec to 3 Jan", "size": 36},
+ {"b": "logo", "x": 888, "y": 1196, "size": 110}
+]}]

@@ -1,15 +1,379 @@
-[{"id": "INFO-2026-12-21", "layout": "C", "color": "#C9BFAE", "picto": ["books"], "blocks": [
- {"b": "stack", "x": 80, "y": 90, "w": 630, "gap": 24, "items": [{"role": "kicker", "text": "University of Münster"}, {"role": "head", "text": "Libraries\nover the\nholidays", "size": 108}, {"role": "sub", "text": "When you can still get in", "color": "soft"}]},
- {"b": "picto", "x": 740, "y": 170, "w": 260, "h": 240},
- {"b": "arch", "x": 80, "y": 560, "w": 440, "h": 600, "color": "accent"},
- {"b": "arch", "x": 560, "y": 560, "w": 440, "h": 600, "color": "accent"},
- {"b": "text", "x": 110, "y": 640, "w": 380, "role": "kicker", "text": "ULB Central\nLibrary", "align": "center"},
- {"b": "stack", "x": 110, "y": 768, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "23 Dec", "align": "center", "size": 38}, {"role": "date", "text": "8–18 h", "align": "center", "size": 80}]},
- {"b": "stack", "x": 110, "y": 952, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "2–3 Jan, no loans", "align": "center", "size": 38}, {"role": "date", "text": "10–20 h", "align": "center", "size": 80}]},
- {"b": "text", "x": 590, "y": 640, "w": 380, "role": "kicker", "text": "Forum\nOeconomicum", "align": "center"},
- {"b": "stack", "x": 590, "y": 768, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "23 Dec", "align": "center", "size": 38}, {"role": "date", "text": "8–18 h", "align": "center", "size": 80}]},
- {"b": "stack", "x": 590, "y": 952, "w": 380, "gap": 2, "items": [{"role": "sub", "text": "28–30 Dec", "align": "center", "size": 38}, {"role": "date", "text": "10–18 h", "align": "center", "size": 80}]},
- {"b": "rule", "x": 80, "y": 1160, "w": 920, "t": 4, "color": "ink"},
- {"b": "text", "x": 80, "y": 1204, "w": 760, "role": "sub", "text": "Both closed on all other days\nfrom 24 Dec to 3 Jan", "size": 36},
- {"b": "logo", "x": 888, "y": 1196, "size": 110}
-]}]
+[
+ {
+  "id": "INFO-2026-12-21",
+  "layout": "C",
+  "color": "#E0B66A",
+  "slides": [
+   {
+    "bg": "ink",
+    "blocks": [
+     {
+      "b": "text",
+      "x": 80,
+      "y": 84,
+      "w": 700,
+      "role": "kicker",
+      "text": "23 December to 3 January",
+      "color": "accent",
+      "size": 34
+     },
+     {
+      "b": "text",
+      "x": 76,
+      "y": 152,
+      "w": 940,
+      "role": "display",
+      "text": "Is the library open?",
+      "size": 112,
+      "color": "cream"
+     },
+     {
+      "b": "arch",
+      "x": 80,
+      "y": 330,
+      "w": 200,
+      "h": 222,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 416,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "23",
+      "align": "center",
+      "color": "ink"
+     },
+     {
+      "b": "arch",
+      "x": 320,
+      "y": 330,
+      "w": 200,
+      "h": 222,
+      "color": "soft",
+      "stroke": 4
+     },
+     {
+      "b": "text",
+      "x": 320,
+      "y": 416,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "24",
+      "align": "center",
+      "color": "#857B6E"
+     },
+     {
+      "b": "arch",
+      "x": 560,
+      "y": 330,
+      "w": 200,
+      "h": 222,
+      "color": "soft",
+      "stroke": 4
+     },
+     {
+      "b": "text",
+      "x": 560,
+      "y": 416,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "25",
+      "align": "center",
+      "color": "#857B6E"
+     },
+     {
+      "b": "arch",
+      "x": 800,
+      "y": 330,
+      "w": 200,
+      "h": 222,
+      "color": "soft",
+      "stroke": 4
+     },
+     {
+      "b": "text",
+      "x": 800,
+      "y": 416,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "26",
+      "align": "center",
+      "color": "#857B6E"
+     },
+     {
+      "b": "arch",
+      "x": 80,
+      "y": 590,
+      "w": 200,
+      "h": 222,
+      "color": "soft",
+      "stroke": 4
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 676,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "27",
+      "align": "center",
+      "color": "#857B6E"
+     },
+     {
+      "b": "arch",
+      "x": 320,
+      "y": 590,
+      "w": 200,
+      "h": 222,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 320,
+      "y": 676,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "28",
+      "align": "center",
+      "color": "ink"
+     },
+     {
+      "b": "arch",
+      "x": 560,
+      "y": 590,
+      "w": 200,
+      "h": 222,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 560,
+      "y": 676,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "29",
+      "align": "center",
+      "color": "ink"
+     },
+     {
+      "b": "arch",
+      "x": 800,
+      "y": 590,
+      "w": 200,
+      "h": 222,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 800,
+      "y": 676,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "30",
+      "align": "center",
+      "color": "ink"
+     },
+     {
+      "b": "arch",
+      "x": 80,
+      "y": 850,
+      "w": 200,
+      "h": 222,
+      "color": "soft",
+      "stroke": 4
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 936,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "31",
+      "align": "center",
+      "color": "#857B6E"
+     },
+     {
+      "b": "arch",
+      "x": 320,
+      "y": 850,
+      "w": 200,
+      "h": 222,
+      "color": "soft",
+      "stroke": 4
+     },
+     {
+      "b": "text",
+      "x": 320,
+      "y": 936,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "1",
+      "align": "center",
+      "color": "#857B6E"
+     },
+     {
+      "b": "arch",
+      "x": 560,
+      "y": 850,
+      "w": 200,
+      "h": 222,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 560,
+      "y": 936,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "2",
+      "align": "center",
+      "color": "ink"
+     },
+     {
+      "b": "arch",
+      "x": 800,
+      "y": 850,
+      "w": 200,
+      "h": 222,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 800,
+      "y": 936,
+      "w": 200,
+      "role": "date",
+      "size": 84,
+      "text": "3",
+      "align": "center",
+      "color": "ink"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1148,
+      "w": 700,
+      "role": "sub",
+      "size": 38,
+      "text": "Lights on: at least one is open",
+      "color": "cream"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1222,
+      "w": 600,
+      "role": "kicker",
+      "size": 34,
+      "text": "Details  →",
+      "color": "accent"
+     },
+     {
+      "b": "logo",
+      "x": 888,
+      "y": 1168,
+      "size": 112,
+      "light": true
+     }
+    ]
+   },
+   {
+    "bg": "accent",
+    "blocks": [
+     {
+      "b": "arch",
+      "x": 840,
+      "y": 0,
+      "w": 160,
+      "h": 230,
+      "dir": "down",
+      "color": "ink"
+     },
+     {
+      "b": "stack",
+      "x": 80,
+      "y": 84,
+      "w": 720,
+      "gap": 22,
+      "items": [
+       {
+        "role": "kicker",
+        "text": "The details",
+        "size": 34
+       },
+       {
+        "role": "head",
+        "text": "Opening hours",
+        "size": 70
+       }
+      ]
+     },
+     {
+      "b": "facts",
+      "x": 80,
+      "y": 296,
+      "w": 920,
+      "gap": 32,
+      "size": 42,
+      "color": "ink",
+      "label_color": "ink",
+      "rows": [
+       [
+        "ULB Central Library",
+        "23 Dec, 8–18 h\n2 + 3 Jan, 10–20 h, no loans"
+       ],
+       [
+        "Forum Oeconomicum",
+        "23 Dec, 8–18 h\n28–30 Dec, 10–18 h"
+       ],
+       [
+        "Law, RWS I and II",
+        "22 + 23 Dec, 8–18 h"
+       ],
+       [
+        "Medicine",
+        "22 Dec, 8–16 h"
+       ],
+       [
+        "Most other libraries",
+        "Closed 23 Dec to 3 Jan"
+       ],
+       [
+        "By",
+        "University of Münster, not us"
+       ]
+      ]
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1234,
+      "w": 600,
+      "role": "kicker",
+      "size": 34,
+      "text": "Save for later"
+     },
+     {
+      "b": "logo",
+      "x": 888,
+      "y": 1168,
+      "size": 112
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -8,13 +8,13 @@ Paul approves every post. Changes to this guide only with Paul's approval.
 
 | | Value |
 |---|---|
-| Background | cream `#F3ECDD` |
+| Background | cream `#F3ECDD`; since 20.12. a page may also be ink or the post colour ("bg") |
 | Text | ink `#1E1B18`, secondary `#625B52` |
 | Category colours (ink text on all of them) | Wohlbefinden sage `#8CA392`, Workshop dusty blue `#93A3BA`, Networking sand `#E0B66A`, Karriere clay `#D08B71`, Schreiben mauve `#AE93A6`, Social rose `#DDA0A0`, Info stone `#C9BFAE` |
 | Type | LM Roman 10 (regular, bold, italic), LM Roman Caps 10 for kickers |
-| Sizes (1080 px wide) | headline bold caps 96–132; big date 116–150; meta 32–38 italic; kicker caps 28 |
+| Sizes (1080 px wide) | headline bold caps 96–132 (on a cover at least 60); big date 116–150; meta 32–38; kicker caps 34; nothing below 28 px (render.py flags it) |
 | Grid | outer margin 80 px, spacing in steps of 8 px |
-| Logo | the PhD representatives' round stamp, about 112 px, in a bottom corner; never altered |
+| Logo | the PhD representatives' round stamp, about 112 px, in a corner (usually bottom, top-left allowed); never altered; on ink pages its light version ("light": true) |
 
 One colour per post from the seven palette colours above. The category colour is only a suggestion; never the same colour as the post before. Set it as "color" in the post data. No gradients, shadows, photos of people, AI images, emoji, running heads or footer notes.
 
@@ -37,13 +37,51 @@ Examples: data/compose_examples.json and docs/Freie-Komposition_Beispiele.jpg. T
 (docs/Layout-Varianten.jpg) are only inspiration, never a template to copy.
 
 Rules for every composition
-- Brand: cream background, ink text, exactly one palette colour (the category colour is a suggestion; never the same colour as the post before), LM Roman, at least one arch or arcade or gable element, the round stamp exactly once.
+- Brand: cream background (or, sparingly, an ink or colour page, see below), ink text, exactly one palette colour (the category colour is a suggestion; never the same colour as the post before), LM Roman, at least one arch or arcade or gable element, the round stamp exactly once.
 - Hierarchy: the title is the most prominent text, then the date; kicker, times, place and registration smaller. Big numbers may bleed over the page edge ("bleed": true).
 - Space: text keeps at least 48 px from the page edge and at least 18 px from other text groups; inside a stack use gap 16–32. No text on text, no line, logo or pictogram touching text, no cramped corners, no tiny leftover gaps between shapes (either clearly apart, at least 40 px, or clearly touching).
 - Variety: before composing, look at the last 9 posts (drafts/*/render.json and the images). Do not reuse their main shape, its position or the colour of the post before. Two posts in a row must never look alike.
-- render.py must report "overflow: none" (it also checks edges, gaps, lines, logo and pictogram). Then look at the image yourself at phone size: calm, balanced, nothing squeezed. If in doubt, simplify.
+- render.py must report "overflow: none" (it also checks edges, gaps, lines, logo and pictogram). Then run scripts/similarity.py, then look at the image yourself at phone size: calm, balanced, nothing squeezed. If in doubt, simplify.
 - Store the composition in the post's render.json (it is the record of the design).
 Weekly overview: W1 Liste, W2 Wochenleiste (W3 kept, not used); they may also be composed freely with "C".
+
+## Event carousels and the extended kit (Paul, 20.12.)
+
+Why (research 20.12.): Instagram ranks sends and saves highest; carousels get about nine times more saves
+than single images and are shown again to people who scrolled past; "pictures of words" do badly in
+higher-education accounts; our own best posts so far were carousels with our own photos. So:
+
+- Every single event post is a carousel of two slides: slide 1 is the cover (a hook, not a poster: the
+  title of at most about 40 characters or a short hook, the date, "Details  →" as a quiet kicker, nothing
+  else), slide 2 is the details card. Put both in render.json as "slides": [{"bg": ..., "blocks": [...]},
+  {"bg": ..., "blocks": [...]}]; render.py writes <id>_slide1.jpg, <id>_slide2.jpg, <id>.jpg (= cover) and
+  the story from the cover. Save them as drafts/<folder>/slide_01.jpg, slide_02.jpg, post.jpg (copy of the
+  cover) and story.jpg; post.json gets "type": "carousel". Info posts may use more slides when the content
+  needs it; weekly overviews stay single images.
+- Details card: kicker "The details", the title, then a "facts" block with rows When / Where / Language
+  (only if not obvious) / Sign-up / By ("CERes, not us"; our own events: "Us, the PhD reps"), "Save the date"
+  as kicker and the stamp. The order of the rows is fixed so people find things at once; everything else varies
+  from post to post: page colour (cream, or the post colour), the shape (arch, circle, arcade row, gables),
+  its position, one or two columns ("columns": 2), the bar colour.
+- Covers are composed freely and must not look like any of the 9 neighbouring posts. New blocks in
+  scripts/compose.py: page colour "bg" ("ink" or "accent", at most every third post), role "display" (large
+  italic, mixed case), text "outline" (outlined letters) and "rotate" (e.g. -90 for a title along the edge),
+  arch "stroke" (outline arch), "badge" (round tilted sticker, e.g. "In German"), "pattern" (tiled small arches,
+  rings or dots), "ticket" (admission ticket with stub), "tape" (tilted band; "repeat": false for one centred
+  text), "timeline" (sessions of a series), "frame" (frame round the page), "ringtext" (title running round a
+  circle), "facts" (details card), "month" (only if its digits stay at least 28 px, i.e. at least 600 px wide).
+  Logo "light": true on ink pages. See data/compose_examples.json (x_carousel_*, x_cover_*) and
+  docs/Baukasten_v4.jpg.
+- Readability: nothing under 28 px; cover headline at least 60 px; one strong eye-catcher per cover.
+  The profile grid crops every post to 3:4 (about 34 px off each side), so keep text at least 48 px from
+  the edges (as before).
+- Hooks may be a short question or a wink that comes from the event itself ("How are you, really?" for a
+  mental health workshop). Nothing the event does not deliver, no clickbait, no AI phrases.
+- Similarity check (required): after rendering, run python3 scripts/similarity.py drafts/<folder>. It compares
+  the cover and the details card, colour blind, with the 9 drafts nearest in date and flags the same colour as
+  the post before. Only "similar: none" may go to Paul; otherwise compose again.
+- Photos: if Paul supplies photos of venues or of our own events (people only with consent), a photo may
+  be the cover with a brand element over it (see scripts/carousel.py). No stock or AI images.
 
 ## Stories (Paul, 5.12.)
 The story of a feed post is not the post pasted on cream: scripts/story.py frames it as a card (880 px wide,
@@ -91,5 +129,6 @@ Examples: Advanced academic writing = book with pen. Mental health = leaf. Walk 
 ## Quality check before "Zur Freigabe"
 
 1. `render.py` reports `overflow: none` (no text outside the page, no text on text, no scene on text).
-2. Look at the rendered JPG yourself: hierarchy clear, nothing cramped, scene readable at phone size.
-3. All facts match the event page.
+2. `scripts/similarity.py drafts/<folder>` reports `similar: none`.
+3. Look at the rendered JPGs yourself (cover and details card): hierarchy clear, nothing cramped, readable at phone size.
+4. All facts match the event page.

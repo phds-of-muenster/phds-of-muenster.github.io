@@ -388,22 +388,30 @@ FIT_JS = """() => {
 }"""
 
 def render(posts, out):
+    """Render posts. A post with "slides" (list of {"blocks": [...], optional "bg", "picto"}) becomes a carousel:
+    <id>_slide1.jpg, <id>_slide2.jpg, ... ; <id>.jpg is a copy of slide 1 (the cover) and the story is made from it."""
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     problems = {}
     with sync_playwright() as pw:
         exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
         b = pw.chromium.launch(executable_path=exe, args=["--no-sandbox"])
         for p in posts:
-            pg = b.new_page(viewport={"width": 1080, "height": 1350})
-            pg.set_content(f"<html lang='en'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{LAYOUTS[p['layout']](p)}</body></html>")
-            pg.wait_for_timeout(150)
-            bad = pg.evaluate(FIT_JS) + (pg.evaluate(GAP_JS) if p['layout'] == 'C' else [])
-            if bad: problems[p["id"]] = bad
-            png = out / f"{p['id']}.png"
-            pg.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
-            post = Image.open(png).convert("RGB"); post.save(out / f"{p['id']}.jpg", quality=93); png.unlink(); pg.close()
-            # story version (Paul, 5.12.): the post as a framed card on cream with an arch in the post colour
-            make_story(post, col(p)).save(out / f"{p['id']}_story.jpg", quality=93)
+            pages = ([dict(p, blocks=s["blocks"], bg=s.get("bg", p.get("bg")), picto=s.get("picto", p.get("picto"))) for s in p["slides"]]
+                     if p.get("slides") else [p])
+            imgs = []
+            for i, q in enumerate(pages, 1):
+                pg = b.new_page(viewport={"width": 1080, "height": 1350})
+                pg.set_content(f"<html lang='en'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{LAYOUTS[q['layout']](q)}</body></html>")
+                pg.wait_for_timeout(150)
+                bad = pg.evaluate(FIT_JS) + (pg.evaluate(GAP_JS) if q['layout'] == 'C' else [])
+                if bad: problems[p["id"] + (f" slide {i}" if len(pages) > 1 else "")] = bad
+                png = out / f"{p['id']}_{i}.png"
+                pg.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 1080, "height": 1350})
+                im = Image.open(png).convert("RGB"); png.unlink(); pg.close(); imgs.append(im)
+                if len(pages) > 1: im.save(out / f"{p['id']}_slide{i}.jpg", quality=93)
+            imgs[0].save(out / f"{p['id']}.jpg", quality=93)
+            # story version (Paul, 5.12.): the post (the cover, for carousels) as a framed card on cream with an arch in the post colour
+            make_story(imgs[0], col(p)).save(out / f"{p['id']}_story.jpg", quality=93)
         b.close()
     return problems
 

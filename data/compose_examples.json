@@ -1,1 +1,1420 @@
-[{"id": "c1", "layout": "C", "color": "#AE93A6", "picto": ["book_pen"], "blocks": [{"b": "arch", "x": 600, "y": 0, "w": 400, "h": 760, "dir": "down", "color": "accent"}, {"b": "stack", "x": 630, "y": 330, "w": 340, "gap": 20, "items": [{"role": "kicker", "text": "CERes Workshop", "align": "center"}, {"role": "date", "text": "18 Jan", "size": 112, "align": "center"}, {"role": "meta", "text": "Mon 10–16 h\nZoom, in English", "align": "center"}]}, {"b": "picto", "x": 110, "y": 120, "w": 380, "h": 300}, {"b": "stack", "x": 80, "y": 760, "w": 920, "gap": 26, "items": [{"role": "head", "text": "Advanced academic writing", "size": 110}, {"role": "sub", "text": "Polish a chapter, a paper or a talk in English", "color": "soft"}]}, {"b": "rule", "x": 80, "y": 1210, "w": 700, "t": 4, "color": "accent"}, {"b": "text", "x": 80, "y": 1248, "w": 700, "role": "sub", "text": "Register by 11 Jan", "size": 36}, {"b": "logo", "x": 890, "y": 1214, "size": 100}]}, {"id": "c2", "layout": "C", "color": "#8CA392", "picto": [{"name": "figure", "pose": "walk", "hold": "suitcase"}, {"name": "figure", "pose": "talk", "bubble": true, "scale": 0.95}, "tree_winter"], "blocks": [{"b": "circle", "cx": 880, "cy": 250, "r": 190, "color": "accent"}, {"b": "stack", "x": 770, "y": 160, "w": 220, "gap": 6, "items": [{"role": "date", "text": "8", "size": 150, "align": "center", "color": "on"}, {"role": "kicker", "text": "Dec", "size": 40, "align": "center", "color": "on"}]}, {"b": "stack", "x": 80, "y": 110, "w": 620, "gap": 24, "items": [{"role": "kicker", "text": "CERes Walk & Talk"}, {"role": "head", "text": "Während der Promotion ins Ausland?", "size": 92}, {"role": "sub", "text": "An hour on foot through the Botanical Garden", "color": "soft"}]}, {"b": "picto", "x": 80, "y": 640, "w": 520, "h": 300}, {"b": "gables", "base": 1350, "houses": [[0, 180, 250], [190, 150, 210], [660, 180, 300], [850, 230, 380]], "color": "accent"}, {"b": "stack", "x": 360, "y": 1040, "w": 290, "gap": 12, "items": [{"role": "meta", "text": "Tue 11–12 h\nin German", "align": "center"}, {"role": "sub", "text": "Meet at CERes,\nSchlossplatz 6", "size": 32, "align": "center"}]}, {"b": "logo", "x": 900, "y": 830, "size": 100}]}, {"id": "c3", "layout": "C", "color": "#93A3BA", "picto": ["laptop_spark"], "blocks": [{"b": "field", "x": 0, "y": 0, "w": 1080, "h": 520, "color": "accent"}, {"b": "text", "x": -20, "y": 10, "w": 700, "role": "big", "text": "21", "size": 400, "color": "cream", "bleed": true}, {"b": "stack", "x": 640, "y": 110, "w": 360, "gap": 16, "items": [{"role": "kicker", "text": "CERes Workshop", "color": "on"}, {"role": "date", "text": "January", "size": 64, "color": "on"}, {"role": "meta", "text": "Thu 14–17 h\n+ 3 sessions\nZoom and CERes", "color": "on"}]}, {"b": "arcade", "y": 402, "n": 6, "color": "cream"}, {"b": "stack", "x": 80, "y": 620, "w": 600, "gap": 26, "items": [{"role": "head", "text": "GenAI Lab", "size": 130}, {"role": "sub", "text": "Hands-on AI training, from the basics to literature reviews", "color": "soft"}]}, {"b": "picto", "x": 700, "y": 620, "w": 300, "h": 260}, {"b": "rule", "x": 80, "y": 1120, "w": 920, "t": 3, "color": "ink"}, {"b": "text", "x": 80, "y": 1160, "w": 700, "role": "sub", "text": "Register by 14 Jan", "size": 38}, {"b": "logo", "x": 890, "y": 1150, "size": 110}]}]
+[
+ {
+  "id": "c1",
+  "layout": "C",
+  "color": "#AE93A6",
+  "picto": [
+   "book_pen"
+  ],
+  "blocks": [
+   {
+    "b": "arch",
+    "x": 600,
+    "y": 0,
+    "w": 400,
+    "h": 760,
+    "dir": "down",
+    "color": "accent"
+   },
+   {
+    "b": "stack",
+    "x": 630,
+    "y": 330,
+    "w": 340,
+    "gap": 20,
+    "items": [
+     {
+      "role": "kicker",
+      "text": "CERes Workshop",
+      "align": "center"
+     },
+     {
+      "role": "date",
+      "text": "18 Jan",
+      "size": 112,
+      "align": "center"
+     },
+     {
+      "role": "meta",
+      "text": "Mon 10–16 h\nZoom, in English",
+      "align": "center"
+     }
+    ]
+   },
+   {
+    "b": "picto",
+    "x": 110,
+    "y": 120,
+    "w": 380,
+    "h": 300
+   },
+   {
+    "b": "stack",
+    "x": 80,
+    "y": 760,
+    "w": 920,
+    "gap": 26,
+    "items": [
+     {
+      "role": "head",
+      "text": "Advanced academic writing",
+      "size": 110
+     },
+     {
+      "role": "sub",
+      "text": "Polish a chapter, a paper or a talk in English",
+      "color": "soft"
+     }
+    ]
+   },
+   {
+    "b": "rule",
+    "x": 80,
+    "y": 1210,
+    "w": 700,
+    "t": 4,
+    "color": "accent"
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 1248,
+    "w": 700,
+    "role": "sub",
+    "text": "Register by 11 Jan",
+    "size": 36
+   },
+   {
+    "b": "logo",
+    "x": 890,
+    "y": 1214,
+    "size": 100
+   }
+  ]
+ },
+ {
+  "id": "c2",
+  "layout": "C",
+  "color": "#8CA392",
+  "picto": [
+   {
+    "name": "figure",
+    "pose": "walk",
+    "hold": "suitcase"
+   },
+   {
+    "name": "figure",
+    "pose": "talk",
+    "bubble": true,
+    "scale": 0.95
+   },
+   "tree_winter"
+  ],
+  "blocks": [
+   {
+    "b": "circle",
+    "cx": 880,
+    "cy": 250,
+    "r": 190,
+    "color": "accent"
+   },
+   {
+    "b": "stack",
+    "x": 770,
+    "y": 160,
+    "w": 220,
+    "gap": 6,
+    "items": [
+     {
+      "role": "date",
+      "text": "8",
+      "size": 150,
+      "align": "center",
+      "color": "on"
+     },
+     {
+      "role": "kicker",
+      "text": "Dec",
+      "size": 40,
+      "align": "center",
+      "color": "on"
+     }
+    ]
+   },
+   {
+    "b": "stack",
+    "x": 80,
+    "y": 110,
+    "w": 620,
+    "gap": 24,
+    "items": [
+     {
+      "role": "kicker",
+      "text": "CERes Walk & Talk"
+     },
+     {
+      "role": "head",
+      "text": "Während der Promotion ins Ausland?",
+      "size": 92
+     },
+     {
+      "role": "sub",
+      "text": "An hour on foot through the Botanical Garden",
+      "color": "soft"
+     }
+    ]
+   },
+   {
+    "b": "picto",
+    "x": 80,
+    "y": 640,
+    "w": 520,
+    "h": 300
+   },
+   {
+    "b": "gables",
+    "base": 1350,
+    "houses": [
+     [
+      0,
+      180,
+      250
+     ],
+     [
+      190,
+      150,
+      210
+     ],
+     [
+      660,
+      180,
+      300
+     ],
+     [
+      850,
+      230,
+      380
+     ]
+    ],
+    "color": "accent"
+   },
+   {
+    "b": "stack",
+    "x": 360,
+    "y": 1040,
+    "w": 290,
+    "gap": 12,
+    "items": [
+     {
+      "role": "meta",
+      "text": "Tue 11–12 h\nin German",
+      "align": "center"
+     },
+     {
+      "role": "sub",
+      "text": "Meet at CERes,\nSchlossplatz 6",
+      "size": 32,
+      "align": "center"
+     }
+    ]
+   },
+   {
+    "b": "logo",
+    "x": 900,
+    "y": 830,
+    "size": 100
+   }
+  ]
+ },
+ {
+  "id": "c3",
+  "layout": "C",
+  "color": "#93A3BA",
+  "picto": [
+   "laptop_spark"
+  ],
+  "blocks": [
+   {
+    "b": "field",
+    "x": 0,
+    "y": 0,
+    "w": 1080,
+    "h": 520,
+    "color": "accent"
+   },
+   {
+    "b": "text",
+    "x": -20,
+    "y": 10,
+    "w": 700,
+    "role": "big",
+    "text": "21",
+    "size": 400,
+    "color": "cream",
+    "bleed": true
+   },
+   {
+    "b": "stack",
+    "x": 640,
+    "y": 110,
+    "w": 360,
+    "gap": 16,
+    "items": [
+     {
+      "role": "kicker",
+      "text": "CERes Workshop",
+      "color": "on"
+     },
+     {
+      "role": "date",
+      "text": "January",
+      "size": 64,
+      "color": "on"
+     },
+     {
+      "role": "meta",
+      "text": "Thu 14–17 h\n+ 3 sessions\nZoom and CERes",
+      "color": "on"
+     }
+    ]
+   },
+   {
+    "b": "arcade",
+    "y": 402,
+    "n": 6,
+    "color": "cream"
+   },
+   {
+    "b": "stack",
+    "x": 80,
+    "y": 620,
+    "w": 600,
+    "gap": 26,
+    "items": [
+     {
+      "role": "head",
+      "text": "GenAI Lab",
+      "size": 130
+     },
+     {
+      "role": "sub",
+      "text": "Hands-on AI training, from the basics to literature reviews",
+      "color": "soft"
+     }
+    ]
+   },
+   {
+    "b": "picto",
+    "x": 700,
+    "y": 620,
+    "w": 300,
+    "h": 260
+   },
+   {
+    "b": "rule",
+    "x": 80,
+    "y": 1120,
+    "w": 920,
+    "t": 3,
+    "color": "ink"
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 1160,
+    "w": 700,
+    "role": "sub",
+    "text": "Register by 14 Jan",
+    "size": 38
+   },
+   {
+    "b": "logo",
+    "x": 890,
+    "y": 1150,
+    "size": 110
+   }
+  ]
+ },
+ {
+  "id": "x_carousel_ki",
+  "layout": "C",
+  "color": "#AE93A6",
+  "picto": [
+   "pen_spark"
+  ],
+  "note": "event carousel: slide 1 cover (hook), slide 2 details",
+  "slides": [
+   {
+    "bg": "ink",
+    "blocks": [
+     {
+      "b": "text",
+      "x": 76,
+      "y": 70,
+      "w": 640,
+      "role": "big",
+      "text": "KI",
+      "size": 420,
+      "outline": 6,
+      "color": "accent"
+     },
+     {
+      "b": "arch",
+      "x": 700,
+      "y": 110,
+      "w": 300,
+      "h": 440,
+      "color": "accent"
+     },
+     {
+      "b": "picto",
+      "x": 750,
+      "y": 260,
+      "w": 200,
+      "h": 200,
+      "on_color": true
+     },
+     {
+      "b": "stack",
+      "x": 80,
+      "y": 660,
+      "w": 920,
+      "gap": 22,
+      "items": [
+       {
+        "role": "kicker",
+        "text": "SLZ Workshop",
+        "color": "accent",
+        "size": 34
+       },
+       {
+        "role": "head",
+        "text": "KI beim wissenschaftlichen Schreiben",
+        "size": 84,
+        "color": "cream"
+       }
+      ]
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1000,
+      "w": 700,
+      "role": "date",
+      "text": "Thu 7 Jan",
+      "size": 96,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1225,
+      "w": 420,
+      "role": "kicker",
+      "text": "Details  →",
+      "size": 34,
+      "color": "cream"
+     },
+     {
+      "b": "logo",
+      "x": 878,
+      "y": 1172,
+      "size": 118,
+      "light": true
+     }
+    ]
+   },
+   {
+    "bg": null,
+    "blocks": [
+     {
+      "b": "arch",
+      "x": 860,
+      "y": 80,
+      "w": 140,
+      "h": 200,
+      "color": "accent"
+     },
+     {
+      "b": "stack",
+      "x": 80,
+      "y": 100,
+      "w": 740,
+      "gap": 24,
+      "items": [
+       {
+        "role": "kicker",
+        "text": "The details",
+        "size": 34
+       },
+       {
+        "role": "head",
+        "text": "KI beim wissenschaftlichen Schreiben",
+        "size": 60
+       }
+      ]
+     },
+     {
+      "b": "facts",
+      "x": 80,
+      "y": 470,
+      "w": 920,
+      "rows": [
+       [
+        "When",
+        "Thu 7 Jan, 12:15–15:45 h"
+       ],
+       [
+        "Where",
+        "Vom-Stein-Haus, room VSH 07"
+       ],
+       [
+        "Language",
+        "German"
+       ],
+       [
+        "Sign-up",
+        "Recommended, drop-ins welcome"
+       ],
+       [
+        "By",
+        "Schreib-Lese-Zentrum (SLZ), not us"
+       ]
+      ],
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1225,
+      "w": 500,
+      "role": "kicker",
+      "text": "Save the date",
+      "size": 34
+     },
+     {
+      "b": "logo",
+      "x": 880,
+      "y": 1180,
+      "size": 110
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "x_carousel_reading",
+  "layout": "C",
+  "color": "#E0B66A",
+  "picto": [
+   "book_open"
+  ],
+  "note": "event carousel: slide 1 cover (hook), slide 2 details",
+  "slides": [
+   {
+    "bg": null,
+    "blocks": [
+     {
+      "b": "rule",
+      "x": 80,
+      "y": 80,
+      "w": 920,
+      "t": 6,
+      "color": "ink"
+     },
+     {
+      "b": "rule",
+      "x": 80,
+      "y": 96,
+      "w": 920,
+      "t": 2,
+      "color": "ink"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 128,
+      "w": 920,
+      "role": "kicker",
+      "text": "CERes Workshop",
+      "align": "center",
+      "size": 34
+     },
+     {
+      "b": "rule",
+      "x": 80,
+      "y": 210,
+      "w": 920,
+      "t": 2,
+      "color": "ink"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 275,
+      "w": 920,
+      "role": "display",
+      "text": "Reading,\nfast and slow",
+      "size": 140,
+      "align": "center"
+     },
+     {
+      "b": "rule",
+      "x": 80,
+      "y": 640,
+      "w": 920,
+      "t": 2,
+      "color": "ink"
+     },
+     {
+      "b": "arch",
+      "x": 80,
+      "y": 700,
+      "w": 300,
+      "h": 420,
+      "color": "accent"
+     },
+     {
+      "b": "picto",
+      "x": 130,
+      "y": 850,
+      "w": 200,
+      "h": 200,
+      "on_color": true
+     },
+     {
+      "b": "stack",
+      "x": 440,
+      "y": 740,
+      "w": 560,
+      "gap": 12,
+      "items": [
+       {
+        "role": "kicker",
+        "text": "Two mornings",
+        "size": 34
+       },
+       {
+        "role": "date",
+        "text": "14 + 29 Jan",
+        "size": 96
+       }
+      ]
+     },
+     {
+      "b": "text",
+      "x": 440,
+      "y": 1000,
+      "w": 420,
+      "role": "kicker",
+      "text": "Details  →",
+      "size": 34,
+      "color": "ink"
+     },
+     {
+      "b": "logo",
+      "x": 880,
+      "y": 1180,
+      "size": 110
+     }
+    ]
+   },
+   {
+    "bg": null,
+    "blocks": [
+     {
+      "b": "arcade",
+      "y": 70,
+      "n": 9,
+      "color": "accent"
+     },
+     {
+      "b": "stack",
+      "x": 80,
+      "y": 250,
+      "w": 920,
+      "gap": 24,
+      "items": [
+       {
+        "role": "kicker",
+        "text": "The details",
+        "size": 34
+       },
+       {
+        "role": "head",
+        "text": "Reading, fast and slow",
+        "size": 72
+       }
+      ]
+     },
+     {
+      "b": "facts",
+      "x": 80,
+      "y": 560,
+      "w": 920,
+      "columns": 2,
+      "gap": 44,
+      "rows": [
+       [
+        "When",
+        "Thu 14 Jan\n+ Fri 29 Jan, 9–13 h"
+       ],
+       [
+        "Where",
+        "CERes on 14 Jan,\nZoom on 29 Jan"
+       ],
+       [
+        "Language",
+        "English"
+       ],
+       [
+        "Sign-up",
+        "Register now"
+       ],
+       [
+        "By",
+        "CERes, not us"
+       ]
+      ],
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1225,
+      "w": 500,
+      "role": "kicker",
+      "text": "Save the date",
+      "size": 34
+     },
+     {
+      "b": "logo",
+      "x": 880,
+      "y": 1180,
+      "size": 110
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "x_carousel_tea",
+  "layout": "C",
+  "color": "#DDA0A0",
+  "picto": [
+   "cup"
+  ],
+  "note": "event carousel: slide 1 cover (hook), slide 2 details",
+  "slides": [
+   {
+    "bg": null,
+    "blocks": [
+     {
+      "b": "arch",
+      "x": 80,
+      "y": 0,
+      "w": 920,
+      "h": 680,
+      "color": "accent",
+      "dir": "down"
+     },
+     {
+      "b": "text",
+      "x": 140,
+      "y": 120,
+      "w": 800,
+      "role": "display",
+      "text": "Spill\nthe tea!",
+      "size": 160,
+      "align": "center"
+     },
+     {
+      "b": "picto",
+      "x": 425,
+      "y": 450,
+      "w": 230,
+      "h": 180,
+      "on_color": true
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 770,
+      "w": 700,
+      "role": "kicker",
+      "text": "CERes Career Talk",
+      "size": 34
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 830,
+      "w": 700,
+      "role": "date",
+      "text": "Thu 28 Jan",
+      "size": 110
+     },
+     {
+      "b": "badge",
+      "cx": 890,
+      "cy": 880,
+      "r": 100,
+      "rotate": -12,
+      "color": "ink",
+      "lines": [
+       {
+        "text": "In",
+        "role": "kicker",
+        "size": 30
+       },
+       {
+        "text": "German",
+        "role": "kicker",
+        "size": 30
+       }
+      ]
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1010,
+      "w": 420,
+      "role": "kicker",
+      "text": "Details  →",
+      "size": 34,
+      "color": "ink"
+     },
+     {
+      "b": "logo",
+      "x": 870,
+      "y": 1170,
+      "size": 118
+     }
+    ]
+   },
+   {
+    "bg": "accent",
+    "blocks": [
+     {
+      "b": "circle",
+      "cx": 930,
+      "cy": 180,
+      "r": 120,
+      "color": "cream"
+     },
+     {
+      "b": "stack",
+      "x": 80,
+      "y": 100,
+      "w": 700,
+      "gap": 24,
+      "items": [
+       {
+        "role": "kicker",
+        "text": "The details",
+        "size": 34
+       },
+       {
+        "role": "head",
+        "text": "Spill the tea!",
+        "size": 72
+       },
+       {
+        "role": "sub",
+        "text": "Von der Wissenschaft ins Verlagswesen oder in den Journalismus?",
+        "size": 40
+       }
+      ]
+     },
+     {
+      "b": "facts",
+      "x": 80,
+      "y": 500,
+      "w": 920,
+      "rows": [
+       [
+        "When",
+        "Thu 28 Jan, 12:00–13:30 h"
+       ],
+       [
+        "Where",
+        "Zoom"
+       ],
+       [
+        "Language",
+        "German"
+       ],
+       [
+        "Sign-up",
+        "Register now"
+       ],
+       [
+        "By",
+        "CERes, not us"
+       ]
+      ],
+      "color": "ink",
+      "label_color": "ink",
+      "gap": 26
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1225,
+      "w": 500,
+      "role": "kicker",
+      "text": "Save the date",
+      "size": 34
+     },
+     {
+      "b": "logo",
+      "x": 880,
+      "y": 1180,
+      "size": 110
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "x_cover_2_E004",
+  "layout": "C",
+  "color": "#D08B71",
+  "bg": "accent",
+  "blocks": [
+   {
+    "b": "tape",
+    "y": 90,
+    "angle": -4,
+    "text": "Walk & Talk",
+    "color": "ink",
+    "h": 88,
+    "repeat": false
+   },
+   {
+    "b": "arch",
+    "x": 110,
+    "y": 270,
+    "w": 860,
+    "h": 1080,
+    "color": "cream"
+   },
+   {
+    "b": "stack",
+    "x": 190,
+    "y": 480,
+    "w": 700,
+    "gap": 24,
+    "align": "center",
+    "items": [
+     {
+      "role": "kicker",
+      "text": "For international researchers",
+      "align": "center",
+      "size": 34
+     },
+     {
+      "role": "head",
+      "text": "Academic careers in Germany",
+      "size": 88,
+      "align": "center"
+     }
+    ]
+   },
+   {
+    "b": "text",
+    "x": 190,
+    "y": 930,
+    "w": 700,
+    "role": "date",
+    "text": "Tue 12 Jan",
+    "size": 110,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 330,
+    "y": 1095,
+    "w": 420,
+    "role": "kicker",
+    "text": "Details  →",
+    "size": 34,
+    "align": "center"
+   },
+   {
+    "b": "logo",
+    "x": 490,
+    "y": 1200,
+    "size": 100
+   }
+  ]
+ },
+ {
+  "id": "x_cover_4_E007",
+  "layout": "C",
+  "color": "#8CA392",
+  "blocks": [
+   {
+    "b": "logo",
+    "x": 80,
+    "y": 80,
+    "size": 105
+   },
+   {
+    "b": "circle",
+    "cx": 540,
+    "cy": 640,
+    "r": 400,
+    "color": "accent"
+   },
+   {
+    "b": "ringtext",
+    "cx": 540,
+    "cy": 640,
+    "r": 340,
+    "text": "Mental health and well-being in academia",
+    "size": 50,
+    "spacing": 8,
+    "start": -22
+   },
+   {
+    "b": "text",
+    "x": 250,
+    "y": 560,
+    "w": 580,
+    "role": "display",
+    "text": "How are you,\nreally?",
+    "size": 96,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 120,
+    "y": 1090,
+    "w": 840,
+    "role": "date",
+    "text": "Thu 21 + Fri 22 Jan",
+    "size": 64,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 330,
+    "y": 1215,
+    "w": 420,
+    "role": "kicker",
+    "text": "Details  →",
+    "size": 34,
+    "align": "center"
+   }
+  ]
+ },
+ {
+  "id": "x_cover_6_E010",
+  "layout": "C",
+  "color": "#C9BFAE",
+  "blocks": [
+   {
+    "b": "field",
+    "x": 60,
+    "y": 60,
+    "w": 960,
+    "h": 470,
+    "color": "accent",
+    "r": 40
+   },
+   {
+    "b": "text",
+    "x": 110,
+    "y": 115,
+    "w": 860,
+    "role": "kicker",
+    "text": "CERes Workshop",
+    "size": 34
+   },
+   {
+    "b": "text",
+    "x": 110,
+    "y": 205,
+    "w": 860,
+    "role": "head",
+    "text": "Logik und Argumentation",
+    "size": 128
+   },
+   {
+    "b": "field",
+    "x": 60,
+    "y": 554,
+    "w": 468,
+    "h": 468,
+    "color": "ink",
+    "r": 40
+   },
+   {
+    "b": "text",
+    "x": 110,
+    "y": 610,
+    "w": 380,
+    "role": "kicker",
+    "text": "Tuesday",
+    "color": "cream",
+    "size": 34
+   },
+   {
+    "b": "text",
+    "x": 110,
+    "y": 695,
+    "w": 380,
+    "role": "big",
+    "text": "2",
+    "size": 300,
+    "color": "cream"
+   },
+   {
+    "b": "text",
+    "x": 290,
+    "y": 860,
+    "w": 200,
+    "role": "date",
+    "text": "Feb",
+    "size": 90,
+    "color": "cream"
+   },
+   {
+    "b": "field",
+    "x": 552,
+    "y": 554,
+    "w": 468,
+    "h": 468,
+    "color": "accent",
+    "r": 40
+   },
+   {
+    "b": "pattern",
+    "x": 602,
+    "y": 604,
+    "w": 368,
+    "h": 368,
+    "motif": "ring",
+    "size": 70,
+    "gap": 29,
+    "color": "ink"
+   },
+   {
+    "b": "text",
+    "x": 110,
+    "y": 1100,
+    "w": 420,
+    "role": "kicker",
+    "text": "Details  →",
+    "size": 34,
+    "color": "ink"
+   },
+   {
+    "b": "logo",
+    "x": 880,
+    "y": 1110,
+    "size": 120
+   }
+  ]
+ },
+ {
+  "id": "x_cover_7_E011",
+  "layout": "C",
+  "color": "#E0B66A",
+  "picto": [
+   "speech"
+  ],
+  "blocks": [
+   {
+    "b": "arcade",
+    "y": 64,
+    "n": 9,
+    "color": "accent"
+   },
+   {
+    "b": "ticket",
+    "x": 80,
+    "y": 250,
+    "w": 920,
+    "h": 720,
+    "color": "accent",
+    "stub": 640,
+    "notch": 36
+   },
+   {
+    "b": "stack",
+    "x": 130,
+    "y": 320,
+    "w": 500,
+    "gap": 22,
+    "items": [
+     {
+      "role": "kicker",
+      "text": "Admit one",
+      "size": 34
+     },
+     {
+      "role": "head",
+      "text": "Professional networking",
+      "size": 56
+     }
+    ]
+   },
+   {
+    "b": "stack",
+    "x": 750,
+    "y": 360,
+    "w": 220,
+    "gap": 10,
+    "align": "center",
+    "items": [
+     {
+      "role": "kicker",
+      "text": "Wed",
+      "align": "center"
+     },
+     {
+      "role": "date",
+      "text": "3 Feb",
+      "size": 78,
+      "align": "center"
+     },
+     {
+      "role": "meta",
+      "text": "10–13 h",
+      "align": "center"
+     }
+    ]
+   },
+   {
+    "b": "stack",
+    "x": 750,
+    "y": 640,
+    "w": 220,
+    "gap": 10,
+    "align": "center",
+    "items": [
+     {
+      "role": "kicker",
+      "text": "Wed",
+      "align": "center"
+     },
+     {
+      "role": "date",
+      "text": "10 Feb",
+      "size": 78,
+      "align": "center"
+     },
+     {
+      "role": "meta",
+      "text": "13–17 h",
+      "align": "center"
+     }
+    ]
+   },
+   {
+    "b": "picto",
+    "x": 150,
+    "y": 700,
+    "w": 230,
+    "h": 200,
+    "on_color": true
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 1060,
+    "w": 420,
+    "role": "kicker",
+    "text": "Details  →",
+    "size": 34,
+    "color": "ink"
+   },
+   {
+    "b": "logo",
+    "x": 870,
+    "y": 1170,
+    "size": 118
+   }
+  ]
+ },
+ {
+  "id": "x_cover_8_UE0109",
+  "layout": "C",
+  "color": "#8CA392",
+  "bg": "accent",
+  "blocks": [
+   {
+    "b": "text",
+    "x": 80,
+    "y": 100,
+    "w": 920,
+    "role": "kicker",
+    "text": "Upcoming",
+    "size": 34
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 160,
+    "w": 920,
+    "role": "display",
+    "text": "Next up in January",
+    "size": 104
+   },
+   {
+    "b": "timeline",
+    "x": 80,
+    "y": 360,
+    "w": 920,
+    "size": 54,
+    "gap": 26,
+    "color": "ink",
+    "detail_color": "ink",
+    "items": [
+     {
+      "date": "Tue 12",
+      "text": "Walk & Talk: academic careers"
+     },
+     {
+      "date": "Thu 14",
+      "text": "Museumsberufe entdecken"
+     },
+     {
+      "date": "Mon 18",
+      "text": "Advanced academic writing"
+     },
+     {
+      "date": "Thu 21",
+      "text": "GenAI Lab starts"
+     },
+     {
+      "date": "Thu 21 + Fri 22",
+      "text": "Mental health in academia"
+     }
+    ]
+   },
+   {
+    "b": "gables",
+    "base": 1350,
+    "houses": [
+     [
+      60,
+      150,
+      170
+     ],
+     [
+      230,
+      130,
+      140
+     ],
+     [
+      380,
+      170,
+      190
+     ],
+     [
+      570,
+      140,
+      150
+     ]
+    ],
+    "color": "cream"
+   },
+   {
+    "b": "logo",
+    "x": 870,
+    "y": 1180,
+    "size": 118
+   }
+  ]
+ },
+ {
+  "id": "x_cover_9_E008",
+  "layout": "C",
+  "color": "#93A3BA",
+  "blocks": [
+   {
+    "b": "field",
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 1350,
+    "color": "accent"
+   },
+   {
+    "b": "text",
+    "x": 110,
+    "y": 1270,
+    "w": 1180,
+    "role": "head",
+    "text": "Disputationstraining",
+    "size": 104,
+    "rotate": -90
+   },
+   {
+    "b": "text",
+    "x": 400,
+    "y": 110,
+    "w": 400,
+    "role": "kicker",
+    "text": "CERes Workshop",
+    "size": 34
+   },
+   {
+    "b": "arch",
+    "x": 840,
+    "y": 90,
+    "w": 160,
+    "h": 230,
+    "color": "accent"
+   },
+   {
+    "b": "text",
+    "x": 400,
+    "y": 250,
+    "w": 600,
+    "role": "big",
+    "text": "25",
+    "size": 320
+   },
+   {
+    "b": "text",
+    "x": 400,
+    "y": 600,
+    "w": 600,
+    "role": "big",
+    "text": "26",
+    "size": 320,
+    "outline": 5,
+    "color": "ink"
+   },
+   {
+    "b": "text",
+    "x": 400,
+    "y": 960,
+    "w": 560,
+    "role": "date",
+    "text": "January",
+    "size": 80
+   },
+   {
+    "b": "text",
+    "x": 400,
+    "y": 1080,
+    "w": 420,
+    "role": "kicker",
+    "text": "Details  →",
+    "size": 34,
+    "color": "ink"
+   },
+   {
+    "b": "logo",
+    "x": 880,
+    "y": 1190,
+    "size": 110
+   }
+  ]
+ }
+]

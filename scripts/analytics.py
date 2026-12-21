@@ -1,6 +1,7 @@
 """Weekly analytics for @phds_of_muenster (Paul, 21.12.). Offline: reads only files in the repo, never calls an API.
 
-Usage: python3 scripts/analytics.py [--out data/analytics/<date>.json]
+Usage: python3 scripts/analytics.py [--out data/analytics/<date>.json] [--report]
+  --report also writes data/analytics/report.json (numbers for the hub; "findings" and "proposals" empty, the analytics role fills them)
 
 Reads data/insights/*.json (weekly snapshots written by the "Instagram insights" workflow), published/*.json
 (media id -> our draft folder) and drafts/<folder>/post.json + render.json (format of each post).
@@ -107,6 +108,21 @@ def main():
     if "--out" in sys.argv: out = Path(sys.argv[sys.argv.index("--out") + 1])
     else: out = ROOT / "data" / "analytics" / f"{snaps[-1].stem}.json"
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(json.dumps(result, ensure_ascii=False, indent=1))
+
+    # skeleton for the hub (tab Analytics): the analytics role fills "findings" and "proposals" and may set "note"
+    aw = latest.get("account_week") or {}
+    pipeline = [r for r in sorted(rows, key=lambda r: r["date"], reverse=True) if r["format"] != "vor Pipeline"][:10]
+    report = {"date": snaps[-1].stem, "note": "" if has_insights else "Noch ohne Reichweite, Speichern und Teilen: dem Zugangsschlüssel fehlt die Berechtigung für Statistiken.",
+              "kpis": {"followers": followers,
+                       "followers_delta": history[-1][1] - history[-2][1] if len(history) > 1 else None,
+                       "reach": aw.get("reach"), "interactions": aw.get("total_interactions"), "profile_views": aw.get("profile_views")},
+              "findings": [], "proposals": [],
+              "by_format": [{"format": f, **{k: g.get(k) for k in ("n", "reach", "er", "saved", "shares", "likes")}}
+                            for f, g in sorted(by_format.items(), key=lambda x: -(x[1].get(key) or 0)) if f != "vor Pipeline"],
+              "posts": [{k: r.get(k) for k in ("date", "title", "format", "reach", "likes", "saved", "shares", "permalink")} for r in pipeline]}
+    if "--report" in sys.argv:
+        rp = ROOT / "data" / "analytics" / "report.json"
+        rp.write_text(json.dumps(report, ensure_ascii=False, indent=1))
 
     # short report
     p = print

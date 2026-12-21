@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-21",
+ "note": "Noch ohne Reichweite, Speichern und Teilen: dem Zugangsschlüssel fehlt die Berechtigung für Statistiken.",
+ "kpis": {
+  "followers": 210,
+  "followers_delta": null,
+  "reach": null,
+  "interactions": null,
+  "profile_views": null
+ },
+ "findings": [
+  "Bisher kennen wir nur Likes: im Schnitt etwa 3 pro Post bei 210 Followern.",
+  "Echte Fotos laufen am besten: der Bacharach-Rückblick bekam 7 Likes und einen Kommentar, das Retreat-Karussell im April 12. Grafiken liegen bei 1 bis 4.",
+  "Ob zu wenige Leute die Posts sehen oder ob sie nicht reagieren, zeigt erst die Reichweite."
+ ],
+ "proposals": [
+  {
+   "id": "2026-12-21-1",
+   "text": "Mehr echte Fotos: Rückblicke immer mit eigenen Fotos, und bei den nächsten 3 Event-Posts ein Foto vom Ort als Cover testen.",
+   "why": "Die beiden Foto-Karussells hatten 7 und 12 Likes, Grafiken 1 bis 4. Fotos nur mit Erlaubnis und ohne erkennbare Personen ohne Einwilligung.",
+   "who": "Paul (Fotos), Designer",
+   "status": ""
+  }
+ ],
+ "by_format": [
+  {
+   "format": "Foto-Karussell",
+   "n": 1,
+   "reach": null,
+   "er": null,
+   "saved": null,
+   "shares": null,
+   "likes": 7
+  },
+  {
+   "format": "Reel",
+   "n": 2,
+   "reach": null,
+   "er": null,
+   "saved": null,
+   "shares": null,
+   "likes": 3.0
+  },
+  {
+   "format": "Grafik",
+   "n": 4,
+   "reach": null,
+   "er": null,
+   "saved": null,
+   "shares": null,
+   "likes": 2.5
+  }
+ ],
+ "posts": [
+  {
+   "date": "2026-12-21",
+   "title": "Bibliotheken zwischen den Jahren",
+   "format": "Grafik",
+   "reach": null,
+   "likes": 2,
+   "saved": null,
+   "shares": null,
+   "permalink": "https://www.instagram.com/p/DhNszgcDNg4/"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Ärger mit der Betreuung? Hier gibt es Hilfe.",
+   "format": "Reel",
+   "reach": null,
+   "likes": 2,
+   "saved": null,
+   "shares": null,
+   "permalink": "https://www.instagram.com/reel/DhDxfyypuU-/"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "PhD Writing Retreat Bacharach: unser Rückblick",
+   "format": "Foto-Karussell",
+   "reach": null,
+   "likes": 7,
+   "saved": null,
+   "shares": null,
+   "permalink": "https://www.instagram.com/p/Dg7urhijgjo/"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Wissenschaftlicher Stil: Wie formuliere ich klar und präzise",
+   "format": "Grafik",
+   "reach": null,
+   "likes": 3,
+   "saved": null,
+   "shares": null,
+   "permalink": "https://www.instagram.com/p/Dgw_21-ANGu/"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "Psychologische Beratung gibt’s auch für Promovierende",
+   "format": "Reel",
+   "reach": null,
+   "likes": 4,
+   "saved": null,
+   "shares": null,
+   "permalink": "https://www.instagram.com/reel/DgqIWWDAaV7/"
+  },
+  {
+   "date": "2026-12-05",
+   "title": "Während der Promotion ins Ausland?",
+   "format": "Grafik",
+   "reach": null,
+   "likes": 1,
+   "saved": null,
+   "shares": null,
+   "permalink": "https://www.instagram.com/p/DgkLhwCjq4l/"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "PubQuiz im Lieschen Müller",
+   "format": "Grafik",
+   "reach": null,
+   "likes": 4,
+   "saved": null,
+   "shares": null,
+   "permalink": "https://www.instagram.com/p/DghwyQjDYBP/"
+  }
+ ]
+}

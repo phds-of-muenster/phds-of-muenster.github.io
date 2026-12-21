@@ -51,16 +51,15 @@ Why (research 20.12.): Instagram ranks sends and saves highest; carousels get ab
 than single images and are shown again to people who scrolled past; "pictures of words" do badly in
 higher-education accounts; our own best posts so far were carousels with our own photos. So:
 
-- Every single event post is a carousel of two slides: slide 1 is the cover (a hook, not a poster: the
-  title of at most about 40 characters or a short hook, the date, "Details  →" as a quiet kicker, nothing
-  else), slide 2 is the details card. Put both in render.json as "slides": [{"bg": ..., "blocks": [...]},
+- Every single event post is a carousel of two slides: slide 1 is the cover (the title, shortened to
+  at most about 40 characters if needed, and the date, nothing else), slide 2 is the details card. Put both in render.json as "slides": [{"bg": ..., "blocks": [...]},
   {"bg": ..., "blocks": [...]}]; render.py writes <id>_slide1.jpg, <id>_slide2.jpg, <id>.jpg (= cover) and
   the story from the cover. Save them as drafts/<folder>/slide_01.jpg, slide_02.jpg, post.jpg (copy of the
   cover) and story.jpg; post.json gets "type": "carousel". Info posts may use more slides when the content
   needs it; weekly overviews stay single images.
-- Details card: kicker "The details", the title, then a "facts" block with rows When / Where / Language
-  (only if not obvious) / Sign-up / By ("CERes, not us"; our own events: "Us, the PhD reps"), "Save the date"
-  as kicker and the stamp. The order of the rows is fixed so people find things at once; everything else varies
+- Details card: the title, then a "facts" block with rows When / Where / Language (only if not obvious) /
+  Sign-up / By ("CERes, not us"; our own events: "Us, the PhD reps") and the stamp. No stock lines such as
+  "The details", "Save the date", "Details →" or "Swipe". The order of the rows is fixed so people find things at once; everything else varies
   from post to post: page colour (cream, or the post colour), the shape (arch, circle, arcade row, gables),
   its position, one or two columns ("columns": 2), the bar colour.
 - Covers are composed freely and must not look like any of the 9 neighbouring posts. New blocks in
@@ -75,13 +74,39 @@ higher-education accounts; our own best posts so far were carousels with our own
 - Readability: nothing under 28 px; cover headline at least 60 px; one strong eye-catcher per cover.
   The profile grid crops every post to 3:4 (about 34 px off each side), so keep text at least 48 px from
   the edges (as before).
-- Hooks may be a short question or a wink that comes from the event itself ("How are you, really?" for a
-  mental health workshop). Nothing the event does not deliver, no clickbait, no AI phrases.
+- No hooks made up for the post: no question as a headline (unless the event's own title is a question),
+  no catchy line the event does not use itself. See "Made by a person" below.
 - Similarity check (required): after rendering, run python3 scripts/similarity.py drafts/<folder>. It compares
   the cover and the details card, colour blind, with the 9 drafts nearest in date and flags the same colour as
   the post before. Only "similar: none" may go to Paul; otherwise compose again.
 - Photos: if Paul supplies photos of venues or of our own events (people only with consent), a photo may
   be the cover with a brand element over it (see scripts/carousel.py). No stock or AI images.
+
+## Made by a person, not by a machine (Paul, 20.12.)
+
+Paul found the library post "too AI": a question as the headline ("Is the library open?") and an
+explanatory legend ("Lights on: at least one is open"). Posts must read and look as if a careful person
+made them. Avoid these tells:
+
+Text (captions and words on images):
+- a question as the opening line or headline; rhetorical openers ("Ready to …?", "Ever wondered …?",
+  "Here's what …", "Whether you're …", "Bereit für …?", "Egal ob …")
+- "not just X, but Y", "it's not X, it's Y", "nicht nur … sondern", "mehr als nur"
+- lists of three again and again ("clear, calm and focused"); neat summary closers ("Kurz gesagt", "Fazit")
+- hype words: unlock, elevate, dive into, journey, seamless, empower, level up, game changer, delve,
+  tapestry, embark; entdecke, tauche ein, spannende Einblicke, wertvolle Tipps, nicht verpassen,
+  maßgeschneidert, ganzheitlich, Mehrwert
+- em dashes (—), several exclamation marks, emojis
+- stock micro-copy that sits on every post: "Save the date", "Save for later", "Details →", "Swipe",
+  "Stay tuned", "The details"
+Design:
+- a clever concept that needs a legend to be understood (lit windows = open); show the information
+  directly instead (a timetable, a date, a place)
+- the same tidy template every time; decoration that carries no information; perfect symmetry for its own sake
+- invented taglines under the title ("When you can still get in")
+Write like the PhD reps talk: plain, specific, a little dry; the facts first. Run
+`python3 scripts/tells.py drafts/<folder> [--title "<official title>"]` (reels: `--render data/reels/<file>.json`);
+it must print "tells: none". The "Wusstest du? / Did you know?" label of offer reels stays allowed.
 
 ## Stories (Paul, 5.12.)
 The story of a feed post is not the post pasted on cream: scripts/story.py frames it as a card (880 px wide,
@@ -129,6 +154,6 @@ Examples: Advanced academic writing = book with pen. Mental health = leaf. Walk 
 ## Quality check before "Zur Freigabe"
 
 1. `render.py` reports `overflow: none` (no text outside the page, no text on text, no scene on text).
-2. `scripts/similarity.py drafts/<folder>` reports `similar: none`.
+2. `scripts/similarity.py drafts/<folder>` reports `similar: none` and `scripts/tells.py drafts/<folder>` reports `tells: none`.
 3. Look at the rendered JPGs yourself (cover and details card): hierarchy clear, nothing cramped, readable at phone size.
 4. All facts match the event page.

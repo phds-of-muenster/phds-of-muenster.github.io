@@ -406,16 +406,6 @@
       "color": "accent"
      },
      {
-      "b": "text",
-      "x": 80,
-      "y": 1225,
-      "w": 420,
-      "role": "kicker",
-      "text": "Details  →",
-      "size": 34,
-      "color": "cream"
-     },
-     {
       "b": "logo",
       "x": 878,
       "y": 1172,
@@ -442,11 +432,6 @@
       "w": 740,
       "gap": 24,
       "items": [
-       {
-        "role": "kicker",
-        "text": "The details",
-        "size": 34
-       },
        {
         "role": "head",
         "text": "KI beim wissenschaftlichen Schreiben",
@@ -482,15 +467,6 @@
        ]
       ],
       "color": "accent"
-     },
-     {
-      "b": "text",
-      "x": 80,
-      "y": 1225,
-      "w": 500,
-      "role": "kicker",
-      "text": "Save the date",
-      "size": 34
      },
      {
       "b": "logo",
@@ -602,16 +578,6 @@
       ]
      },
      {
-      "b": "text",
-      "x": 440,
-      "y": 1000,
-      "w": 420,
-      "role": "kicker",
-      "text": "Details  →",
-      "size": 34,
-      "color": "ink"
-     },
-     {
       "b": "logo",
       "x": 880,
       "y": 1180,
@@ -635,11 +601,6 @@
       "w": 920,
       "gap": 24,
       "items": [
-       {
-        "role": "kicker",
-        "text": "The details",
-        "size": 34
-       },
        {
         "role": "head",
         "text": "Reading, fast and slow",
@@ -677,15 +638,6 @@
        ]
       ],
       "color": "accent"
-     },
-     {
-      "b": "text",
-      "x": 80,
-      "y": 1225,
-      "w": 500,
-      "role": "kicker",
-      "text": "Save the date",
-      "size": 34
      },
      {
       "b": "logo",
@@ -775,16 +727,6 @@
       ]
      },
      {
-      "b": "text",
-      "x": 80,
-      "y": 1010,
-      "w": 420,
-      "role": "kicker",
-      "text": "Details  →",
-      "size": 34,
-      "color": "ink"
-     },
-     {
       "b": "logo",
       "x": 870,
       "y": 1170,
@@ -809,11 +751,6 @@
       "w": 700,
       "gap": 24,
       "items": [
-       {
-        "role": "kicker",
-        "text": "The details",
-        "size": 34
-       },
        {
         "role": "head",
         "text": "Spill the tea!",
@@ -856,15 +793,6 @@
       "color": "ink",
       "label_color": "ink",
       "gap": 26
-     },
-     {
-      "b": "text",
-      "x": 80,
-      "y": 1225,
-      "w": 500,
-      "role": "kicker",
-      "text": "Save the date",
-      "size": 34
      },
      {
       "b": "logo",
@@ -932,16 +860,6 @@
     "align": "center"
    },
    {
-    "b": "text",
-    "x": 330,
-    "y": 1095,
-    "w": 420,
-    "role": "kicker",
-    "text": "Details  →",
-    "size": 34,
-    "align": "center"
-   },
-   {
     "b": "logo",
     "x": 490,
     "y": 1200,
@@ -979,31 +897,21 @@
    },
    {
     "b": "text",
-    "x": 250,
+    "x": 240,
     "y": 560,
-    "w": 580,
-    "role": "display",
-    "text": "How are you,\nreally?",
+    "w": 600,
+    "role": "date",
+    "text": "21 + 22 Jan",
     "size": 96,
     "align": "center"
    },
    {
     "b": "text",
     "x": 120,
-    "y": 1090,
+    "y": 1095,
     "w": 840,
-    "role": "date",
-    "text": "Thu 21 + Fri 22 Jan",
-    "size": 64,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 330,
-    "y": 1215,
-    "w": 420,
     "role": "kicker",
-    "text": "Details  →",
+    "text": "CERes Workshop",
     "size": 34,
     "align": "center"
    }
@@ -1098,16 +1006,6 @@
     "motif": "ring",
     "size": 70,
     "gap": 29,
-    "color": "ink"
-   },
-   {
-    "b": "text",
-    "x": 110,
-    "y": 1100,
-    "w": 420,
-    "role": "kicker",
-    "text": "Details  →",
-    "size": 34,
     "color": "ink"
    },
    {
@@ -1220,16 +1118,6 @@
     "w": 230,
     "h": 200,
     "on_color": true
-   },
-   {
-    "b": "text",
-    "x": 80,
-    "y": 1060,
-    "w": 420,
-    "role": "kicker",
-    "text": "Details  →",
-    "size": 34,
-    "color": "ink"
    },
    {
     "b": "logo",
@@ -1398,16 +1286,6 @@
     "role": "date",
     "text": "January",
     "size": 80
-   },
-   {
-    "b": "text",
-    "x": 400,
-    "y": 1080,
-    "w": 420,
-    "role": "kicker",
-    "text": "Details  →",
-    "size": 34,
-    "color": "ink"
    },
    {
     "b": "logo",

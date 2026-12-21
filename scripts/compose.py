@@ -22,7 +22,7 @@ Content
       head: bold caps, auto-shrinks to fit w; date: bold; big: huge bold number (may bleed over the edge with "bleed": true)
       sub/meta: italic; kicker: small caps. "\\n" = line break.
   {"b": "stack", "x","y","w", "gap": 24, "align": "left", "items": [text blocks without x/y/w]}   text that flows downwards
-  {"b": "picto", "x","y","w","h", "on_color": false}                     the post's pictogram (from "picto")
+  {"b": "picto", "x","y","w","h", "on_color": false, "items": [...]}     the post's pictogram (from "picto"); "items" = own small pictogram
   {"b": "logo",  "x","y", "size": 110}                                   the round stamp; exactly once per post
 """
 import html, re
@@ -193,7 +193,8 @@ def build(R):
                 out.append(f'<div class="stk" style="position:absolute;left:{b["x"]}px;top:{b["y"]}px;width:{b["w"]}px;display:flex;flex-direction:column;'
                            f'gap:{b.get("gap", 24)}px;align-items:stretch">{items}</div>')
             elif k == "picto":
-                out.append(picto(p, f'left:{b["x"]}px;top:{b["y"]}px', b["w"], b["h"], b.get("on_color", False)))
+                pp = dict(p, picto=b["items"]) if b.get("items") else p   # "items": a small extra pictogram, e.g. ["fir_tree"] in a calendar
+                out.append(picto(pp, f'left:{b["x"]}px;top:{b["y"]}px', b["w"], b["h"], b.get("on_color", False)))
             elif k == "logo":
                 m = mark(f'left:{b["x"]}px;top:{b["y"]}px', b.get("size", 110))
                 if b.get("light"):  # light version of the stamp for dark pages

@@ -1,0 +1,31 @@
+name: Instagram insights
+# Read-only weekly snapshot for the analytics role (Paul, 21.12.): data/insights/<date>.json and latest.json.
+# About 3 + one call per post of the last 60 days. Never posts. A missing insights permission does not pause publishing.
+on:
+  schedule:
+    - cron: "50 5 * * 1"   # Monday 06:50 Berlin (winter time); the analytics role reads it later that morning
+  workflow_dispatch:
+    inputs:
+      days: { description: "Posts of the last N days", default: "60" }
+permissions:
+  contents: write
+concurrency: insights
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch insights
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || '17841460136448962' }}
+          DAYS: ${{ github.event.inputs.days || '60' }}
+        run: python scripts/insights_instagram.py
+      - name: Commit snapshot
+        if: always()
+        run: |
+          git config user.name "phds-publisher"; git config user.email "actions@users.noreply.github.com"
+          git add -A data/insights published
+          git diff --cached --quiet || (git commit -m "Insights snapshot $(date -u +%FT%TZ)" && git pull --rebase -q && git push)

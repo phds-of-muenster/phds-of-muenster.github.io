@@ -121,9 +121,10 @@ def books(a):        return (f'<path d="M34 176 V60 H66 V176 Z" fill="{a}"/><pat
                              '<path d="M34 84 H66 M66 66 H102 M66 150 H102 M117 96 L147 86 M14 176 H186"/>')
 
 def fir_tree(a):     return (f'<path d="M100 24 L146 92 H124 L166 156 H34 L76 92 H54 Z" fill="{a}"/><path d="M100 156 V186"/>')
-def fireworks(a):    return ("".join(f'<path d="M100 56 L109 28 L100 10 L91 28 Z" fill="{a}" transform="rotate({d} 100 100)"/>' for d in range(0, 360, 45))
-                             + "".join(f'<circle cx="100" cy="42" r="6" fill="{_LINE[0]}" stroke="none" transform="rotate({d} 100 100)"/>' for d in range(22, 360, 45))
-                             + f'<circle cx="100" cy="100" r="15" fill="{a}"/>')
+def fireworks(a):    # a New Year's rocket on its stick, flying up to the right, with sparks
+    return ('<g transform="rotate(24 100 105)">'
+            f'<path d="M76 70 L100 24 L124 70 Z" fill="{a}"/><rect x="76" y="70" width="48" height="62" fill="{a}"/>'
+            '<path d="M76 104 H124 M100 132 V184 M84 142 l-20 16 M116 142 l20 16"/></g>')
 
 ITEMS = {"figure": (figure, 90)}
 for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, book_open, speech, briefcase,

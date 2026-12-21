@@ -7,540 +7,504 @@
    {
     "b": "text",
     "x": 80,
-    "y": 935,
-    "w": 760,
+    "y": 80,
+    "w": 300,
     "role": "kicker",
-    "text": "Uni Münster, 23 Dec to 3 Jan",
+    "text": "Dec",
+    "size": 32
+   },
+   {
+    "b": "text",
+    "x": 777,
+    "y": 80,
+    "w": 200,
+    "role": "kicker",
+    "text": "Jan",
+    "size": 32
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "23",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 156,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "24",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 233,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "25",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 310,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "26",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 386,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "27",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 463,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "28",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 540,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "29",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 616,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "30",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 693,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "31",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 770,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "1",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 846,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "2",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 923,
+    "y": 150,
+    "w": 76,
+    "role": "meta",
+    "text": "3",
+    "size": 32,
+    "align": "center"
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 222,
+    "w": 700,
+    "role": "date",
+    "text": "Central Library",
+    "size": 40,
+    "lh": 1.2
+   },
+   {
+    "b": "arch",
+    "x": 87,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "arch",
+    "x": 163,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 240,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 317,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 393,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 470,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 547,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 623,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 700,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 777,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 853,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "arch",
+    "x": 930,
+    "y": 284,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 450,
+    "w": 700,
+    "role": "date",
+    "text": "Forum Oeconomicum",
+    "size": 40,
+    "lh": 1.2
+   },
+   {
+    "b": "arch",
+    "x": 87,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "arch",
+    "x": 163,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 240,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 317,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 393,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 470,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "arch",
+    "x": 547,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "arch",
+    "x": 623,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "arch",
+    "x": 700,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 777,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 853,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 930,
+    "y": 512,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 678,
+    "w": 700,
+    "role": "date",
+    "text": "Law libraries",
+    "size": 40,
+    "lh": 1.2
+   },
+   {
+    "b": "arch",
+    "x": 87,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "accent"
+   },
+   {
+    "b": "arch",
+    "x": 163,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 240,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 317,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 393,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 470,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 547,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 623,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 700,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 777,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 853,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "arch",
+    "x": 930,
+    "y": 740,
+    "w": 62,
+    "h": 132,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "text",
+    "x": 80,
+    "y": 935,
+    "w": 780,
+    "role": "kicker",
+    "text": "Uni Münster libraries, 23 Dec to 3 Jan",
     "size": 32
    },
    {
     "b": "text",
     "x": 80,
     "y": 1030,
-    "w": 760,
+    "w": 780,
     "role": "head",
-    "text": "Library\nhours",
-    "size": 120
-   },
-   {
-    "b": "text",
-    "x": 430,
-    "y": 80,
-    "w": 300,
-    "role": "kicker",
-    "text": "Dec",
-    "size": 30
-   },
-   {
-    "b": "text",
-    "x": 857,
-    "y": 80,
-    "w": 140,
-    "role": "kicker",
-    "text": "Jan",
-    "size": 30
-   },
-   {
-    "b": "text",
-    "x": 430,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "23",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 477,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "24",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 525,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "25",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 572,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "26",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 620,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "27",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 667,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "28",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 715,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "29",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 762,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "30",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 810,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "31",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 857,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "1",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 905,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "2",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "text",
-    "x": 952,
-    "y": 146,
-    "w": 47,
-    "role": "meta",
-    "text": "3",
-    "size": 28,
-    "align": "center"
-   },
-   {
-    "b": "stack",
-    "x": 80,
-    "y": 222,
-    "w": 330,
-    "gap": 10,
-    "items": [
-     {
-      "role": "date",
-      "text": "Central Library",
-      "size": 36
-     },
-     {
-      "role": "sub",
-      "text": "23 Dec: 8–18 h\n2 + 3 Jan: 10–20 h,\nno loans",
-      "size": 30
-     }
-    ]
-   },
-   {
-    "b": "arch",
-    "x": 434,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "arch",
-    "x": 481,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 529,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 576,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 624,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 671,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 719,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 766,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 814,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 861,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 909,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "arch",
-    "x": 956,
-    "y": 228,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "stack",
-    "x": 80,
-    "y": 408,
-    "w": 330,
-    "gap": 10,
-    "items": [
-     {
-      "role": "date",
-      "text": "Forum Oeconomicum",
-      "size": 36
-     },
-     {
-      "role": "sub",
-      "text": "23 Dec: 8–18 h\n28–30 Dec: 10–18 h",
-      "size": 30
-     }
-    ]
-   },
-   {
-    "b": "arch",
-    "x": 434,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "arch",
-    "x": 481,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 529,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 576,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 624,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 671,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "arch",
-    "x": 719,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "arch",
-    "x": 766,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "arch",
-    "x": 814,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 861,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 909,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 956,
-    "y": 414,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "stack",
-    "x": 80,
-    "y": 594,
-    "w": 330,
-    "gap": 10,
-    "items": [
-     {
-      "role": "date",
-      "text": "Law, RWS I + II",
-      "size": 36
-     },
-     {
-      "role": "sub",
-      "text": "22 + 23 Dec: 8–18 h",
-      "size": 30
-     }
-    ]
-   },
-   {
-    "b": "arch",
-    "x": 434,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "accent"
-   },
-   {
-    "b": "arch",
-    "x": 481,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 529,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 576,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 624,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 671,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 719,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 766,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 814,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 861,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 909,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "arch",
-    "x": 956,
-    "y": 600,
-    "w": 40,
-    "h": 96,
-    "color": "#B9AE9B",
-    "stroke": 3
-   },
-   {
-    "b": "text",
-    "x": 80,
-    "y": 740,
-    "w": 920,
-    "role": "sub",
-    "text": "Civil law library (ZRB): 23 Dec, 9–18 h. Medicine: 22 Dec, 8–16 h.\nAll other libraries closed 23 Dec to 3 Jan.\nStack requests from 4 Jan.",
-    "size": 30
+    "text": "Opening\ndays",
+    "size": 125
    },
    {
     "b": "logo",

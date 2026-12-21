@@ -59,6 +59,8 @@ def build(R):
             if t.get("outline"):   # outlined letters (stroke only)
                 extra += f"-webkit-text-stroke:{t['outline']}px {colr};"
                 colr = "transparent"
+            if t.get("lh"):        # line height override, e.g. 1.15 so descenders of small "date" labels are not clipped
+                extra += f"line-height:{t['lh']};"
             if t.get("rotate"):    # rotated text, e.g. -90 for a vertical title along the edge
                 extra += f"transform:rotate({t['rotate']}deg);transform-origin:{t.get('origin', 'left top')};"
             return (f'<div class="{cls}" style="{pos}font-size:{size}px;{css};text-align:{t.get("align", "left")};'

@@ -10,7 +10,7 @@
     "y": 80,
     "w": 900,
     "role": "kicker",
-    "text": "Open over the holidays",
+    "text": "Uni Münster, over the holidays",
     "size": 34
    },
    {
@@ -507,12 +507,38 @@
     "stroke": 3
    },
    {
-    "b": "text",
+    "b": "arch",
     "x": 80,
-    "y": 1225,
-    "w": 700,
-    "role": "kicker",
-    "text": "Uni Münster",
+    "y": 1212,
+    "w": 30,
+    "h": 48,
+    "color": "accent"
+   },
+   {
+    "b": "text",
+    "x": 122,
+    "y": 1214,
+    "w": 120,
+    "role": "meta",
+    "text": "open",
+    "size": 30
+   },
+   {
+    "b": "arch",
+    "x": 232,
+    "y": 1212,
+    "w": 30,
+    "h": 48,
+    "color": "#C9BFAE",
+    "stroke": 3
+   },
+   {
+    "b": "text",
+    "x": 274,
+    "y": 1214,
+    "w": 140,
+    "role": "meta",
+    "text": "closed",
     "size": 30
    },
    {

@@ -19,25 +19,25 @@
      {
       "b": "field",
       "x": 100,
-      "y": 320,
+      "y": 330,
       "w": 880,
-      "h": 660,
+      "h": 690,
       "color": "ink",
       "r": 30
      },
      {
       "b": "field",
       "x": 104,
-      "y": 324,
+      "y": 334,
       "w": 872,
-      "h": 652,
+      "h": 682,
       "color": "cream",
       "r": 26
      },
      {
       "b": "field",
       "x": 104,
-      "y": 324,
+      "y": 334,
       "w": 872,
       "h": 92,
       "color": "#EDE6D8",
@@ -46,7 +46,7 @@
      {
       "b": "field",
       "x": 104,
-      "y": 380,
+      "y": 390,
       "w": 872,
       "h": 36,
       "color": "#EDE6D8",
@@ -55,7 +55,7 @@
      {
       "b": "rule",
       "x": 104,
-      "y": 416,
+      "y": 426,
       "w": 872,
       "t": 4,
       "color": "ink"
@@ -63,7 +63,7 @@
      {
       "b": "text",
       "x": 144,
-      "y": 340,
+      "y": 350,
       "w": 500,
       "role": "kicker",
       "text": "Citavi",
@@ -72,7 +72,7 @@
      {
       "b": "picto",
       "x": 150,
-      "y": 470,
+      "y": 480,
       "w": 130,
       "h": 130,
       "items": [
@@ -82,87 +82,56 @@
      {
       "b": "text",
       "x": 320,
-      "y": 470,
+      "y": 490,
       "w": 620,
-      "role": "date",
-      "text": "Your campus licence\nends on 31 Dec 2026",
-      "size": 58,
-      "lh": 1.12
+      "role": "head",
+      "text": "Citavi licence\nis running out",
+      "size": 62
      },
      {
       "b": "text",
       "x": 320,
-      "y": 650,
+      "y": 660,
       "w": 600,
       "role": "meta",
-      "text": "After that, Citavi will no longer open your projects.",
+      "text": "The campus licence ends on 31 Dec 2026, after which Citavi will no longer open your projects.",
       "size": 34
      },
      {
       "b": "field",
-      "x": 150,
-      "y": 840,
-      "w": 370,
+      "x": 440,
+      "y": 880,
+      "w": 230,
       "h": 84,
       "color": "ink",
       "r": 18
      },
      {
       "b": "field",
-      "x": 154,
-      "y": 844,
-      "w": 362,
+      "x": 444,
+      "y": 884,
+      "w": 222,
       "h": 76,
-      "color": "cream",
+      "color": "#FFFFFF",
       "r": 14
      },
      {
-      "b": "text",
-      "x": 150,
-      "y": 860,
-      "w": 370,
-      "role": "meta",
-      "text": "Switch to Zotero",
-      "size": 32,
-      "align": "center"
-     },
-     {
       "b": "field",
-      "x": 560,
-      "y": 840,
-      "w": 370,
+      "x": 700,
+      "y": 880,
+      "w": 230,
       "h": 84,
       "color": "ink",
       "r": 18
      },
      {
       "b": "field",
-      "x": 564,
-      "y": 844,
-      "w": 362,
+      "x": 704,
+      "y": 884,
+      "w": 222,
       "h": 76,
       "color": "accent",
       "r": 14
-     },
-     {
-      "b": "text",
-      "x": 560,
-      "y": 860,
-      "w": 370,
-      "role": "meta",
-      "text": "Back up projects",
-      "size": 32,
-      "align": "center"
-     },
-     {
-      "b": "text",
-      "x": 100,
-      "y": 1030,
-      "w": 880,
-      "role": "sub",
-      "text": "University of Münster, licence not renewed",
-      "size": 34,
-      "align": "center"
      }
     ]
    },

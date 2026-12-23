@@ -120,6 +120,8 @@ def books(a):        return (f'<path d="M34 176 V60 H66 V176 Z" fill="{a}"/><pat
                              f'<path d="M108 72 L138 62 L174 163 L144 173 Z" fill="{a}"/>'
                              '<path d="M34 84 H66 M66 66 H102 M66 150 H102 M117 96 L147 86 M14 176 H186"/>')
 
+def warning(a):      return (f'<path d="M100 26 L178 168 H22 Z" fill="{a}" stroke-linejoin="round"/>'
+                             f'<path d="M100 76 V122"/><circle cx="100" cy="146" r="7" fill="{_LINE[0]}" stroke="none"/>')
 def fir_tree(a):     return (f'<path d="M100 24 L146 92 H124 L166 156 H34 L76 92 H54 Z" fill="{a}"/><path d="M100 156 V186"/>')
 def fireworks(a):    # a New Year's rocket on its stick, flying up to the right, with sparks
     return ('<g transform="rotate(24 100 105)">'
@@ -128,7 +130,7 @@ def fireworks(a):    # a New Year's rocket on its stick, flying up to the right,
 
 ITEMS = {"figure": (figure, 90)}
 for _f in [tree_winter, tree_spring, tree_summer, tree_autumn, sun, cloud, snowflake, leaf, book_pen, book_open, speech, briefcase,
-           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib, laptop_spark, manuscript, sailboat, books, fir_tree, fireworks]:
+           laptop, cup, globe, plane, mortarboard, heart, microphone, calendar, arcade, gable, signpost, bike, quiz, pen_spark, nib, laptop_spark, manuscript, sailboat, books, fir_tree, fireworks, warning]:
     ITEMS[_f.__name__] = (_f, 200)
 
 SEASON = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",

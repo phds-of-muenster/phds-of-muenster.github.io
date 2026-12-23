@@ -1,0 +1,133 @@
+[
+ {
+  "id": "INFO-2026-12-23",
+  "layout": "C",
+  "color": "#C9BFAE",
+  "picto": [],
+  "slides": [
+   {
+    "bg": "ink",
+    "blocks": [
+     {
+      "b": "text",
+      "x": 80,
+      "y": 90,
+      "w": 672,
+      "role": "kicker",
+      "text": "December 2026",
+      "size": 34,
+      "align": "left",
+      "color": "accent"
+     },
+     {
+      "b": "month",
+      "x": 60,
+      "y": 160,
+      "w": 672,
+      "year": 2026,
+      "month": 12,
+      "days": [
+       31
+      ],
+      "color": "accent",
+      "text_color": "cream"
+     },
+     {
+      "b": "arch",
+      "x": 800,
+      "y": 160,
+      "w": 200,
+      "h": 500,
+      "color": "accent",
+      "stroke": 6
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 800,
+      "w": 920,
+      "role": "head",
+      "text": "Citavi campus\nlicence ends",
+      "size": 96,
+      "color": "cream"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 1040,
+      "w": 700,
+      "role": "date",
+      "text": "31 Dec 2026",
+      "size": 96,
+      "color": "accent"
+     },
+     {
+      "b": "logo",
+      "x": 890,
+      "y": 1190,
+      "size": 110,
+      "light": true
+     }
+    ]
+   },
+   {
+    "bg": null,
+    "blocks": [
+     {
+      "b": "circle",
+      "cx": 1000,
+      "cy": 150,
+      "r": 230,
+      "color": "accent"
+     },
+     {
+      "b": "text",
+      "x": 80,
+      "y": 110,
+      "w": 640,
+      "role": "display",
+      "text": "From Citavi\nto Zotero",
+      "size": 92
+     },
+     {
+      "b": "facts",
+      "x": 80,
+      "y": 420,
+      "w": 920,
+      "color": "ink",
+      "gap": 34,
+      "size": 42,
+      "rows": [
+       [
+        "Until 31 Dec",
+        "Citavi runs on the campus licence"
+       ],
+       [
+        "Before then",
+        "Save your Citavi projects and move them to Zotero"
+       ],
+       [
+        "Word files",
+        "Turn Citavi fields into plain text first"
+       ],
+       [
+        "Zotero",
+        "Free and open source"
+       ],
+       [
+        "Help",
+        "ULB advice on switching"
+       ]
+      ]
+     },
+     {
+      "b": "logo",
+      "x": 890,
+      "y": 1180,
+      "size": 110
+     }
+    ]
+   }
+  ]
+ }
+]

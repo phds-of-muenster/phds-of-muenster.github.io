@@ -1,0 +1,185 @@
+[
+ {
+  "id": "INFO-2026-12-25",
+  "layout": "C",
+  "color": "#C9BFAE",
+  "picto": [],
+  "slides": [
+   {
+    "bg": "ink",
+    "blocks": [
+     {
+      "b": "logo",
+      "x": 80,
+      "y": 80,
+      "size": 110,
+      "light": true
+     },
+     {
+      "b": "ticket",
+      "x": 80,
+      "y": 300,
+      "w": 920,
+      "h": 540,
+      "stub": 640,
+      "color": "accent",
+      "bg": "ink"
+     },
+     {
+      "b": "text",
+      "x": 140,
+      "y": 370,
+      "w": 460,
+      "role": "kicker",
+      "text": "Campus licence",
+      "size": 36,
+      "color": "ink"
+     },
+     {
+      "b": "text",
+      "x": 136,
+      "y": 470,
+      "w": 480,
+      "role": "head",
+      "text": "Citavi",
+      "size": 150,
+      "color": "ink"
+     },
+     {
+      "b": "text",
+      "x": 140,
+      "y": 676,
+      "w": 460,
+      "role": "sub",
+      "text": "University of Münster",
+      "size": 38,
+      "color": "ink"
+     },
+     {
+      "b": "text",
+      "x": 736,
+      "y": 420,
+      "w": 224,
+      "role": "kicker",
+      "text": "Valid until",
+      "size": 32,
+      "align": "center",
+      "color": "ink"
+     },
+     {
+      "b": "text",
+      "x": 736,
+      "y": 490,
+      "w": 224,
+      "role": "date",
+      "text": "31 Dec\n2026",
+      "size": 64,
+      "align": "center",
+      "color": "ink",
+      "lh": 1.1
+     },
+     {
+      "b": "gables",
+      "base": 1350,
+      "houses": [
+       [
+        60,
+        150,
+        190
+       ],
+       [
+        250,
+        190,
+        250
+       ],
+       [
+        480,
+        140,
+        170
+       ],
+       [
+        660,
+        200,
+        230
+       ],
+       [
+        900,
+        150,
+        190
+       ]
+      ],
+      "color": "accent"
+     }
+    ]
+   },
+   {
+    "bg": "ink",
+    "blocks": [
+     {
+      "b": "text",
+      "x": 80,
+      "y": 96,
+      "w": 700,
+      "role": "display",
+      "text": "Before\n31 Dec",
+      "size": 104,
+      "color": "cream"
+     },
+     {
+      "b": "logo",
+      "x": 890,
+      "y": 80,
+      "size": 110,
+      "light": true
+     },
+     {
+      "b": "facts",
+      "x": 80,
+      "y": 420,
+      "w": 920,
+      "color": "accent",
+      "label_color": "accent",
+      "text_color": "cream",
+      "gap": 34,
+      "size": 42,
+      "rows": [
+       [
+        "Save",
+        "Back up your Citavi projects"
+       ],
+       [
+        "Word files",
+        "Turn Citavi fields in your texts into plain text"
+       ],
+       [
+        "Switch",
+        "Move to Zotero, free and open source"
+       ],
+       [
+        "Help",
+        "The ULB advises on the switch"
+       ]
+      ]
+     },
+     {
+      "b": "gables",
+      "base": 1350,
+      "houses": [
+       [
+        740,
+        130,
+        140
+       ],
+       [
+        900,
+        150,
+        170
+       ]
+      ],
+      "color": "accent"
+     }
+    ]
+   }
+  ]
+ }
+]

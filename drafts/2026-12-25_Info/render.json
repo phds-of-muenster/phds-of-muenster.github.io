@@ -66,7 +66,7 @@
       "y": 350,
       "w": 500,
       "role": "kicker",
-      "text": "Citavi",
+      "text": "Warning",
       "size": 34
      },
      {
@@ -92,46 +92,66 @@
       "b": "text",
       "x": 320,
       "y": 660,
-      "w": 600,
+      "w": 630,
       "role": "meta",
-      "text": "The campus licence ends on 31 Dec 2026, after which Citavi will no longer open your projects.",
-      "size": 34
+      "text": "The campus licence ends on 31 Dec 2026,\nafter which Citavi will no longer\nopen your projects.",
+      "size": 33
      },
      {
       "b": "field",
-      "x": 440,
+      "x": 320,
       "y": 880,
-      "w": 230,
+      "w": 290,
       "h": 84,
       "color": "ink",
       "r": 18
      },
      {
       "b": "field",
-      "x": 444,
+      "x": 324,
       "y": 884,
-      "w": 222,
+      "w": 282,
       "h": 76,
       "color": "#FFFFFF",
       "r": 14
      },
      {
+      "b": "text",
+      "x": 320,
+      "y": 901,
+      "w": 290,
+      "role": "meta",
+      "text": "Remind me later",
+      "size": 31,
+      "align": "center"
+     },
+     {
       "b": "field",
-      "x": 700,
+      "x": 640,
       "y": 880,
-      "w": 230,
+      "w": 290,
       "h": 84,
       "color": "ink",
       "r": 18
      },
      {
       "b": "field",
-      "x": 704,
+      "x": 644,
       "y": 884,
-      "w": 222,
+      "w": 282,
       "h": 76,
       "color": "accent",
       "r": 14
+     },
+     {
+      "b": "text",
+      "x": 640,
+      "y": 901,
+      "w": 290,
+      "role": "meta",
+      "text": "Back up now",
+      "size": 31,
+      "align": "center"
      }
     ]
    },

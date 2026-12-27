@@ -1,0 +1,39 @@
+[
+ {
+  "id": "E033",
+  "layout": "C",
+  "color": "#AE93A6",
+  "cat": "Schreiben",
+  "picto": ["pen_spark"],
+  "slides": [
+   {
+    "bg": "accent",
+    "blocks": [
+     {"b": "circle", "cx": 860, "cy": 230, "r": 330, "color": "cream"},
+     {"b": "picto", "x": 690, "y": 110, "w": 250, "h": 250, "on_color": false},
+     {"b": "logo", "x": 80, "y": 80, "size": 110},
+     {"b": "stack", "x": 80, "y": 600, "w": 920, "gap": 26, "items": [
+       {"role": "kicker", "text": "SLZ Workshop", "size": 34},
+       {"role": "display", "text": "KI beim\nwissenschaftlichen\nSchreiben", "size": 102}
+     ]},
+     {"b": "text", "x": 80, "y": 1030, "w": 700, "role": "date", "text": "Thu 7 Jan", "size": 112},
+     {"b": "arcade", "y": 1232, "n": 9, "color": "ink"}
+    ]
+   },
+   {
+    "bg": "cream",
+    "blocks": [
+     {"b": "text", "x": 80, "y": 100, "w": 900, "role": "display", "text": "Wie nutze ich KI beim wissenschaftlichen Schreiben verantwortungsvoll?", "size": 66},
+     {"b": "facts", "x": 80, "y": 470, "w": 920, "columns": 2, "gap": 44, "rows": [
+       ["When", "Thu 7 Jan,\n12:15–15:45 h"],
+       ["Where", "Vom-Stein-Haus,\nSchlossplatz 34,\nroom VSH 07"],
+       ["Sign-up", "Not needed,\njust drop by"],
+       ["By", "SLZ, not us"]
+     ], "color": "accent"},
+     {"b": "gables", "base": 1350, "houses": [[60, 150, 210], [230, 120, 160], [370, 170, 240], [560, 130, 180]], "color": "accent"},
+     {"b": "logo", "x": 880, "y": 1180, "size": 110}
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "id": "E004",
+  "layout": "C",
+  "color": "#D08B71",
+  "cat": "Karriere",
+  "picto": ["signpost"],
+  "slides": [
+   {
+    "bg": "cream",
+    "blocks": [
+     {"b": "field", "x": 0, "y": 0, "w": 1080, "h": 620, "color": "accent"},
+     {"b": "arch", "x": 560, "y": 230, "w": 420, "h": 390, "color": "cream", "dir": "up"},
+     {"b": "picto", "x": 650, "y": 340, "w": 240, "h": 240, "on_color": false},
+     {"b": "text", "x": 80, "y": 96, "w": 440, "role": "kicker", "text": "CERes Walk & Talk", "size": 36},
+     {"b": "text", "x": 80, "y": 690, "w": 920, "role": "head", "text": "Academic\ncareers\nin Germany", "size": 112},
+     {"b": "text", "x": 80, "y": 1080, "w": 700, "role": "date", "text": "Tue 12 Jan", "size": 100},
+     {"b": "logo", "x": 890, "y": 1170, "size": 110}
+    ]
+   },
+   {
+    "bg": "accent",
+    "blocks": [
+     {"b": "text", "x": 80, "y": 96, "w": 920, "role": "display", "text": "Academic careers in Germany: insights and reflections for international researchers", "size": 64},
+     {"b": "facts", "x": 80, "y": 470, "w": 640, "columns": 1, "gap": 40, "rows": [
+       ["When", "Tue 12 Jan, 11:00–12:00 h"],
+       ["Where", "Meet outside CERes, Schlossplatz 6,\nwalk in the Botanical Garden"],
+       ["Sign-up", "Just drop by"],
+       ["By", "CERes, not us"]
+     ], "color": "ink", "label_color": "ink"},
+     {"b": "arch", "x": 800, "y": 780, "w": 200, "h": 570, "color": "cream", "dir": "up"},
+     {"b": "logo", "x": 80, "y": 1180, "size": 110}
+    ]
+   }
+  ]
+ }
+]
